@@ -21,7 +21,7 @@ export function StarRating({
   const id = useId();
   return (
     <span className="inline-flex items-center gap-1.5">
-      <span aria-hidden="true" className="inline-flex gap-1">
+      <span aria-hidden="true" className="inline-flex gap-px">
         {[0, 1, 2, 3, 4].map((index) => {
           const fill = Math.max(0, Math.min(1, value - index));
           const clipId = `${id}-star-${String(index)}`;
