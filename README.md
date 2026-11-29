@@ -23,7 +23,12 @@ Een kleurrijker, moderner ontwerp: vooral wit en zachte pastelvlakken, met hier 
 
 ## Publiceren
 
-Elke push naar `main` bouwt de site en zet hem op GitHub Pages (`.github/workflows/pages.yml`). Zonder eigen domein staat de site op `https://norraconnect.github.io/norra-coming-soon/`; de workflow zet dan zelf het juiste basispad (`BASE_PATH`). Met een eigen domein (Settings → Pages → Custom domain) is geen basispad nodig.
+Elke push naar `main` zet de site op twee plekken:
+
+- **Vercel** (het eigen domein): `vercel.json` vertelt Vercel dat het `pnpm build` draait en de statische bestanden uit `out/` serveert, met een paar beveiligingsheaders. Daardoor hangt het niet af van de framework-instelling in het Vercel-dashboard.
+- **GitHub Pages** (`.github/workflows/pages.yml`): `https://norraconnect.github.io/norra-coming-soon/`, met het juiste basispad (`BASE_PATH`) dat de workflow zelf zet.
+
+Node.js 22 (LTS) is vastgezet in `package.json`, gelijk aan het platform.
 
 ## Bijwerken vanuit het platform
 
