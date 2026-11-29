@@ -1,5 +1,7 @@
 import { getTranslations } from "next-intl/server";
 
+import { companyDetails } from "@/lib/company";
+
 /**
  * The strip above the header on every page: Norra is coming, when it goes
  * live, and who to e-mail with questions. Deep violet with white text
@@ -7,7 +9,7 @@ import { getTranslations } from "next-intl/server";
  */
 export async function AnnouncementBar() {
   const t = await getTranslations("Site.comingSoon.banner");
-  const email = t("email");
+  const { email } = companyDetails();
   return (
     <aside
       aria-label={t("label")}
