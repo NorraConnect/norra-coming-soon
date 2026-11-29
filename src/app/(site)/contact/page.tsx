@@ -5,7 +5,6 @@ import { getTranslations } from "next-intl/server";
 import { ChatIcon, MailIcon, PhoneIcon } from "@/components/icons";
 import { Band, BandHeading, Eyebrow, NumberedCard } from "@/components/site/blocks";
 import { companyDetails } from "@/lib/company";
-import { ComingSoonTag } from "@/components/site/coming-soon-tag";
 
 import { callNorra } from "../../_chrome/call-norra";
 import { websiteRobots } from "../../_chrome/website-index";
@@ -67,10 +66,9 @@ export default async function ContactPage() {
             <p>{t("ways.appointmentText")}</p>
             <Link
               href="/inloggen"
-              className="inline-flex min-h-12 items-center gap-2 font-semibold underline underline-offset-4"
+              className="inline-flex min-h-12 items-center font-semibold underline underline-offset-4"
             >
               {t("ways.signIn")}
-              <ComingSoonTag />
             </Link>
           </li>
         </ul>

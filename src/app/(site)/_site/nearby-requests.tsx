@@ -2,7 +2,6 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
 import { Band, BandHeading, ButtonLink } from "@/components/site/blocks";
-import { ComingSoonTag } from "@/components/site/coming-soon-tag";
 import { feePercentages, hourlyBand } from "@/modules/site";
 
 /**
@@ -51,10 +50,9 @@ export async function NearbyRequests({
       <p>
         <Link
           href="/hulpvragen"
-          className="inline-flex min-h-12 items-center gap-2 font-semibold underline underline-offset-4"
+          className="inline-flex min-h-12 items-center font-semibold underline underline-offset-4"
         >
           {t("all")}
-          <ComingSoonTag />
         </Link>
       </p>
     </Band>

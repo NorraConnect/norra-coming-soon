@@ -25,13 +25,11 @@ const lexendExa = Lexend_Exa({
 });
 
 /**
- * The texts the browser needs: only those of the client components (the
- * "Binnenkort" label in the header and the FAQ search). Everything else is
- * rendered to HTML at build time and stays out of the page payload.
+ * The texts the browser needs: only those of the client components (the FAQ
+ * search). Everything else is rendered to HTML at build time and stays out of
+ * the page payload.
  */
-const CLIENT_MESSAGES = {
-  Site: { comingSoon: allMessages.Site.comingSoon, faq: allMessages.Site.faq },
-};
+const CLIENT_MESSAGES = { Site: { faq: allMessages.Site.faq } };
 
 /** Site title template and description (`Home.title`, `Home.subtitle`). */
 export async function generateMetadata(): Promise<Metadata> {

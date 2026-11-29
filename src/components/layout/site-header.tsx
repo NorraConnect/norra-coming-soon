@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { CloseIcon, MenuIcon, PersonIcon, PhoneIcon } from "@/components/icons";
-import { ComingSoonTag } from "@/components/site/coming-soon-tag";
 import { cn } from "@/lib/utils";
 
 import { isActive, type CallNorra, type NavItem } from "./nav-items";
@@ -51,7 +50,6 @@ export function SiteHeader(props: SiteHeaderProps) {
     >
       <PersonIcon size={20} />
       {props.signInLabel}
-      <ComingSoonTag />
     </Link>
   );
 

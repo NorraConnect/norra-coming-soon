@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ComingSoonTag } from "@/components/site/coming-soon-tag";
 import { getTranslations } from "next-intl/server";
 
 import { ErrorIcon, PhoneIcon } from "@/components/icons";
@@ -41,7 +40,6 @@ export default async function KindsOfHelpPage() {
               className="inline-flex min-h-12 items-center font-semibold underline underline-offset-4"
             >
               {t("browse")}
-              <ComingSoonTag className="ml-2" />
             </Link>
           </>
         }

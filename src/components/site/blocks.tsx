@@ -3,10 +3,8 @@ import type { ReactNode } from "react";
 
 import { ChevronDownIcon, ErrorIcon, PhoneIcon } from "@/components/icons";
 import { buttonVariants } from "@/components/ui/button";
-import { isComingSoon } from "@/lib/coming-soon";
 import { cn } from "@/lib/utils";
 
-import { ComingSoonTag } from "./coming-soon-tag";
 import { Photo, type PhotoName } from "./photo";
 
 /*
@@ -637,8 +635,7 @@ export function QuestionList({
 }
 
 /**
- * A link styled as a button (the website's calls to action). A link into a part
- * that is not live yet gets the "Binnenkort" label.
+ * A link styled as a button (the website's calls to action).
  */
 export function ButtonLink({
   href,
@@ -667,7 +664,6 @@ export function ButtonLink({
       )}
     >
       {children}
-      {isComingSoon(href) ? <ComingSoonTag className="ml-1" /> : null}
     </Link>
   );
 }

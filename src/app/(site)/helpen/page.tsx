@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ComingSoonTag } from "@/components/site/coming-soon-tag";
 import { getTranslations } from "next-intl/server";
 
 import { CalendarIcon, CheckIcon, EuroIcon, InfoIcon, PinIcon, StarIcon } from "@/components/icons";
@@ -197,7 +196,6 @@ export default async function OfferHelpPage() {
               className={`${LINK_CLASS} justify-center tablet:justify-start`}
             >
               {t("hero.nearby")}
-              <ComingSoonTag className="ml-2" />
             </Link>
           </>
         }
