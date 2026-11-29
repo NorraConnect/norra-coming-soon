@@ -68,7 +68,7 @@ export function LegalDocument({
           <header className="flex flex-col gap-3">
             <h1 className="text-h1">{title}</h1>
             <p className="text-muted-foreground">{version}</p>
-            <p className="border-l-4 border-sky bg-muted px-5 py-4 rounded-card">{draftNotice}</p>
+            <p className="rounded-card bg-band-blue px-5 py-4">{draftNotice}</p>
           </header>
           <details className="group border-y-2 border-foreground lg:hidden" data-print="hide">
             <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between font-semibold [&::-webkit-details-marker]:hidden">

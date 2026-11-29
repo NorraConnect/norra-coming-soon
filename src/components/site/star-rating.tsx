@@ -20,13 +20,13 @@ export function StarRating({
 }) {
   const id = useId();
   return (
-    <span className="inline-flex items-center gap-1.5">
+    <span className="inline-flex items-center gap-1 lg:gap-1.5">
       <span aria-hidden="true" className="inline-flex gap-px">
         {[0, 1, 2, 3, 4].map((index) => {
           const fill = Math.max(0, Math.min(1, value - index));
           const clipId = `${id}-star-${String(index)}`;
           return (
-            <svg key={index} viewBox="0 0 24 24" className="size-[1.1rem]">
+            <svg key={index} viewBox="0 0 24 24" className="size-2.5 tablet:size-3.5 lg:size-[1.1rem]">
               <defs>
                 <clipPath id={clipId}>
                   <rect width={24 * fill} height="24" />

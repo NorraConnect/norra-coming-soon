@@ -39,8 +39,8 @@ export function SiteFooterLarge({
     >
       <BandEdge shape="arc" />
       <div className="relative mx-auto flex w-full max-w-page flex-col gap-10 page-gutter py-12 lg:px-10">
-        <div className="grid grid-cols-1 gap-8 tablet:grid-cols-2 lg:grid-cols-4">
-          <div className="flex flex-col gap-2">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
+          <div className="col-span-2 flex flex-col gap-2 lg:col-span-1">
             <p className="font-wordmark text-[1.778rem] leading-none font-bold tracking-[-0.04em]">
               norra
             </p>

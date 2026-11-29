@@ -92,7 +92,7 @@ async function Checks({ groups }: { groups: readonly CheckGroup[] }) {
         {groups.map((group) => (
           <div
             key={group.title}
-            className="flex flex-col gap-3 border-t-4 border-secondary bg-card p-6 rounded-card"
+            className="flex flex-col gap-3 rounded-card bg-card p-6"
           >
             <h3 className="text-h3">{group.title}</h3>
             {list(group.items)}

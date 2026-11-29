@@ -108,7 +108,7 @@ export default async function AboutPage() {
         </div>
         <ul aria-label={t("why.factsLabel")} className="grid grid-cols-1 gap-4 lg:grid-cols-3">
           {(["a", "b", "c"] as const).map((fact) => (
-            <li key={fact} className="flex flex-col gap-2 border-t-4 border-secondary bg-card p-6 rounded-card">
+            <li key={fact} className="flex flex-col gap-2 rounded-card bg-card p-6">
               <p className="text-h3">{t(`why.facts.${fact}.figure`)}</p>
               <p>{t(`why.facts.${fact}.text`)}</p>
               <p className="mt-auto text-sm text-muted-foreground">
@@ -152,7 +152,7 @@ export default async function AboutPage() {
             }}
           />
         </div>
-        <div className="flex flex-col gap-3 border-l-4 border-secondary bg-band p-6 rounded-card">
+        <div className="flex flex-col gap-3 bg-band p-6 rounded-card">
           <h3 className="text-h3">{t("region.outsideTitle")}</h3>
           <p>{t("region.outsideText")}</p>
           {/* Register #23: one e-mail when Norra starts there, then the data go. */}

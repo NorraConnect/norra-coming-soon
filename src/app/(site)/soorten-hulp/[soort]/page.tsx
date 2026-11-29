@@ -197,7 +197,7 @@ async function Examples({ code }: { code: ListedKind }) {
           <li
             key={example}
             data-dienst={code}
-            className="flex flex-col gap-3 border-t-8 border-dienst-accent bg-card p-5 rounded-card"
+            className="flex flex-col gap-3 rounded-card bg-card p-5"
           >
             <p>{t(`${code}.examples.${example}.quote`)}</p>
             <dl className="flex flex-col gap-1 text-sm text-muted-foreground">
@@ -259,7 +259,7 @@ async function ReviewFirst() {
           <NumberedCard key={step} number={index + 1} title={t(step)} text={t(`${step}Text`)} />
         ))}
       </ol>
-      <div className="flex flex-col gap-2 border-l-4 border-foreground bg-card p-6 rounded-card">
+      <div className="flex flex-col gap-2 bg-card p-6 rounded-card">
         <h3 className="font-semibold">{t("allowedTitle")}</h3>
         <p className="flex gap-3">
           <CheckIcon size={18} className="mt-1 shrink-0" />

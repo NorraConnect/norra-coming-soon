@@ -65,7 +65,7 @@ export async function KindCards({
                   </span>
                 </span>
               </span>
-              <span className={cn("mx-4 mb-4 block aspect-[16/10] overflow-hidden rounded-card")}>
+              <span className={cn("mx-4 mb-4 block aspect-[2/1] overflow-hidden rounded-card tablet:aspect-[16/10]")}>
                 <Photo
                   name={PHOTO_OF[code]}
                   alt=""

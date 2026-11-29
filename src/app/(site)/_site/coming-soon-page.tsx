@@ -70,7 +70,7 @@ export async function ComingSoonPage({ part }: { part: ComingSoonPart }) {
 export async function ComingSoonNotice({ part }: { part: "contactForm" | "regionForm" }) {
   const t = await getTranslations("Site.comingSoon");
   return (
-    <div className="flex max-w-text flex-col gap-2 border-l-4 border-foreground bg-surface-subtle p-6 rounded-card">
+    <div className="flex max-w-text flex-col gap-2 bg-surface-subtle p-6 rounded-card">
       <p className="text-h3">{t(`${part}.title`)}</p>
       <p>{t(`${part}.text`)}</p>
     </div>

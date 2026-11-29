@@ -67,7 +67,7 @@ function Timeline({
             </div>
             <span
               aria-hidden="true"
-              className="flex size-10 shrink-0 items-center justify-center bg-muted"
+              className="hidden size-10 shrink-0 items-center justify-center rounded-full bg-band tablet:flex"
             >
               {step.icon}
             </span>
@@ -205,7 +205,7 @@ export default async function HowItWorksPage() {
           </aside>
         </div>
 
-        <div className="flex flex-col gap-4 border-l-4 border-foreground bg-card p-6 lg:flex-row lg:items-center lg:justify-between rounded-card">
+        <div className="flex flex-col gap-4 bg-card p-6 lg:flex-row lg:items-center lg:justify-between rounded-card">
           <div className="flex gap-3">
             <ShieldIcon className="mt-1" />
             <div className="flex flex-col gap-1">

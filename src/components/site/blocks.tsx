@@ -187,34 +187,38 @@ export interface PhotoBadge {
   readonly lines?: readonly ReactNode[];
 }
 
-/** Where each of up to three labels sits on the photo from 1024 px. */
+/**
+ * Where each of up to three labels sits on the photo: small in the corners on
+ * phones and tablets, larger and partly outside the photo from 1024 px.
+ */
 const BADGE_POSITION = [
-  "lg:absolute lg:top-[42%] lg:-right-4",
-  "lg:absolute lg:bottom-16 lg:-left-6",
-  "lg:absolute lg:-bottom-6 lg:right-6",
+  "bottom-2 right-2 tablet:top-[14%] tablet:bottom-auto lg:top-[42%] lg:-right-4",
+  "bottom-2 left-2 tablet:bottom-[30%] tablet:left-6 lg:bottom-16 lg:-left-6",
+  // The third label (the price) only from 600 px; on phones the price is in the text above.
+  "hidden tablet:flex bottom-2 right-2 lg:-bottom-6 lg:right-6",
 ] as const;
 
 /**
  * Small text labels on a photo ("Sjors · Gescreende hulpaanbieder"), as in a
  * marketplace hero: they name the people in the picture and what they agreed.
  * Real text, never baked into the image, so it is readable, translatable and
- * zoomable. On phones and tablets the labels sit as a list under the photo so
- * they never cover the faces; from 1024 px they float on its corners.
+ * zoomable. On phones they are deliberately small (12 px, an example rather
+ * than reading text): two labels in the bottom corners, so the faces stay free.
  */
 export function PhotoBadges({ label, badges }: { label: string; badges: readonly PhotoBadge[] }) {
   return (
-    <ul aria-label={label} className="mt-4 flex flex-col gap-2 lg:mt-0">
+    <ul aria-label={label}>
       {badges.slice(0, BADGE_POSITION.length).map((badge, index) => (
         <li
           key={badge.title}
           className={cn(
-            "flex w-fit max-w-[18rem] flex-col rounded-card bg-card px-4 py-2.5 text-foreground lg:shadow-badge",
+            "absolute flex w-fit max-w-[46%] flex-col rounded-[0.5rem] bg-card px-2 py-1 text-[0.667rem] leading-tight text-foreground shadow-badge tablet:max-w-[11rem] tablet:rounded-[0.6rem] tablet:px-2.5 tablet:py-1.5 tablet:text-[0.778rem] tablet:leading-snug lg:max-w-[18rem] lg:rounded-card lg:px-4 lg:py-2.5 lg:text-base",
             BADGE_POSITION[index],
           )}
         >
           <span className="font-semibold">{badge.title}</span>
           {badge.lines?.map((line, lineIndex) => (
-            <span key={lineIndex} className="text-sm">
+            <span key={lineIndex} className="lg:text-sm">
               {line}
             </span>
           ))}
@@ -415,7 +419,7 @@ export function NumberedCard({
   );
 }
 
-/** The list "Dit valt niet onder …" with crossed boxes and a coloured left border. */
+/** The list "Dit valt niet onder …" with crossed boxes, on the soft tint of the kind. */
 export function BoundaryList({
   title,
   items,
@@ -431,8 +435,8 @@ export function BoundaryList({
     <div
       data-dienst={dienst}
       className={cn(
-        "flex flex-col gap-3 rounded-card border-l-8 bg-card p-6 text-foreground",
-        dienst ? "border-dienst-accent" : "border-foreground",
+        "flex flex-col gap-3 rounded-card p-6 text-foreground",
+        dienst ? "bg-dienst-bg" : "bg-card",
       )}
     >
       <h3 className="font-semibold">{title}</h3>
@@ -459,7 +463,7 @@ export interface ReceiptLine {
 /** A receipt ("U betaalt € 28,03"): a bordered block with lines and a bold total. */
 export function Receipt({ title, lines }: { title: string; lines: readonly ReceiptLine[] }) {
   return (
-    <div className="flex flex-col gap-2 rounded-card border-2 border-foreground bg-card p-6 text-foreground">
+    <div className="flex flex-col gap-2 rounded-card bg-card p-6 text-foreground">
       <p className="text-caption">{title}</p>
       <dl className="flex flex-col">
         {lines.map((line) => (
@@ -481,9 +485,9 @@ export function Receipt({ title, lines }: { title: string; lines: readonly Recei
   );
 }
 
-/** A quiet rounded note with a sky-blue left border. */
+/** A quiet rounded note on a soft blue fill. */
 export function InfoStrip({ children }: { children: ReactNode }) {
-  return <div className="rounded-card border-l-8 border-sky bg-card px-5 py-4 text-foreground">{children}</div>;
+  return <div className="rounded-card bg-band-blue px-5 py-4 text-foreground">{children}</div>;
 }
 
 /** A timeline of steps in a row (on phones a list); one step can be highlighted. */
@@ -499,7 +503,7 @@ export function StepTimeline({
           key={step.title}
           className={cn(
             "flex flex-col gap-1 border-t-4 pt-3",
-            step.highlight ? "border-primary" : "border-foreground",
+            step.highlight ? "border-violet" : "border-lilac",
           )}
         >
           <span className="font-semibold">{step.title}</span>
@@ -531,7 +535,7 @@ export function SiteTable({
       <table className="w-full border-collapse text-left">
         <caption className="sr-only">{caption}</caption>
         <thead>
-          <tr className="border-b-2 border-foreground">
+          <tr className="border-b-2 border-lilac">
             {head.map((cell) => (
               <th key={cell} scope="col" className="px-4 py-3 text-caption">
                 {cell}

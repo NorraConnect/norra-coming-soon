@@ -378,11 +378,11 @@ export default async function HomePage() {
       {/* Feedback 28 November: after scrolling the whole page, both ways in once more. */}
       <Band tone="page">
         <div className="flex flex-col gap-3 tablet:flex-row tablet:flex-wrap tablet:justify-center">
-          <ButtonLink href="/registreren/helpen?via=website_home" variant="secondary" size="large">
-            {shared("cta.offerHelp")}
-          </ButtonLink>
           <ButtonLink href="/registreren/hulp-zoeken?via=website_home" size="large">
             {shared("cta.findHelp")}
+          </ButtonLink>
+          <ButtonLink href="/registreren/helpen?via=website_home" variant="secondary" size="large">
+            {shared("cta.offerHelp")}
           </ButtonLink>
         </div>
       </Band>

@@ -88,7 +88,7 @@ export default async function KindsOfHelpPage() {
           </aside>
         </div>
 
-        <div className="flex flex-col gap-5 border-2 border-foreground bg-card p-6 tablet:flex-row tablet:items-center tablet:justify-between rounded-card">
+        <div className="flex flex-col gap-5 rounded-card bg-card p-6 tablet:flex-row tablet:items-center tablet:justify-between">
           <div className="flex gap-4">
             <span
               aria-hidden="true"
