@@ -1,4 +1,10 @@
 {
+  "banner": {
+    "label": "Mededeling",
+    "text": "Norra komt eraan, Q2 2027 live.",
+    "question": "Bij vragen, mail",
+    "email": "luuk@norraconnect.nl"
+  },
   "eyebrow": "Binnenkort",
   "intro": "Norra is er nog niet. We bouwen het platform nu en starten binnenkort in regio Oss.",
   "pages": {

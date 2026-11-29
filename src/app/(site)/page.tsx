@@ -166,11 +166,6 @@ export default async function HomePage() {
     <main id="main-content" className="flex flex-1 flex-col">
       <SiteHero
         tone="navy"
-        eyebrow={
-          <span className="inline-block rounded-full bg-white/20 px-3 py-1 text-sm font-bold text-white">
-            {t("hero.prototype")}
-          </span>
-        }
         title={t("hero.title")}
         intro={t("hero.intro")}
         actions={

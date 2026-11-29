@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
 import { SiteHeader } from "@/components/layout/site-header";
+import { AnnouncementBar } from "@/components/site/announcement-bar";
 import { SiteFooterLarge } from "@/components/site/site-footer-large";
 import type { NavItem } from "@/components/layout/nav-items";
 import { companyDetails } from "@/lib/company";
@@ -28,6 +29,7 @@ export async function PublicFrame({ children }: { children: ReactNode }) {
   ];
   return (
     <>
+      <AnnouncementBar />
       <SiteHeader
         items={items}
         menuLabel={t("menu")}
