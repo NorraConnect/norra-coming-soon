@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * `/contact` (W11, INT-01): call first, then e-mail, reporting in the app,
- * the contact form and the complaints procedure (`#klachten`); public.
+ * the contact form and how to report a complaint (`#klachten`); public.
  */
 export default async function ContactPage() {
   const t = await getTranslations("Site.contact");
@@ -87,7 +87,7 @@ export default async function ContactPage() {
             title={t("complaints.title")}
             intro={t("complaints.intro")}
           />
-          <ol className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+          <ol className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <NumberedCard
               number={1}
               title={t("complaints.step1")}
@@ -98,16 +98,8 @@ export default async function ContactPage() {
               title={t("complaints.step2")}
               text={t("complaints.step2Text")}
             />
-            <NumberedCard
-              number={3}
-              title={t("complaints.step3")}
-              text={t("complaints.step3Text")}
-            />
           </ol>
           <p className="max-w-text">{t("complaints.money")}</p>
-          <p>
-            {t("complaints.rules")}: {t("complaints.rulesPending")}
-          </p>
         </div>
       </Band>
 
