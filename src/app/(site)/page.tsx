@@ -57,12 +57,12 @@ async function HowItWorks() {
       <h2 id="how-title" className="text-h2">
         {t("title")}
       </h2>
-        <fieldset className="flex w-fit overflow-hidden rounded-full border-2 border-foreground">
+        <fieldset className="flex w-fit gap-1 rounded-full bg-band p-1">
           <legend className="sr-only">{t("switchLabel")}</legend>
           {(["seek", "offer"] as const).map((side) => (
             <label
               key={side}
-              className="flex min-h-12 cursor-pointer items-center rounded-full px-5 font-semibold has-checked:bg-secondary has-checked:text-secondary-foreground has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-ring"
+              className="flex min-h-12 cursor-pointer items-center rounded-full px-5 font-semibold transition-colors hover:text-violet has-checked:bg-secondary has-checked:text-secondary-foreground has-checked:hover:text-secondary-foreground has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-ring"
             >
               <input
                 type="radio"

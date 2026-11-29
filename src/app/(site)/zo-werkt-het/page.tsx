@@ -140,12 +140,12 @@ export default async function HowItWorksPage() {
         </h2>
         <div className="group/how grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <div className="flex flex-col gap-6">
-            <fieldset className="flex w-fit overflow-hidden rounded-full border-2 border-foreground bg-card">
+            <fieldset className="flex w-fit gap-1 rounded-full bg-card p-1">
               <legend className="sr-only">{t("steps.switchLabel")}</legend>
               {(["seek", "offer"] as const).map((side) => (
                 <label
                   key={side}
-                  className="flex min-h-12 cursor-pointer items-center rounded-full px-5 font-semibold has-checked:bg-secondary has-checked:text-secondary-foreground has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-ring"
+                  className="flex min-h-12 cursor-pointer items-center rounded-full px-5 font-semibold transition-colors hover:text-violet has-checked:bg-secondary has-checked:text-secondary-foreground has-checked:hover:text-secondary-foreground has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-ring"
                 >
                   <input
                     type="radio"
