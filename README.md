@@ -12,20 +12,14 @@ Next.js (App Router) met `output: "export"`: de build maakt gewone HTML-bestande
 
 ## Ontwerp V2
 
-Een kleurrijker, moderner ontwerp: witte en zachte pastelvlakken, felle paarse, groene en gele blokken met ronde hoeken, en een schuine rand tussen de secties.
+Een kleurrijker, moderner ontwerp: vooral wit en zachte pastelvlakken, met hier en daar een fel gekleurde sectie, ronde blokken en een schuine rand tussen de secties.
 
-- **Kleuren** staan als tokens in `src/app/globals.css`: paars `#4902F9`, diep paars `#3101A6`, lavendel `#9973F9`, helderblauw `#5C92FF`, groen `#417360` (hoofdknop), geel `#FFD900`, zacht lila `#EEEAF9` en zacht blauw `#DDE7FF`. Elk paar tekst/achtergrond haalt WCAG AA: witte tekst op paars en groen, donkere tekst op lavendel, helderblauw en geel.
-- **Soorten hulp** hebben elk een eigen volle kleur (`--dienst-solid`), met een zachte tint (`--dienst-bg`) voor kleine vlakken.
+- **Kleuren** staan als tokens in `src/app/globals.css`: paars `#4902F9`, diep paars `#3101A6` (footer), groen `#417360` (hoofdknop), zacht lila `#EEEAF9` en zacht blauw `#DDE7FF`. Uit het eerste Norra-ontwerp komen licht koraal `#FFB3A5` (klein warm accent) en nachtblauw `#1C2B4A`.
+- **Soorten hulp** hebben elk een eigen volle kleur met witte tekst: groen `#417360`, lavendel `#7650EE`, blauw `#2F64E0`, paars `#4902F9`, petrol `#0B6E6D` en nachtblauw `#1C2B4A` (andere hulpvraag). Daarnaast een zachte tint voor kleine vlakken.
+- **Regels voor kleurgebruik**: op een volle kleur staat altijd witte tekst, op een zacht vlak altijd donkere tekst. Nooit twee volle secties achter elkaar; daartussen wit of een zacht vlak. Elk paar haalt WCAG AA (witte tekst op de dienstkleuren minimaal 5:1).
 - **Lettertype**: Figtree (open licentie) voor alle tekst; Lexend Exa alleen voor het woordmerk "norra". Beide zelf gehost via `next/font`.
+- **Menu**: zes items, "Bel Norra" en "Inloggen" als gewone links, op één regel vanaf 1280 px; daaronder een menuknop.
 - **Secties** (`Band` in `src/components/site/blocks.tsx`) hebben een kleur (`tone`) en standaard een schuine bovenrand in hun eigen kleur (`edge`, `mirror`).
-
-```bash
-pnpm install
-pnpm dev        # ontwikkelen op http://localhost:4400
-pnpm build      # statische site in out/
-pnpm preview    # out/ bekijken op http://localhost:4401
-pnpm typecheck
-```
 
 ## Publiceren
 

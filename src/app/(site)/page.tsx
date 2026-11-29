@@ -124,16 +124,19 @@ async function Story({
   const t = await getTranslations("Site.home.stories.items");
   const kinds = await getTranslations("Site.shared.kinds");
   return (
-    <li data-dienst={dienst} className="flex flex-col overflow-hidden rounded-card bg-dienst-bg">
+    <li
+      data-dienst={dienst}
+      className="flex flex-col overflow-hidden rounded-card bg-dienst-solid text-dienst-on"
+    >
       <div className="relative m-3 mb-0 aspect-[16/10] overflow-hidden rounded-card">
         <Photo name={dienst} alt="" sizes="(min-width: 1024px) 380px, 100vw" />
-        <span className="absolute top-3 left-3 rounded-tag bg-dienst-solid px-2.5 py-0.5 text-sm font-semibold text-dienst-on">
+        <span className="absolute top-3 left-3 rounded-tag bg-white px-2.5 py-0.5 text-sm font-semibold text-foreground">
           {kinds(`${dienst}.name`)}
         </span>
       </div>
       <div className="flex flex-col gap-3 p-5">
         <h3 className="text-h3">{t(`${story}.title`)}</h3>
-        <p className="text-sm text-muted-foreground">{t(`${story}.who`)}</p>
+        <p className="text-sm opacity-90">{t(`${story}.who`)}</p>
         <p>{t(`${story}.intro`)}</p>
         <p className="flex gap-3 font-semibold">
           <CheckIcon size={20} className="mt-1 shrink-0" />
@@ -163,7 +166,7 @@ export default async function HomePage() {
       <SiteHero
         tone="navy"
         eyebrow={
-          <span className="inline-block rounded-full bg-yellow px-3 py-1 text-sm font-bold text-foreground">
+          <span className="inline-block rounded-full bg-coral px-3 py-1 text-sm font-bold text-foreground">
             {t("hero.prototype")}
           </span>
         }
@@ -269,7 +272,7 @@ export default async function HomePage() {
 
       <HowItWorks />
 
-      <NearbyRequests tone="yellow" invite />
+      <NearbyRequests tone="page" invite />
 
 
       <Band tone="white" labelledBy="stories-title" mirror>
@@ -330,7 +333,7 @@ export default async function HomePage() {
                 { icon: <CheckIcon />, title: t("safety.money"), text: t("safety.moneyText") },
               ].map((item) => (
                 <li key={item.title} className="flex gap-4">
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-yellow text-foreground">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white text-violet">
                     {item.icon}
                   </span>
                   <span className="flex flex-col gap-1">
@@ -395,7 +398,7 @@ export default async function HomePage() {
         />
       </Band>
 
-      <Band tone="yellow" mirror>
+      <Band tone="white" edge={false}>
         <ClosingCta
           title={t("call.title")}
           text={t("call.text")}

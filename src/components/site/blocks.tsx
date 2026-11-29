@@ -14,7 +14,7 @@ import { Photo, type PhotoName } from "./photo";
  * messages/site/*.json; nothing here talks to the backend.
  */
 
-/** Light text and a yellow focus ring on the dark bands. */
+/** White text and a white focus ring on the vivid bands. */
 const ON_DARK = "on-dark text-white [&_a:not(.btn)]:text-white";
 
 /**
@@ -29,7 +29,6 @@ export const BAND_TONE = {
   navy: `[--band-bg:var(--violet)] ${ON_DARK}`,
   deep: `[--band-bg:var(--violet-deep)] ${ON_DARK}`,
   green: `[--band-bg:var(--green)] ${ON_DARK}`,
-  yellow: "[--band-bg:var(--yellow)]",
   sky: "[--band-bg:var(--sky)]",
 } as const;
 
@@ -149,7 +148,7 @@ export function PhotoFrame({
         aria-hidden="true"
         className={cn(
           "absolute -top-4 -left-4 h-2/3 w-2/3 rounded-card",
-          dienst ? "bg-dienst-solid" : "bg-yellow",
+          dienst ? "bg-dienst-solid" : "bg-coral",
         )}
       />
       <div className="relative h-full overflow-hidden rounded-card">
@@ -603,7 +602,7 @@ export function ClosingCta({
         <Link
           href={action.href}
           data-button=""
-          className={cn(buttonVariants(), "min-h-14 bg-yellow text-foreground hover:bg-yellow/90")}
+          className={cn(buttonVariants(), "min-h-14 bg-white text-foreground hover:bg-band")}
         >
           {action.label}
         </Link>

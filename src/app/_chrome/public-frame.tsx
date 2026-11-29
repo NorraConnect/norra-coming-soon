@@ -18,11 +18,9 @@ export async function PublicFrame({ children }: { children: ReactNode }) {
   const docs = await getTranslations("Common.footer");
   const call = await callNorra("/contact");
   const items: NavItem[] = [
-    // Feedback 28 November: "Hulp vragen" and "Helpen" first, then caregivers; "Over ons" in the menu.
+    // V2: six items so the menu fits on one line; caregivers are reached from "Hulp vragen".
     { href: "/hulp-vragen", label: t("helpAsk"), icon: "chat" },
     { href: "/helpen", label: t("help"), icon: "person" },
-    // Caregivers get their own way in (website review 15 November); an anchor, so never "active".
-    { href: "/hulp-vragen#mantelzorger", label: t("caregivers"), icon: "overview" },
     { href: "/zo-werkt-het", label: t("howItWorks"), icon: "list" },
     { href: "/veiligheid", label: t("safety"), icon: "home" },
     { href: "/kosten", label: t("costs"), icon: "euro" },

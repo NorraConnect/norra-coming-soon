@@ -27,11 +27,10 @@ export interface SiteHeaderProps {
 }
 
 /**
- * Header of the public website (norra-design board 4 and W1): wordmark, seven
- * menu items, "Bel Norra" with the number, and Inloggen. Below 1536 px the
- * menu has its own row (seven items do not fit next to the rest at 1280 px).
- * Phone: "Bel" and "Menu"; the menu opens as a full screen
- * (a `<details>` element, no modal, works without JavaScript).
+ * Header of the public website (V2): the wordmark, six menu items, "Bel Norra"
+ * and "Inloggen" as plain links, all on one line from 1280 px. Below that,
+ * "Bel" and "Menu"; the menu opens as a full screen (a `<details>` element,
+ * no modal, works without JavaScript).
  */
 export function SiteHeader(props: SiteHeaderProps) {
   const pathname = usePathname();
@@ -46,18 +45,17 @@ export function SiteHeader(props: SiteHeaderProps) {
   ) : (
     <Link
       href="/inloggen"
-      className="inline-flex min-h-12 items-center gap-2 rounded-control border-2 border-foreground px-4 font-semibold whitespace-nowrap no-underline hover:bg-muted"
+      className="inline-flex min-h-12 items-center gap-2 font-semibold whitespace-nowrap no-underline hover:underline"
     >
       <PersonIcon size={20} />
       {props.signInLabel}
     </Link>
   );
 
-  const menu = (orientation: "row" | "grid" | "column") => (
+  const menu = (orientation: "row" | "column") => (
     <ul
       className={cn(
-        orientation === "row" && "flex items-stretch px-2 xl:gap-1 xl:px-4",
-        orientation === "grid" && "grid auto-cols-fr grid-flow-col",
+        orientation === "row" && "flex items-stretch gap-1",
         orientation === "column" && "flex flex-col",
       )}
     >
@@ -71,14 +69,14 @@ export function SiteHeader(props: SiteHeaderProps) {
               prefetch={false}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "flex w-full items-center [hyphens:none] whitespace-nowrap no-underline hover:underline",
-                orientation === "row" && "border-b-4 px-2.5 pt-1 xl:px-3",
-                orientation === "grid" &&
-                  "min-h-[3.556rem] justify-center border-b-4 px-2 text-center",
+                "flex w-full items-center [hyphens:none] whitespace-nowrap no-underline",
+                orientation === "row" &&
+                  "my-3 rounded-full px-3.5 font-semibold hover:bg-band",
                 orientation === "column" &&
                   "min-h-[3.556rem] border-l-4 px-5 text-[1.167rem] font-semibold",
-                active ? "border-primary font-semibold" : "border-transparent",
-                active && orientation !== "row" && "bg-muted",
+                active && orientation === "row" && "bg-band text-violet",
+                active && orientation === "column" && "border-violet bg-band",
+                !active && orientation === "column" && "border-transparent",
               )}
             >
               {item.label}
@@ -90,31 +88,26 @@ export function SiteHeader(props: SiteHeaderProps) {
   );
 
   return (
-    <header className="relative border-b border-border bg-card">
-      <div className="flex items-stretch justify-between">
+    <header className="relative z-30 border-b border-border bg-card">
+      <div className="mx-auto flex max-w-[90rem] items-stretch justify-between">
         <div className="flex items-stretch">
           <Wordmark href="/" label={props.homeLabel} />
-          <nav aria-label={props.menuLabel} className="hidden 2xl:flex">
+          <nav aria-label={props.menuLabel} className="hidden xl:flex">
             {menu("row")}
           </nav>
         </div>
-        <div className="hidden items-center gap-4 px-4 whitespace-nowrap tablet:flex xl:px-6">
+        <div className="hidden items-center gap-5 px-6 whitespace-nowrap xl:flex">
           <a
             href={props.call.href}
             className="inline-flex min-h-12 items-center gap-2 font-semibold no-underline hover:underline"
           >
             <PhoneIcon size={20} />
-            <span>
-              {props.call.label}{" "}
-              <span className="hidden underline underline-offset-4 2xl:inline">
-                {props.call.number}
-              </span>
-            </span>
+            {props.call.label}
           </a>
           {account}
         </div>
-        {/* Phone: call and the full-screen menu. */}
-        <div className="flex items-center gap-1 pr-2 tablet:hidden">
+        {/* Below 1280 px: call and the full-screen menu. */}
+        <div className="flex items-center gap-1 pr-2 xl:hidden">
           <a
             href={props.call.href}
             className="inline-flex min-h-12 min-w-12 flex-col items-center justify-center gap-0.5 px-2 text-sm font-semibold no-underline"
@@ -147,12 +140,6 @@ export function SiteHeader(props: SiteHeaderProps) {
           </details>
         </div>
       </div>
-      <nav
-        aria-label={props.menuLabel}
-        className="hidden border-t border-border tablet:block 2xl:hidden"
-      >
-        {menu("grid")}
-      </nav>
     </header>
   );
 }

@@ -13,7 +13,7 @@ export interface FooterColumn {
 /**
  * The website footer (norra-design W1): wordmark and tagline with the phone
  * number and e-mail address, three link columns, the documents and "Norra is
- * een pilot in regio Oss." Deep violet; column titles in yellow.
+ * een pilot in regio Oss." Deep violet; column titles in light coral.
  */
 export function SiteFooterLarge({
   tagline,
@@ -62,7 +62,7 @@ export function SiteFooterLarge({
           </div>
           {columns.map((column) => (
             <nav key={column.title} aria-label={column.title} className="flex flex-col gap-1">
-              <p className="font-bold text-yellow">{column.title}</p>
+              <p className="font-bold text-coral">{column.title}</p>
               <ul className="flex flex-col">
                 {column.links.map((link) => (
                   <li key={link.href}>

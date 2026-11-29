@@ -1,12 +1,15 @@
 @import "tailwindcss";
 
 /*
- * Norra V2: a bolder, more colourful look (feedback 29 November, after
- * batmaid.ch): white and soft pastel bands, vivid violet, green and yellow
- * blocks with rounded corners, and a slanted edge between bands. The token
- * names stay those of shadcn/ui, so every page follows. Every text/background
- * pair below meets WCAG 2.2 AA (white on violet 7.9:1, white on green 5.5:1,
- * ink on lavender 5.1:1, ink on sky 5.7:1, ink on yellow 12.4:1).
+ * Norra V2 (feedback 29 November): mostly white and soft pastel bands, with a
+ * few vivid sections; rounded blocks and a slanted edge between bands. The
+ * palette keeps a little of the first Norra design: light coral as the warm
+ * accent and night blue for "Andere hulpvraag". Rules for use:
+ *  - Vivid fills (violet, green, the kind colours) always carry white text.
+ *  - Soft fills (lilac, light blue, white) always carry ink text.
+ *  - At most one vivid band in a row; between them white or a soft band.
+ * Every text/background pair meets WCAG 2.2 AA (white on the kind colours
+ * 5.0:1 or more, ink on light coral 10:1, light coral on violet 4.6:1).
  */
 :root {
   /* Base: white page, near-black ink. */
@@ -33,14 +36,16 @@
   --sky: #5c92ff;
   --green: #417360;
   --green-hover: #355e4f;
-  --yellow: #ffd900;
+  /* Warm accent from the first Norra design: small touches only. */
+  --coral: #ffb3a5;
+  --night: #1c2b4a;
 
   /* Actions: green for the main action, violet for the second. */
   --primary: var(--green);
   --primary-foreground: #ffffff;
   --primary-hover: var(--green-hover);
-  /* "Uw beurt" and highlights on violet: yellow. */
-  --accent: var(--yellow);
+  /* "Uw beurt" and small warm highlights: light coral. */
+  --accent: var(--coral);
   --accent-foreground: #1c1b1d;
   --secondary: var(--violet);
   --secondary-foreground: #ffffff;
@@ -58,7 +63,7 @@
   --input: #77737f;
   --border: #e2def0;
   --ring: #1c1b1d;
-  --ring-on-dark: var(--yellow);
+  --ring-on-dark: #ffffff;
   --disabled: #ecebf0;
   --disabled-border: #cfccd8;
   --disabled-foreground: #5b5866;
@@ -77,8 +82,8 @@
 }
 
 /*
- * Colours per kind of help. `--dienst-solid` with `--dienst-on` for the large
- * coloured blocks, `--dienst-bg` (a soft tint, ink text) for small surfaces,
+ * Colours per kind of help. `--dienst-solid` with white `--dienst-on` for the
+ * large coloured blocks, `--dienst-bg` (a soft tint, ink text) for small surfaces,
  * `--dienst-accent` for lines and dots. Never used for a status; the name is
  * always shown next to the colour.
  */
@@ -89,16 +94,16 @@
   --dienst-accent: #417360;
 }
 [data-dienst="companionship"] {
-  --dienst-solid: #9973f9;
-  --dienst-on: #1c1b1d;
+  --dienst-solid: #7650ee;
+  --dienst-on: #ffffff;
   --dienst-bg: #eeeaf9;
-  --dienst-accent: #9973f9;
+  --dienst-accent: #7650ee;
 }
 [data-dienst="outside_support"] {
-  --dienst-solid: #5c92ff;
-  --dienst-on: #1c1b1d;
+  --dienst-solid: #2f64e0;
+  --dienst-on: #ffffff;
   --dienst-bg: #dde7ff;
-  --dienst-accent: #5c92ff;
+  --dienst-accent: #2f64e0;
 }
 [data-dienst="digital_help"] {
   --dienst-solid: #4902f9;
@@ -107,16 +112,16 @@
   --dienst-accent: #4902f9;
 }
 [data-dienst="admin_help"] {
-  --dienst-solid: #ffd900;
-  --dienst-on: #1c1b1d;
-  --dienst-bg: #fff3b0;
-  --dienst-accent: #e0bd00;
+  --dienst-solid: #0b6e6d;
+  --dienst-on: #ffffff;
+  --dienst-bg: #d5eeec;
+  --dienst-accent: #0b6e6d;
 }
 [data-dienst="other"] {
-  --dienst-solid: #1c1b1d;
+  --dienst-solid: #1c2b4a;
   --dienst-on: #ffffff;
-  --dienst-bg: #f1f0f4;
-  --dienst-accent: #1c1b1d;
+  --dienst-bg: #e6e9f0;
+  --dienst-accent: #1c2b4a;
 }
 
 @theme inline {
@@ -136,7 +141,8 @@
   --color-violet-deep: var(--violet-deep);
   --color-lavender: var(--lavender);
   --color-green: var(--green);
-  --color-yellow: var(--yellow);
+  --color-coral: var(--coral);
+  --color-night: var(--night);
   --color-bright: var(--bright);
   --color-navy-light: var(--navy-light);
   --color-primary: var(--primary);
@@ -307,7 +313,7 @@
     outline-offset: 3px;
   }
 
-  /* On violet and green surfaces the focus ring is yellow. */
+  /* On violet and green surfaces the focus ring is white. */
   .on-dark:focus-visible,
   .on-dark :focus-visible {
     outline-color: var(--ring-on-dark);
