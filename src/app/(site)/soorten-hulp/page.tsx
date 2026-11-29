@@ -88,11 +88,11 @@ export default async function KindsOfHelpPage() {
           </aside>
         </div>
 
-        <div className="flex flex-col gap-5 border-2 border-foreground bg-card p-6 tablet:flex-row tablet:items-center tablet:justify-between">
+        <div className="flex flex-col gap-5 border-2 border-foreground bg-card p-6 tablet:flex-row tablet:items-center tablet:justify-between rounded-card">
           <div className="flex gap-4">
             <span
               aria-hidden="true"
-              className="flex size-11 shrink-0 items-center justify-center bg-muted"
+              className="flex size-11 shrink-0 items-center justify-center rounded-full bg-muted"
             >
               <PhoneIcon />
             </span>

@@ -2,9 +2,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
 import { ArrowRightIcon } from "@/components/icons";
-import { Chips } from "@/components/site/blocks";
 import { Photo, type PhotoName } from "@/components/site/photo";
-import { allMessages } from "@/i18n/messages";
 import { cn } from "@/lib/utils";
 import { kindSlugFor, kindsOfHelp, type KindCode } from "@/modules/site";
 
@@ -18,15 +16,16 @@ const PHOTO_OF: Readonly<Record<KindCode, PhotoName>> = {
 };
 
 /**
- * The six kinds of help as cards in their service colour (W1, W3, W7): photo,
- * name, short text, chips, the minimum age and "Bekijk". The whole card is
- * one link to `/soorten-hulp/[soort]`.
+ * The six kinds of help as large rounded blocks in their service colour (V2):
+ * the name, a short story of three sentences and "Bekijk" on top, the photo at
+ * the bottom. The whole block is one link to `/soorten-hulp/[soort]`. `full`
+ * adds the minimum age (W7).
  */
 export async function KindCards({
   variant = "compact",
   headingLevel = 3,
 }: {
-  /** `full`: with the short text and the minimum age (W7). */
+  /** `full`: with the minimum age or "Norra keurt eerst goed" (W7). */
   variant?: "compact" | "full";
   headingLevel?: 2 | 3;
 }) {
@@ -34,39 +33,24 @@ export async function KindCards({
   const kinds = await kindsOfHelp();
   const Heading = headingLevel === 2 ? "h2" : "h3";
   return (
-    <ul className="grid grid-cols-1 gap-4 tablet:grid-cols-2 lg:grid-cols-3">
+    <ul className="grid grid-cols-1 gap-5 tablet:grid-cols-2 lg:grid-cols-3">
       {kinds.map((kind) => {
         const code = kind.code as KindCode;
-        const photo = PHOTO_OF[code];
-        // The chips are a list; next-intl only types single texts, so read the typed messages.
-        const chips: string[] = Object.values(allMessages.Site.shared.kinds[code].chips);
         return (
           <li key={code} data-dienst={code} className="flex">
             <Link
               href={`/soorten-hulp/${kindSlugFor(code)}`}
               prefetch={false}
-              className="group flex w-full flex-col bg-dienst-bg no-underline outline-offset-4 hover:brightness-[1.03]"
+              className="group flex w-full flex-col overflow-hidden rounded-card bg-dienst-solid text-dienst-on no-underline outline-offset-4 transition-[filter] hover:brightness-[1.06]"
             >
-              <span className="block aspect-[16/9] overflow-hidden border-b-8 border-dienst-accent">
-                <Photo
-                  name={photo}
-                  alt=""
-                  sizes="(min-width: 1024px) 380px, (min-width: 600px) 50vw, 100vw"
-                />
-              </span>
-              <span className="flex flex-1 flex-col gap-3 p-5">
-                <Heading className="text-h3 underline-offset-4 group-hover:underline">
+              <span className="flex flex-1 flex-col gap-3 p-6 lg:p-7">
+                <Heading className="text-[1.444rem] leading-tight font-extrabold tracking-[-0.02em] underline-offset-4 group-hover:underline">
                   {t(`kinds.${code}.name`)}
                 </Heading>
-                {variant === "full" ? <span>{t(`kinds.${code}.short`)}</span> : null}
-                {chips.length > 0 ? <Chips items={chips} /> : null}
-                <span
-                  className={cn(
-                    "mt-auto flex items-center justify-between gap-3 pt-2 font-semibold",
-                  )}
-                >
+                <span className="leading-relaxed">{t(`kinds.${code}.story`)}</span>
+                <span className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-2 font-bold">
                   {variant === "full" ? (
-                    <span className="text-sm font-normal">
+                    <span className="text-sm font-semibold">
                       {kind.requiresSupportReview
                         ? t("kindsMeta.reviewFirst")
                         : t("kindsMeta.fromAge", { age: kind.minProviderAge })}
@@ -74,9 +58,19 @@ export async function KindCards({
                   ) : null}
                   <span className="inline-flex items-center gap-2">
                     {t("kindsMeta.view")}
-                    <ArrowRightIcon size={18} />
+                    <ArrowRightIcon
+                      size={18}
+                      className="transition-transform group-hover:translate-x-1"
+                    />
                   </span>
                 </span>
+              </span>
+              <span className={cn("mx-4 mb-4 block aspect-[16/10] overflow-hidden rounded-card")}>
+                <Photo
+                  name={PHOTO_OF[code]}
+                  alt=""
+                  sizes="(min-width: 1024px) 360px, (min-width: 600px) 45vw, 100vw"
+                />
               </span>
             </Link>
           </li>

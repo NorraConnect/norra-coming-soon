@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Lexend, Lexend_Exa } from "next/font/google";
+import { Figtree, Lexend_Exa } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
@@ -10,16 +10,17 @@ import "./globals.css";
 
 // SECURITY: next/font downloads the font files at build time and serves them
 // from this domain, so the CSP keeps font-src 'self' and no visitor IP goes to
-// Google (ADR-025).
-const lexend = Lexend({
+// Google.
+const figtree = Figtree({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-lexend",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-figtree",
   display: "swap",
 });
+/** Only for the "norra" wordmark. */
 const lexendExa = Lexend_Exa({
   subsets: ["latin"],
-  weight: ["600", "700"],
+  weight: ["700"],
   variable: "--font-lexend-exa",
   display: "swap",
 });
@@ -58,7 +59,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const t = await getTranslations("Common");
 
   return (
-    <html lang={locale} className={`h-full antialiased ${lexend.variable} ${lexendExa.variable}`}>
+    <html lang={locale} className={`h-full antialiased ${figtree.variable} ${lexendExa.variable}`}>
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <a
           href="#main-content"

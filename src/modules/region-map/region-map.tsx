@@ -74,7 +74,7 @@ export function RegionMap({
         })}
       </svg>
       {/* Feedback 29 November: a small credit on the map itself; the link opens in a new tab so the site stays open. */}
-      <figcaption className="absolute right-px bottom-px bg-card/85 px-1.5 py-0.5 text-[0.778rem] leading-snug text-foreground">
+      <figcaption className="absolute right-px bottom-px bg-card/85 px-1.5 py-0.5 text-[0.778rem] leading-snug text-foreground rounded-card">
         {attribution.text}{" "}
         <a
           href="https://www.openstreetmap.org/copyright"

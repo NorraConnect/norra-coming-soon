@@ -31,7 +31,7 @@ export async function ComingSoonPage({ part }: { part: ComingSoonPart }) {
   const t = await getTranslations("Site.comingSoon");
   return (
     <main id="main-content" className="flex flex-1 flex-col">
-      <div className="bg-card decor-diagonal">
+      <div className="bg-card ">
         <div className="mx-auto flex w-full max-w-page flex-col gap-6 page-gutter py-10 lg:px-10 lg:py-16">
           <Eyebrow>{t("eyebrow")}</Eyebrow>
           <h1 className="max-w-text text-h1">{t(`pages.${part}.title`)}</h1>
@@ -48,7 +48,7 @@ export async function ComingSoonPage({ part }: { part: ComingSoonPart }) {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="flex min-h-14 items-center bg-card px-5 font-semibold underline underline-offset-4"
+                  className="flex min-h-14 items-center bg-card px-5 font-semibold underline underline-offset-4 rounded-card"
                 >
                   {t(`links.${link.key}`)}
                 </Link>
@@ -70,7 +70,7 @@ export async function ComingSoonPage({ part }: { part: ComingSoonPart }) {
 export async function ComingSoonNotice({ part }: { part: "contactForm" | "regionForm" }) {
   const t = await getTranslations("Site.comingSoon");
   return (
-    <div className="flex max-w-text flex-col gap-2 border-l-4 border-foreground bg-surface-subtle p-6">
+    <div className="flex max-w-text flex-col gap-2 border-l-4 border-foreground bg-surface-subtle p-6 rounded-card">
       <p className="text-h3">{t(`${part}.title`)}</p>
       <p>{t(`${part}.text`)}</p>
     </div>

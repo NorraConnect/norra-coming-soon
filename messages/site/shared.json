@@ -37,7 +37,8 @@
         "b": "Planten",
         "c": "Meubels",
         "d": "Afval"
-      }
+      },
+      "story": "Een boodschap halen, de planten water geven of een kast in elkaar zetten. Een hulpaanbieder uit de buurt steekt graag de handen uit de mouwen. Zo blijft uw huis zoals u het wilt."
     },
     "companionship": {
       "name": "Gezelschap",
@@ -47,7 +48,8 @@
         "b": "Wandelen",
         "c": "Spelletjes",
         "d": "Voorlezen"
-      }
+      },
+      "story": "Samen koffie drinken, een rondje wandelen of een spelletje doen. Iemand uit de buurt maakt graag tijd voor u en een praatje. U bepaalt zelf hoe vaak en hoe lang."
     },
     "outside_support": {
       "name": "Ondersteuning buitenshuis",
@@ -57,7 +59,8 @@
         "b": "Ziekenhuis",
         "c": "Winkel",
         "d": "Gemeente"
-      }
+      },
+      "story": "Liever niet alleen naar de huisarts, het ziekenhuis of de winkel? Een hulpaanbieder gaat met u mee en wacht als dat nodig is. Daarna gaat u samen weer naar huis."
     },
     "digital_help": {
       "name": "Digitale hulp",
@@ -67,7 +70,8 @@
         "b": "Tablet",
         "c": "Wifi",
         "d": "Videobellen"
-      }
+      },
+      "story": "Doet de wifi het niet, of wilt u leren videobellen? Een hulpaanbieder legt rustig uit hoe uw telefoon, tablet of computer werkt. In uw eigen tempo, bij u thuis."
     },
     "admin_help": {
       "name": "Administratieve hulp",
@@ -76,12 +80,14 @@
         "a": "Post ordenen",
         "b": "Brieven",
         "c": "Formulieren"
-      }
+      },
+      "story": "Ligt er een stapel post, of snapt u een brief niet? Samen zet u de papieren op orde en kijkt u wat er moet gebeuren. U houdt zelf de regie over uw gegevens."
     },
     "other": {
       "name": "Andere hulpvraag?",
       "short": "Staat uw vraag er niet bij? Beschrijf hem. Norra kijkt of het kan.",
-      "chips": {}
+      "chips": {},
+      "story": "Staat uw vraag er niet tussen? Beschrijf wat u nodig heeft. Norra kijkt eerst of het past en neemt dan contact met u op."
     }
   },
   "kindsMeta": {

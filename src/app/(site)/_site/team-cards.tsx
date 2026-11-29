@@ -12,7 +12,7 @@ export async function TeamCards() {
   const t = await getTranslations("Site.about.team");
   const role = t("role");
   return (
-    <div className="flex items-center gap-5 bg-card p-5 lg:max-w-[30rem]">
+    <div className="flex items-center gap-5 bg-card p-5 lg:max-w-[30rem] rounded-card">
       <span className="block size-24 shrink-0 overflow-hidden rounded-full">
         <Photo name="team_luuk" alt={t("photoAlt")} sizes="96px" />
       </span>

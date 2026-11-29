@@ -89,7 +89,7 @@ export function FaqSearch({ topics }: { topics: readonly FaqTopic[] }) {
                 <li key={topic.key} className="shrink-0">
                   <a
                     href={`#${topic.anchor}`}
-                    className="inline-flex min-h-12 items-center border-2 border-foreground bg-card px-4 font-semibold whitespace-nowrap lg:border-0 lg:bg-transparent lg:px-2 lg:font-normal lg:whitespace-normal lg:underline lg:underline-offset-4"
+                    className="inline-flex min-h-12 items-center border-2 border-foreground bg-card px-4 font-semibold whitespace-nowrap lg:border-0 lg:bg-transparent lg:px-2 lg:font-normal lg:whitespace-normal lg:underline lg:underline-offset-4 rounded-card"
                   >
                     {topic.title}
                   </a>

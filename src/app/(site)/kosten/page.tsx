@@ -316,7 +316,7 @@ export default async function CostsPage() {
         {paymentLogos.length > 0 ? (
           <ul aria-label={t("how.logosLabel")} className="flex flex-wrap gap-2">
             {paymentLogos.map((logo) => (
-              <li key={logo} className="border border-input bg-card px-3 py-1 text-sm">
+              <li key={logo} className="border border-input bg-card px-3 py-1 text-sm rounded-card">
                 {logo}
               </li>
             ))}

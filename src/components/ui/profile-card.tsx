@@ -112,7 +112,7 @@ export function ProfileCard({
           <div className="flex min-w-0 flex-col gap-4 lg:col-start-2">{children}</div>
         ) : null}
       </div>
-      <div className="flex min-w-0 flex-col gap-4 border-t border-border bg-surface-subtle p-5 tablet:border-t-0 tablet:border-l tablet:p-6 [&_.btn]:w-full">
+      <div className="flex min-w-0 flex-col gap-4 border-t border-border bg-surface-subtle p-5 tablet:border-t-0 tablet:border-l tablet:p-6 [&_.btn]:w-full rounded-card">
         {aside}
       </div>
     </article>

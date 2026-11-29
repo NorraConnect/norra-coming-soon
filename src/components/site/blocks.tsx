@@ -8,35 +8,82 @@ import { cn } from "@/lib/utils";
 import { Photo, type PhotoName } from "./photo";
 
 /*
- * Building blocks of the public website (norra-design screens 1-website, W1–W11):
- * bands that alternate white and ice blue, a hero with a photo, cards, steps,
- * receipts, a closing call to action and the questions block. Texts come in as
- * props from messages/site/*.json; nothing here talks to the backend.
+ * Building blocks of the public website (V2): coloured bands with a slanted
+ * edge, a hero with a photo, rounded cards, steps, receipts, a closing call to
+ * action and the questions block. Texts come in as props from
+ * messages/site/*.json; nothing here talks to the backend.
  */
 
-const BAND_TONE = {
-  white: "bg-card",
-  ice: "bg-band",
-  page: "bg-background",
-  navy: "on-dark bg-secondary text-secondary-foreground [&_a:not(.btn)]:text-secondary-foreground",
+/** Light text and a yellow focus ring on the dark bands. */
+const ON_DARK = "on-dark text-white [&_a:not(.btn)]:text-white";
+
+/**
+ * The band colours. Each sets `--band-bg`, which the slanted edge reuses.
+ * `ice` and `page` are the soft pastels; `navy` is the vivid violet (the name
+ * is kept so pages written for the first design still work).
+ */
+export const BAND_TONE = {
+  white: "[--band-bg:var(--card)]",
+  ice: "[--band-bg:var(--band)]",
+  page: "[--band-bg:var(--band-blue)]",
+  navy: `[--band-bg:var(--violet)] ${ON_DARK}`,
+  deep: `[--band-bg:var(--violet-deep)] ${ON_DARK}`,
+  green: `[--band-bg:var(--green)] ${ON_DARK}`,
+  yellow: "[--band-bg:var(--yellow)]",
+  sky: "[--band-bg:var(--sky)]",
 } as const;
 
-/** A full-width band with the page gutters: 64 px apart on phones, 104 px on desktop. */
+export type BandTone = keyof typeof BAND_TONE;
+
+/**
+ * The slanted edge on top of a band, in the band's own colour, so the band
+ * rises into the one above it: a long slope with a step halfway. Decoration
+ * only (`aria-hidden`); `mirror` flips it for variety down the page.
+ */
+export function BandEdge({ mirror = false }: { mirror?: boolean }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 1440 80"
+      preserveAspectRatio="none"
+      className={cn(
+        "pointer-events-none absolute bottom-[calc(100%-1px)] left-0 h-[clamp(1.5rem,5vw,4.5rem)] w-full fill-[var(--band-bg)]",
+        mirror && "-scale-x-100",
+      )}
+    >
+      <path d="M0 80V58L820 10v40L1440 0v80Z" />
+    </svg>
+  );
+}
+
+/**
+ * A full-width band with the page gutters: 64 px apart on phones, 104 px on
+ * desktop. `edge` draws the slanted top edge (on by default; it is invisible
+ * when the band above has the same colour).
+ */
 export function Band({
   tone = "page",
   labelledBy,
   className,
+  edge = true,
+  mirror = false,
   children,
 }: {
-  tone?: keyof typeof BAND_TONE;
+  tone?: BandTone;
   /** Id of the band's h2, so the section is a named region. */
   labelledBy?: string;
   className?: string;
+  edge?: boolean;
+  mirror?: boolean;
   children: ReactNode;
 }) {
   return (
-    <section aria-labelledby={labelledBy} className={cn(BAND_TONE[tone], className)}>
-      <div className="mx-auto flex w-full max-w-page flex-col gap-8 page-gutter py-16 lg:px-10 xl:py-[5.778rem]">
+    <section
+      aria-labelledby={labelledBy}
+      className={cn("relative bg-[var(--band-bg)]", BAND_TONE[tone], className)}
+    >
+      {edge ? <BandEdge mirror={mirror} /> : null}
+      <div className="relative mx-auto flex w-full max-w-page flex-col gap-8 page-gutter py-16 lg:px-10 xl:py-[5.778rem]">
         {children}
       </div>
     </section>
@@ -79,7 +126,7 @@ export function DraftTag({ children }: { children: ReactNode }) {
   );
 }
 
-/** A photo with the offset colour block behind it (the design's only decoration on photos). */
+/** A rounded photo with an offset colour block behind it. */
 export function PhotoFrame({
   photo,
   alt,
@@ -101,11 +148,11 @@ export function PhotoFrame({
       <span
         aria-hidden="true"
         className={cn(
-          "absolute -top-4 -left-4 h-2/3 w-2/3",
-          dienst ? "bg-dienst-accent" : "bg-secondary",
+          "absolute -top-4 -left-4 h-2/3 w-2/3 rounded-card",
+          dienst ? "bg-dienst-solid" : "bg-yellow",
         )}
       />
-      <div className="relative h-full overflow-hidden">
+      <div className="relative h-full overflow-hidden rounded-card">
         <Photo name={photo} alt={alt} sizes={sizes} priority={priority ?? false} />
       </div>
     </div>
@@ -139,7 +186,7 @@ export function PhotoBadges({ label, badges }: { label: string; badges: readonly
         <li
           key={badge.title}
           className={cn(
-            "flex w-fit max-w-[18rem] flex-col border-l-4 border-primary bg-card px-4 py-2 text-foreground",
+            "flex w-fit max-w-[18rem] flex-col rounded-card bg-card px-4 py-2.5 text-foreground lg:shadow-badge",
             BADGE_POSITION[index],
           )}
         >
@@ -170,7 +217,7 @@ export function SiteHero({
   photoAlt,
   dienst,
   breadcrumb,
-  tone = "white",
+  tone = "page",
   badges,
 }: {
   eyebrow?: ReactNode;
@@ -183,14 +230,14 @@ export function SiteHero({
   photoAlt?: string;
   dienst?: string;
   breadcrumb?: ReactNode;
-  tone?: "white" | "navy";
+  tone?: BandTone;
   badges?: ReactNode;
 }) {
   return (
-    <div className={tone === "navy" ? BAND_TONE.navy : "bg-card"}>
+    <div className={cn("bg-[var(--band-bg)]", BAND_TONE[tone])}>
       <div
         className={cn(
-          "mx-auto grid w-full max-w-page grid-cols-[minmax(0,1fr)] items-center gap-10 page-gutter py-10 lg:px-10 lg:py-16",
+          "mx-auto grid w-full max-w-page grid-cols-[minmax(0,1fr)] items-center gap-10 page-gutter pt-10 pb-20 lg:px-10 lg:pt-16 lg:pb-28",
           photo ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" : "",
         )}
       >
@@ -226,7 +273,7 @@ export function Eyebrow({ children, dienst }: { children: ReactNode; dienst?: st
   return dienst ? (
     <span
       data-dienst={dienst}
-      className="inline-block bg-dienst-bg px-2 py-0.5 text-sm font-semibold text-foreground"
+      className="inline-block rounded-tag bg-dienst-solid px-2.5 py-0.5 text-sm font-semibold text-dienst-on"
     >
       {children}
     </span>
@@ -278,13 +325,13 @@ export function IconCard({
   children?: ReactNode;
 }) {
   return (
-    <div data-dienst={dienst} className="flex flex-col gap-3 bg-card p-6">
+    <div data-dienst={dienst} className="flex flex-col gap-3 rounded-card bg-card p-6 text-foreground">
       {icon ? (
         <span
           aria-hidden="true"
           className={cn(
-            "flex size-11 items-center justify-center",
-            dienst ? "bg-dienst-bg" : "bg-muted",
+            "flex size-12 items-center justify-center rounded-full",
+            dienst ? "bg-dienst-bg" : "bg-band",
           )}
         >
           {icon}
@@ -313,8 +360,8 @@ export function CardGrid({ columns = 3, children }: { columns?: 2 | 3 | 4; child
 }
 
 /**
- * A card with a navy number square ("1 Vertel wat u nodig heeft"); `band`
- * gives it the ice-blue fill for use on a white band.
+ * A rounded card with a violet number circle ("1 Vertel wat u nodig heeft");
+ * `band` gives it the soft lilac fill for use on a white band.
  */
 export function NumberedCard({
   number,
@@ -328,10 +375,15 @@ export function NumberedCard({
   surface?: "card" | "band";
 }) {
   return (
-    <li className={cn("flex flex-col gap-3 p-6", surface === "band" ? "bg-band" : "bg-card")}>
+    <li
+      className={cn(
+        "flex flex-col gap-3 rounded-card p-6 text-foreground",
+        surface === "band" ? "bg-band" : "bg-card",
+      )}
+    >
       <span
         aria-hidden="true"
-        className="on-dark flex size-10 items-center justify-center bg-secondary text-figure text-secondary-foreground"
+        className="on-dark flex size-11 items-center justify-center rounded-full bg-secondary text-figure text-secondary-foreground"
       >
         {number}
       </span>
@@ -357,7 +409,7 @@ export function BoundaryList({
     <div
       data-dienst={dienst}
       className={cn(
-        "flex flex-col gap-3 border-l-4 bg-card p-6",
+        "flex flex-col gap-3 rounded-card border-l-8 bg-card p-6 text-foreground",
         dienst ? "border-dienst-accent" : "border-foreground",
       )}
     >
@@ -385,7 +437,7 @@ export interface ReceiptLine {
 /** A receipt ("U betaalt € 28,03"): a bordered block with lines and a bold total. */
 export function Receipt({ title, lines }: { title: string; lines: readonly ReceiptLine[] }) {
   return (
-    <div className="flex flex-col gap-2 border-2 border-foreground bg-card p-6 text-foreground">
+    <div className="flex flex-col gap-2 rounded-card border-2 border-foreground bg-card p-6 text-foreground">
       <p className="text-caption">{title}</p>
       <dl className="flex flex-col">
         {lines.map((line) => (
@@ -407,9 +459,9 @@ export function Receipt({ title, lines }: { title: string; lines: readonly Recei
   );
 }
 
-/** A quiet note with a sky-blue left border. */
+/** A quiet rounded note with a sky-blue left border. */
 export function InfoStrip({ children }: { children: ReactNode }) {
-  return <div className="border-l-4 border-sky bg-card px-5 py-4">{children}</div>;
+  return <div className="rounded-card border-l-8 border-sky bg-card px-5 py-4 text-foreground">{children}</div>;
 }
 
 /** A timeline of steps in a row (on phones a list); one step can be highlighted in coral. */
@@ -492,7 +544,7 @@ export function Chips({ items }: { items: readonly string[] }) {
   return (
     <ul className="flex flex-wrap gap-1.5">
       {items.map((item) => (
-        <li key={item} className="rounded-tag border border-foreground px-2 text-sm">
+        <li key={item} className="rounded-full border border-current px-3 text-sm">
           {item}
         </li>
       ))}
@@ -516,8 +568,8 @@ export function CtaStrip({
     <div
       data-dienst={dienst}
       className={cn(
-        "flex flex-col gap-4 border-l-4 p-6 lg:flex-row lg:items-center lg:justify-between",
-        dienst ? "border-dienst-accent bg-dienst-bg" : "border-sky bg-card",
+        "flex flex-col gap-4 rounded-card p-6 text-foreground lg:flex-row lg:items-center lg:justify-between lg:p-8",
+        dienst ? "bg-dienst-bg" : "bg-band",
       )}
     >
       <div className="flex flex-col gap-1">
@@ -529,7 +581,7 @@ export function CtaStrip({
   );
 }
 
-/** The closing night-blue band: a question, one coral action and "Of bel …". */
+/** The closing violet block: a question, one green action and "Of bel …". */
 export function ClosingCta({
   title,
   text,
@@ -542,13 +594,17 @@ export function ClosingCta({
   call: { href: string; label: string };
 }) {
   return (
-    <div className="on-dark flex flex-col gap-5 bg-secondary decor-diagonal p-8 text-secondary-foreground lg:flex-row lg:items-center lg:justify-between lg:p-10 [&_a:not(.btn)]:text-secondary-foreground">
+    <div className="on-dark flex flex-col gap-5 rounded-card bg-secondary p-8 text-secondary-foreground lg:flex-row lg:items-center lg:justify-between lg:p-12 [&_a:not(.btn)]:text-secondary-foreground">
       <div className="flex flex-col gap-2">
         <p className="text-h2">{title}</p>
         <p>{text}</p>
       </div>
       <div className="flex flex-col gap-3">
-        <Link href={action.href} data-button="" className={buttonVariants()}>
+        <Link
+          href={action.href}
+          data-button=""
+          className={cn(buttonVariants(), "min-h-14 bg-yellow text-foreground hover:bg-yellow/90")}
+        >
           {action.label}
         </Link>
         <a
@@ -616,18 +672,18 @@ export function QuestionList({
   openFirst?: boolean;
 }) {
   return (
-    <div className="flex flex-col border-t-2 border-foreground">
+    <div className="flex flex-col gap-3">
       {questions.map((item, index) => (
         <details
           key={item.question}
           open={openFirst && index === 0}
-          className="group border-b border-border"
+          className="group rounded-card bg-band px-5 text-foreground open:bg-band-blue"
         >
-          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 font-semibold [&::-webkit-details-marker]:hidden">
+          <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-3 font-semibold [&::-webkit-details-marker]:hidden">
             {item.question}
             <ChevronDownIcon size={20} className="transition-transform group-open:rotate-180" />
           </summary>
-          <p className="pb-4 whitespace-pre-line">{item.answer}</p>
+          <p className="pb-5 whitespace-pre-line">{item.answer}</p>
         </details>
       ))}
     </div>
@@ -659,7 +715,7 @@ export function ButtonLink({
       className={cn(
         buttonVariants({ variant }),
         "no-underline",
-        size === "large" ? "min-h-16 px-8 py-3 text-[1.222rem]" : "",
+        size === "large" ? "min-h-16 px-8 py-3 text-[1.167rem]" : "",
         className,
       )}
     >

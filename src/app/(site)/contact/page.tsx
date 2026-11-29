@@ -42,14 +42,14 @@ export default async function ContactPage() {
         <ul className="grid grid-cols-1 gap-4 lg:grid-cols-3">
           <li
             id="bellen"
-            className="on-dark flex flex-col gap-3 bg-secondary p-6 text-secondary-foreground [&_a:not(.btn)]:text-secondary-foreground"
+            className="on-dark flex flex-col gap-3 bg-secondary p-6 text-secondary-foreground [&_a:not(.btn)]:text-secondary-foreground rounded-card"
           >
             <PhoneIcon size={26} />
             <h3 className="text-h3">{t("ways.call")}</h3>
             <p className="text-figure text-[1.556rem]">{call.number}</p>
             <p>{t("ways.hours")}</p>
           </li>
-          <li className="flex flex-col gap-3 bg-card p-6">
+          <li className="flex flex-col gap-3 bg-card p-6 rounded-card">
             <MailIcon size={26} />
             <h3 className="text-h3">{t("ways.email")}</h3>
             <a
@@ -60,7 +60,7 @@ export default async function ContactPage() {
             </a>
             <p>{t("ways.emailText")}</p>
           </li>
-          <li className="flex flex-col gap-3 bg-card p-6">
+          <li className="flex flex-col gap-3 bg-card p-6 rounded-card">
             <ChatIcon size={26} />
             <h3 className="text-h3">{t("ways.appointment")}</h3>
             <p>{t("ways.appointmentText")}</p>

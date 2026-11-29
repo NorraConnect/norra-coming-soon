@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { CheckIcon, LockIcon, PhoneIcon, ShieldIcon, StarIcon } from "@/components/icons";
 import {
   Band,
+  BandEdge,
   BandHeading,
   ButtonLink,
   ClosingCta,
@@ -50,17 +51,17 @@ async function HowItWorks() {
     text: t(`offer${String(n)}Text` as "offer1Text"),
   }));
   return (
-    <Band tone="white" labelledBy="how-title">
+    <Band tone="green" labelledBy="how-title" mirror>
+      <div className="group/how flex flex-col gap-6 rounded-card bg-card p-6 text-foreground tablet:p-10 [&_a:not(.btn)]:text-foreground">
       <h2 id="how-title" className="text-h2">
         {t("title")}
       </h2>
-      <div className="group/how flex flex-col gap-6">
-        <fieldset className="flex w-fit border-2 border-foreground">
+        <fieldset className="flex w-fit overflow-hidden rounded-full border-2 border-foreground">
           <legend className="sr-only">{t("switchLabel")}</legend>
           {(["seek", "offer"] as const).map((side) => (
             <label
               key={side}
-              className="flex min-h-12 cursor-pointer items-center px-5 font-semibold has-checked:bg-secondary has-checked:text-secondary-foreground has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-ring"
+              className="flex min-h-12 cursor-pointer items-center rounded-full px-5 font-semibold has-checked:bg-secondary has-checked:text-secondary-foreground has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-ring"
             >
               <input
                 type="radio"
@@ -95,7 +96,6 @@ async function HowItWorks() {
             />
           ))}
         </ol>
-      </div>
       <p>
         <Link
           href="/zo-werkt-het"
@@ -105,6 +105,7 @@ async function HowItWorks() {
           {t("more")}
         </Link>
       </p>
+      </div>
     </Band>
   );
 }
@@ -123,10 +124,10 @@ async function Story({
   const t = await getTranslations("Site.home.stories.items");
   const kinds = await getTranslations("Site.shared.kinds");
   return (
-    <li data-dienst={dienst} className="flex flex-col bg-band">
-      <div className="relative aspect-[16/10] overflow-hidden border-b-8 border-dienst-accent">
+    <li data-dienst={dienst} className="flex flex-col overflow-hidden rounded-card bg-dienst-bg">
+      <div className="relative m-3 mb-0 aspect-[16/10] overflow-hidden rounded-card">
         <Photo name={dienst} alt="" sizes="(min-width: 1024px) 380px, 100vw" />
-        <span className="absolute top-3 left-3 bg-dienst-bg px-2 py-0.5 text-sm font-semibold">
+        <span className="absolute top-3 left-3 rounded-tag bg-dienst-solid px-2.5 py-0.5 text-sm font-semibold text-dienst-on">
           {kinds(`${dienst}.name`)}
         </span>
       </div>
@@ -161,7 +162,11 @@ export default async function HomePage() {
     <main id="main-content" className="flex flex-1 flex-col">
       <SiteHero
         tone="navy"
-        eyebrow={<span className="font-semibold text-sky">{t("hero.prototype")}</span>}
+        eyebrow={
+          <span className="inline-block rounded-full bg-yellow px-3 py-1 text-sm font-bold text-foreground">
+            {t("hero.prototype")}
+          </span>
+        }
         title={t("hero.title")}
         intro={t("hero.intro")}
         actions={
@@ -173,7 +178,7 @@ export default async function HomePage() {
               href="/registreren/helpen?via=website_home"
               variant="outline"
               size="large"
-              className="border-card bg-card text-foreground hover:bg-surface-subtle"
+              className="border-white bg-white text-foreground hover:bg-band"
             >
               {shared("cta.offerHelp")}
             </ButtonLink>
@@ -223,8 +228,9 @@ export default async function HomePage() {
         }
       />
 
-      <section aria-label={t("trust.label")} className="border-b border-border bg-card">
-        <ul className="mx-auto grid w-full max-w-page grid-cols-1 gap-4 page-gutter py-6 tablet:grid-cols-3 lg:px-10">
+      <section aria-label={t("trust.label")} className="relative bg-[var(--band-bg)] [--band-bg:var(--card)]">
+        <BandEdge />
+        <ul className="relative mx-auto grid w-full max-w-page grid-cols-1 gap-4 page-gutter pt-6 pb-0 tablet:grid-cols-3 lg:px-10">
           {[
             { icon: <ShieldIcon />, title: t("trust.checked"), text: t("trust.checkedText") },
             { icon: <LockIcon />, title: t("trust.money"), text: t("trust.moneyText") },
@@ -234,8 +240,10 @@ export default async function HomePage() {
               text: t("trust.personText", { number: call.number }),
             },
           ].map((item) => (
-            <li key={item.title} className="flex gap-3">
-              <span className="mt-0.5">{item.icon}</span>
+            <li key={item.title} className="flex items-start gap-4 rounded-card bg-band p-4">
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-violet text-white">
+                {item.icon}
+              </span>
               <span className="flex flex-col">
                 <span className="font-semibold">{item.title}</span>
                 <span className="text-sm text-muted-foreground">{item.text}</span>
@@ -245,11 +253,7 @@ export default async function HomePage() {
         </ul>
       </section>
 
-      <NearbyRequests tone="ice" invite />
-
-      <HowItWorks />
-
-      <Band tone="ice" labelledBy="kinds-title">
+      <Band tone="white" labelledBy="kinds-title" edge={false}>
         <BandHeading id="kinds-title" title={t("kinds.title")} intro={t("kinds.intro")} />
         <KindCards />
         <p>
@@ -263,7 +267,12 @@ export default async function HomePage() {
         </p>
       </Band>
 
-      <Band tone="white" labelledBy="stories-title">
+      <HowItWorks />
+
+      <NearbyRequests tone="yellow" invite />
+
+
+      <Band tone="white" labelledBy="stories-title" mirror>
         <BandHeading id="stories-title" title={t("stories.title")} intro={t("stories.intro")} />
         <ul className="grid grid-cols-1 gap-4 lg:grid-cols-3">
           <Story story="s1" dienst="companionship" />
@@ -279,7 +288,7 @@ export default async function HomePage() {
             <ul className="flex flex-col gap-3">
               {[t("why.family"), t("why.neighbours"), t("why.care")].map((reason) => (
                 <li key={reason} className="flex gap-3">
-                  <span aria-hidden="true" className="mt-2 size-2.5 shrink-0 bg-primary" />
+                  <span aria-hidden="true" className="mt-2 size-2.5 shrink-0 rounded-full bg-primary" />
                   <span className="font-semibold">{reason}</span>
                 </li>
               ))}
@@ -309,7 +318,7 @@ export default async function HomePage() {
       </Band>
 
       {/* Safety and costs in one band (website review 15 November): both answer "can I trust this?". */}
-      <Band tone="navy" labelledBy="safety-title">
+      <Band tone="navy" labelledBy="safety-title" mirror>
         <BandHeading id="safety-title" title={t("safety.title")} intro={t("safety.intro")} />
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
           <div className="flex flex-col gap-6">
@@ -321,7 +330,9 @@ export default async function HomePage() {
                 { icon: <CheckIcon />, title: t("safety.money"), text: t("safety.moneyText") },
               ].map((item) => (
                 <li key={item.title} className="flex gap-4">
-                  <span className="mt-0.5 text-accent">{item.icon}</span>
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-yellow text-foreground">
+                    {item.icon}
+                  </span>
                   <span className="flex flex-col gap-1">
                     <span className="font-semibold">{item.title}</span>
                     <span>{item.text}</span>
@@ -364,7 +375,7 @@ export default async function HomePage() {
       </Band>
 
       {/* Feedback 28 November: after scrolling the whole page, both ways in once more. */}
-      <Band tone="ice">
+      <Band tone="page">
         <div className="flex flex-col gap-3 tablet:flex-row tablet:flex-wrap tablet:justify-center">
           <ButtonLink href="/registreren/helpen?via=website_home" variant="secondary" size="large">
             {shared("cta.offerHelp")}
@@ -384,7 +395,7 @@ export default async function HomePage() {
         />
       </Band>
 
-      <Band tone="ice">
+      <Band tone="yellow" mirror>
         <ClosingCta
           title={t("call.title")}
           text={t("call.text")}

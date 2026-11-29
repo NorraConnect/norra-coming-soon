@@ -1,39 +1,50 @@
 @import "tailwindcss";
 
 /*
- * Norra design tokens (norra-design/design-tokens, ADR-025), with shadcn/ui
- * names. Every text/background pair is checked against WCAG 2.2 AA in
- * tests/unit/design-tokens.test.ts; change a colour there too.
- * There is no dark mode (norra-design/docs/01: "Donkere modus nu niet").
+ * Norra V2: a bolder, more colourful look (feedback 29 November, after
+ * batmaid.ch): white and soft pastel bands, vivid violet, green and yellow
+ * blocks with rounded corners, and a slanted edge between bands. The token
+ * names stay those of shadcn/ui, so every page follows. Every text/background
+ * pair below meets WCAG 2.2 AA (white on violet 7.9:1, white on green 5.5:1,
+ * ink on lavender 5.1:1, ink on sky 5.7:1, ink on yellow 12.4:1).
  */
 :root {
-  /* Base: ice-blue page, white panels, night-blue text. */
-  --background: #eaf3fb;
-  --foreground: #1c2b4a;
+  /* Base: white page, near-black ink. */
+  --background: #ffffff;
+  --foreground: #1c1b1d;
   --card: #ffffff;
   --card-foreground: var(--foreground);
   --popover: #ffffff;
   --popover-foreground: var(--foreground);
-  --surface-subtle: #f7fbfe;
-  /* A tinted block inside a white panel; same tint as the page. */
-  --muted: #eaf3fb;
-  --muted-foreground: #4f5b73;
-  --sky: #a8cbf2;
-  /* The darker ice-blue bands of the website (W1–W11). */
-  --band: #dde9f5;
-  --bright: #4f8fe6;
-  --navy-light: #26385f;
+  --surface-subtle: #f7f6fc;
+  --muted: #f3f1fb;
+  --muted-foreground: #514e5a;
+  /* Soft bands: lilac and periwinkle. */
+  --band: #eeeaf9;
+  --band-blue: #dde7ff;
+  --bright: #5c92ff;
+  --navy-light: #6c3cfa;
 
-  /* Actions. BUSINESS RULE: coral only for the one main action per screen. */
-  --primary: #ff6f59;
-  --primary-foreground: #1c2b4a;
-  --primary-hover: #ff8b78;
-  /* Light coral: "uw beurt" (your turn). */
-  --accent: #ffb3a5;
-  --accent-foreground: #1c2b4a;
-  --secondary: #1c2b4a;
+  /* The palette. */
+  --violet: #4902f9;
+  --violet-deep: #3101a6;
+  --violet-hover: #3c02cc;
+  --lavender: #9973f9;
+  --sky: #5c92ff;
+  --green: #417360;
+  --green-hover: #355e4f;
+  --yellow: #ffd900;
+
+  /* Actions: green for the main action, violet for the second. */
+  --primary: var(--green);
+  --primary-foreground: #ffffff;
+  --primary-hover: var(--green-hover);
+  /* "Uw beurt" and highlights on violet: yellow. */
+  --accent: var(--yellow);
+  --accent-foreground: #1c1b1d;
+  --secondary: var(--violet);
   --secondary-foreground: #ffffff;
-  --secondary-hover: #2c3f66;
+  --secondary-hover: var(--violet-hover);
 
   /* Status. Raspberry is for errors and problems only. */
   --success: #1d6b3a;
@@ -44,53 +55,68 @@
   --destructive-hover: #8c0e30;
 
   /* Controls. */
-  --input: #7b8296;
-  --border: #cfddea;
-  --ring: #1c2b4a;
-  --ring-on-dark: #ff6f59;
-  --disabled: #e3eaf1;
-  --disabled-border: #c5d0dc;
-  --disabled-foreground: #5b6478;
+  --input: #77737f;
+  --border: #e2def0;
+  --ring: #1c1b1d;
+  --ring-on-dark: var(--yellow);
+  --disabled: #ecebf0;
+  --disabled-border: #cfccd8;
+  --disabled-foreground: #5b5866;
 
-  /* Shape: blocks are square (controls and tags: see @theme below). */
   --radius: 0;
   --duration: 150ms;
 }
 
-/* Controls 6 px, tags and statuses 4 px (at the 18 px root); the sticky bar shadow. */
+/* Rounded shapes: blocks and photos 16 px, controls 8 px, tags 6 px. */
 @theme {
-  --radius-control: 0.333rem;
-  --radius-tag: 0.222rem;
-  --shadow-sticky: 0 6px 20px rgb(28 43 74 / 0.12);
+  --radius-card: 0.889rem;
+  --radius-control: 0.444rem;
+  --radius-tag: 0.333rem;
+  --shadow-sticky: 0 6px 20px rgb(28 27 29 / 0.12);
+  --shadow-badge: 0 8px 24px rgb(28 27 29 / 0.14);
 }
 
 /*
- * Colours per kind of help. Never used for a status; the name is always shown
- * next to the colour. Text on a --dienst-bg is always night blue.
+ * Colours per kind of help. `--dienst-solid` with `--dienst-on` for the large
+ * coloured blocks, `--dienst-bg` (a soft tint, ink text) for small surfaces,
+ * `--dienst-accent` for lines and dots. Never used for a status; the name is
+ * always shown next to the colour.
  */
 [data-dienst="home_help"] {
-  --dienst-bg: #d3f0cf;
-  --dienst-accent: #6cc36a;
+  --dienst-solid: #417360;
+  --dienst-on: #ffffff;
+  --dienst-bg: #dcefe6;
+  --dienst-accent: #417360;
 }
 [data-dienst="companionship"] {
-  --dienst-bg: #ffd9e4;
-  --dienst-accent: #f28aae;
+  --dienst-solid: #9973f9;
+  --dienst-on: #1c1b1d;
+  --dienst-bg: #eeeaf9;
+  --dienst-accent: #9973f9;
 }
 [data-dienst="outside_support"] {
-  --dienst-bg: #cdf1ec;
-  --dienst-accent: #3fbfb0;
+  --dienst-solid: #5c92ff;
+  --dienst-on: #1c1b1d;
+  --dienst-bg: #dde7ff;
+  --dienst-accent: #5c92ff;
 }
 [data-dienst="digital_help"] {
-  --dienst-bg: #e6dcfb;
-  --dienst-accent: #9873e6;
+  --dienst-solid: #4902f9;
+  --dienst-on: #ffffff;
+  --dienst-bg: #e4dcff;
+  --dienst-accent: #4902f9;
 }
 [data-dienst="admin_help"] {
-  --dienst-bg: #ffe3cc;
-  --dienst-accent: #f7a35c;
+  --dienst-solid: #ffd900;
+  --dienst-on: #1c1b1d;
+  --dienst-bg: #fff3b0;
+  --dienst-accent: #e0bd00;
 }
 [data-dienst="other"] {
-  --dienst-bg: #ffffff;
-  --dienst-accent: #1c2b4a;
+  --dienst-solid: #1c1b1d;
+  --dienst-on: #ffffff;
+  --dienst-bg: #f1f0f4;
+  --dienst-accent: #1c1b1d;
 }
 
 @theme inline {
@@ -105,6 +131,12 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-sky: var(--sky);
   --color-band: var(--band);
+  --color-band-blue: var(--band-blue);
+  --color-violet: var(--violet);
+  --color-violet-deep: var(--violet-deep);
+  --color-lavender: var(--lavender);
+  --color-green: var(--green);
+  --color-yellow: var(--yellow);
   --color-bright: var(--bright);
   --color-navy-light: var(--navy-light);
   --color-primary: var(--primary);
@@ -130,6 +162,8 @@
   --color-disabled-foreground: var(--disabled-foreground);
   --color-dienst-bg: var(--dienst-bg);
   --color-dienst-accent: var(--dienst-accent);
+  --color-dienst-solid: var(--dienst-solid);
+  --color-dienst-on: var(--dienst-on);
 
   /* Explicit radii: the shadcn calc() on --radius: 0 would go negative. */
   --radius-sm: 0;
@@ -139,9 +173,11 @@
   --radius-2xl: 0;
   --radius-4xl: 0;
 
-  /* Lexend and Lexend Exa, self-hosted by next/font in src/app/layout.tsx. */
-  --font-sans: var(--font-lexend), system-ui, sans-serif;
-  --font-display: var(--font-lexend-exa), var(--font-lexend), system-ui, sans-serif;
+  /* Figtree for all text (open licence, close to the geometric look of the
+     example); Lexend Exa only for the "norra" wordmark. Self-hosted by next/font. */
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-display: var(--font-figtree), system-ui, sans-serif;
+  --font-wordmark: var(--font-lexend-exa), system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Breakpoints (board T0): phone < 600, tablet 600–1023, landscape 1024–1279, desktop ≥ 1280. */
@@ -159,36 +195,36 @@
   --text-sm: 0.889rem;
 }
 
-/* Headings and large numbers in Lexend Exa; sizes per norra-design/docs/01. */
+/* Headings: heavy and tight, as large bold statements. */
 @utility text-h1 {
   font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-weight: 800;
+  letter-spacing: -0.03em;
   line-height: 1.05;
-  font-size: 1.778rem;
+  font-size: 2.111rem;
   @media (width >= 37.5rem) {
-    font-size: 2.222rem;
+    font-size: 2.667rem;
   }
   @media (width >= 80rem) {
-    font-size: 3.556rem;
+    font-size: 3.778rem;
   }
 }
 @utility text-h2 {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: -0.025em;
-  line-height: 1.1;
-  font-size: 1.444rem;
+  line-height: 1.12;
+  font-size: 1.667rem;
   @media (width >= 37.5rem) {
-    font-size: 1.556rem;
+    font-size: 1.889rem;
   }
   @media (width >= 80rem) {
-    font-size: 2.222rem;
+    font-size: 2.444rem;
   }
 }
 @utility text-h3 {
   font-family: var(--font-sans);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.25;
   font-size: 1.167rem;
   @media (width >= 37.5rem) {
@@ -204,7 +240,7 @@
 }
 @utility text-figure {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: -0.02em;
 }
 /* Small uppercase caption above a group ("KEUZEKAARTEN"). */
@@ -271,7 +307,7 @@
     outline-offset: 3px;
   }
 
-  /* On night-blue surfaces the focus ring is coral (norra-design tokens). */
+  /* On violet and green surfaces the focus ring is yellow. */
   .on-dark:focus-visible,
   .on-dark :focus-visible {
     outline-color: var(--ring-on-dark);

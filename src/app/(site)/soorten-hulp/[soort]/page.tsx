@@ -197,7 +197,7 @@ async function Examples({ code }: { code: ListedKind }) {
           <li
             key={example}
             data-dienst={code}
-            className="flex flex-col gap-3 border-t-8 border-dienst-accent bg-card p-5"
+            className="flex flex-col gap-3 border-t-8 border-dienst-accent bg-card p-5 rounded-card"
           >
             <p>{t(`${code}.examples.${example}.quote`)}</p>
             <dl className="flex flex-col gap-1 text-sm text-muted-foreground">
@@ -235,7 +235,7 @@ async function PriceLine({ code, min, max }: { code: KindCode; min: number; max:
   const t = await getTranslations("Site.kinds.detail");
   const fee = await feePercentages();
   return (
-    <p className="flex gap-3 bg-band px-5 py-4">
+    <p className="flex gap-3 bg-band px-5 py-4 rounded-card">
       <EuroIcon className="mt-1 shrink-0" />
       <span>
         {t(`${code}.priceLine`, { min, max, fee: fee.requester })}{" "}
@@ -259,7 +259,7 @@ async function ReviewFirst() {
           <NumberedCard key={step} number={index + 1} title={t(step)} text={t(`${step}Text`)} />
         ))}
       </ol>
-      <div className="flex flex-col gap-2 border-l-4 border-foreground bg-card p-6">
+      <div className="flex flex-col gap-2 border-l-4 border-foreground bg-card p-6 rounded-card">
         <h3 className="font-semibold">{t("allowedTitle")}</h3>
         <p className="flex gap-3">
           <CheckIcon size={18} className="mt-1 shrink-0" />

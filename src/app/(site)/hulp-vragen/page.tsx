@@ -78,10 +78,10 @@ async function ForWhom() {
       </h2>
       <ul className="grid grid-cols-1 gap-4 tablet:grid-cols-2">
         {options.map((option) => (
-          <li key={option.title} className="flex gap-4 border-2 border-foreground bg-card p-6">
+          <li key={option.title} className="flex gap-4 border-2 border-foreground bg-card p-6 rounded-card">
             <span
               aria-hidden="true"
-              className="flex size-11 shrink-0 items-center justify-center bg-muted"
+              className="flex size-11 shrink-0 items-center justify-center rounded-full bg-muted"
             >
               {option.icon}
             </span>
@@ -144,7 +144,7 @@ async function LookInside() {
             {profile("checked")}
           </p>
           <p>{profile("quote")}</p>
-          <p className="on-dark flex min-h-12 items-center gap-2 self-start bg-secondary px-4 font-semibold text-secondary-foreground">
+          <p className="on-dark flex min-h-12 items-center gap-2 self-start bg-secondary px-4 font-semibold text-secondary-foreground rounded-card">
             <PlayIcon size={18} />
             {profile("video")}
           </p>
@@ -200,7 +200,7 @@ async function Caregivers() {
       <Band tone="navy" labelledBy="caregivers-title">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
           <div className="flex max-w-text flex-col gap-3">
-            <span className="text-caption text-sky">{t("eyebrow")}</span>
+            <span className="text-caption text-yellow">{t("eyebrow")}</span>
             <h2 id="caregivers-title" className="text-h2">
               {t("title")}
             </h2>
@@ -218,7 +218,7 @@ async function Caregivers() {
           <ul className="grid grid-cols-1 gap-3 tablet:grid-cols-2">
             {(["far", "work", "alone", "air"] as const).map((key) => (
               <li key={key} className="flex gap-3">
-                <span aria-hidden="true" className="mt-2 size-2.5 shrink-0 bg-primary" />
+                <span aria-hidden="true" className="mt-2 size-2.5 shrink-0 rounded-full bg-primary" />
                 <span>
                   <span className="font-semibold">{recognise(key)}.</span> {recognise(`${key}Text`)}
                 </span>
@@ -229,13 +229,13 @@ async function Caregivers() {
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <ul className="grid grid-cols-1 gap-4 tablet:grid-cols-2">
             {points.map((point) => (
-              <li key={point.key} className="flex flex-col gap-2 bg-navy-light p-6">
+              <li key={point.key} className="flex flex-col gap-2 rounded-card bg-white/10 p-6">
                 <h3 className="text-h3">{point.title}</h3>
                 <p>{point.text}</p>
               </li>
             ))}
           </ul>
-          <figure className="flex flex-col gap-3 border-4 border-sky bg-card p-5 text-foreground">
+          <figure className="flex flex-col gap-3 border-4 border-sky bg-card p-5 text-foreground rounded-card">
             <span
               aria-hidden="true"
               className="font-display text-[1.333rem] leading-none font-bold tracking-[-0.04em]"
@@ -316,7 +316,7 @@ export default async function AskHelpPage() {
       <Band tone="ice" labelledBy="kinds-title">
         <BandHeading id="kinds-title" title={t("kinds.title")} intro={t("kinds.intro")} />
         <KindCards />
-        <p className="flex gap-3 border-2 border-dashed border-input bg-card px-5 py-4">
+        <p className="flex gap-3 border-2 border-dashed border-input bg-card px-5 py-4 rounded-card">
           <InfoIcon size={20} className="mt-1" />
           <span>
             <strong className="font-semibold">{t("kinds.notLabel")}</strong> {t("kinds.notText")}
@@ -346,7 +346,7 @@ export default async function AskHelpPage() {
             {t("steps.all")}
           </Link>
         </p>
-        <div className="flex gap-4 border-l-4 border-primary bg-card p-6">
+        <div className="flex gap-4 border-l-4 border-primary bg-card p-6 rounded-card">
           <EuroIcon className="mt-1 shrink-0" />
           <div className="flex flex-col gap-2">
             <h3 className="text-h3">{t("costs.title")}</h3>

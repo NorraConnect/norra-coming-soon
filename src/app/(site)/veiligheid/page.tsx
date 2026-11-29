@@ -92,7 +92,7 @@ async function Checks({ groups }: { groups: readonly CheckGroup[] }) {
         {groups.map((group) => (
           <div
             key={group.title}
-            className="flex flex-col gap-3 border-t-4 border-secondary bg-card p-6"
+            className="flex flex-col gap-3 border-t-4 border-secondary bg-card p-6 rounded-card"
           >
             <h3 className="text-h3">{group.title}</h3>
             {list(group.items)}
@@ -125,11 +125,11 @@ async function Moments() {
             >
               <span
                 aria-hidden="true"
-                className="on-dark relative flex size-11 shrink-0 items-center justify-center bg-secondary text-secondary-foreground"
+                className="on-dark relative flex size-11 shrink-0 items-center justify-center rounded-full bg-secondary text-secondary-foreground"
               >
                 {moment.icon}
               </span>
-              <div className="flex flex-1 flex-col gap-1 bg-card p-5">
+              <div className="flex flex-1 flex-col gap-1 bg-card p-5 rounded-card">
                 <h3 className="font-semibold">{moment.title}</h3>
                 <p>{moment.text}</p>
               </div>
@@ -157,17 +157,17 @@ async function Money() {
     { icon: <EuroIcon />, title: t("paidOut"), text: t("paidOutText") },
   ];
   return (
-    <Band tone="navy" labelledBy="money-title" className="decor-diagonal">
+    <Band tone="navy" labelledBy="money-title" className="">
       <BandHeading id="money-title" title={t("title")} intro={t("intro")} />
       <ol className="grid grid-cols-1 gap-3 tablet:grid-cols-2 lg:grid-cols-4 lg:gap-10">
         {steps.map((step, index) => (
           <li
             key={step.title}
-            className="relative flex gap-4 bg-navy-light p-5 lg:flex-col lg:gap-3"
+            className="relative flex gap-4 rounded-card bg-white/10 p-5 lg:flex-col lg:gap-3"
           >
             <span
               aria-hidden="true"
-              className="flex size-8 shrink-0 items-center justify-center bg-secondary font-bold lg:hidden"
+              className="flex size-8 shrink-0 items-center justify-center rounded-full bg-secondary font-bold lg:hidden"
             >
               {index + 1}
             </span>

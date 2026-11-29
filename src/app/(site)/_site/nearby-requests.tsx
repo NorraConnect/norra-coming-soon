@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
-import { Band, BandHeading, ButtonLink } from "@/components/site/blocks";
+import { Band, BandHeading, ButtonLink, type BandTone } from "@/components/site/blocks";
 import { feePercentages, hourlyBand } from "@/modules/site";
 
 /**
@@ -16,7 +16,7 @@ export async function NearbyRequests({
   tone = "white",
   invite = false,
 }: {
-  tone?: "white" | "ice" | "page";
+  tone?: BandTone;
   invite?: boolean;
 }) {
   const t = await getTranslations("Site.shared.nearby");
@@ -29,7 +29,7 @@ export async function NearbyRequests({
       {invite ? (
         <section
           aria-labelledby="nearby-invite-title"
-          className="on-dark flex flex-col gap-5 bg-secondary p-6 text-secondary-foreground lg:flex-row lg:items-center lg:justify-between lg:p-8"
+          className="on-dark flex flex-col gap-5 rounded-card bg-secondary p-6 text-secondary-foreground lg:flex-row lg:items-center lg:justify-between lg:p-8"
         >
           <div className="flex max-w-text flex-col gap-2">
             <h3 id="nearby-invite-title" className="text-h3">

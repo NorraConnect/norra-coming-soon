@@ -8,7 +8,16 @@ De informatieve website van Norra, zolang het platform zelf nog niet live is. He
 
 ## Techniek
 
-Next.js (App Router) met `output: "export"`: de build maakt gewone HTML-bestanden in `out/`. Teksten staan in `messages/` (u-vorm, B1), het ontwerp volgt het Norra-ontwerpsysteem (Tailwind, Lexend en Lexend Exa, zelf gehost via `next/font`).
+Next.js (App Router) met `output: "export"`: de build maakt gewone HTML-bestanden in `out/`. Teksten staan in `messages/` (u-vorm, B1).
+
+## Ontwerp V2
+
+Een kleurrijker, moderner ontwerp: witte en zachte pastelvlakken, felle paarse, groene en gele blokken met ronde hoeken, en een schuine rand tussen de secties.
+
+- **Kleuren** staan als tokens in `src/app/globals.css`: paars `#4902F9`, diep paars `#3101A6`, lavendel `#9973F9`, helderblauw `#5C92FF`, groen `#417360` (hoofdknop), geel `#FFD900`, zacht lila `#EEEAF9` en zacht blauw `#DDE7FF`. Elk paar tekst/achtergrond haalt WCAG AA: witte tekst op paars en groen, donkere tekst op lavendel, helderblauw en geel.
+- **Soorten hulp** hebben elk een eigen volle kleur (`--dienst-solid`), met een zachte tint (`--dienst-bg`) voor kleine vlakken.
+- **Lettertype**: Figtree (open licentie) voor alle tekst; Lexend Exa alleen voor het woordmerk "norra". Beide zelf gehost via `next/font`.
+- **Secties** (`Band` in `src/components/site/blocks.tsx`) hebben een kleur (`tone`) en standaard een schuine bovenrand in hun eigen kleur (`edge`, `mirror`).
 
 ```bash
 pnpm install

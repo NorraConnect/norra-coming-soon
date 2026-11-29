@@ -70,7 +70,7 @@ export default async function FaqPage() {
         <FaqSearch topics={topics} />
         <section
           aria-labelledby="not-listed-title"
-          className="on-dark flex max-w-text flex-col gap-2 bg-secondary p-5 text-secondary-foreground [&_a:not(.btn)]:text-secondary-foreground"
+          className="on-dark flex max-w-text flex-col gap-2 bg-secondary p-5 text-secondary-foreground [&_a:not(.btn)]:text-secondary-foreground rounded-card"
         >
           <h2 id="not-listed-title" className="text-h3">
             {t("notListed")}

@@ -52,7 +52,7 @@ function Timeline({
           <span className="flex shrink-0 flex-col items-center">
             <span
               aria-hidden="true"
-              className="on-dark flex size-12 items-center justify-center bg-secondary text-figure text-secondary-foreground"
+              className="on-dark flex size-12 items-center justify-center rounded-full bg-secondary text-figure text-secondary-foreground"
             >
               {index + 1}
             </span>
@@ -60,7 +60,7 @@ function Timeline({
               <span aria-hidden="true" className="w-0.5 flex-1 bg-sky" />
             ) : null}
           </span>
-          <div className="mb-4 flex flex-1 items-start justify-between gap-4 bg-card p-5">
+          <div className="mb-4 flex flex-1 items-start justify-between gap-4 bg-card p-5 rounded-card">
             <div className="flex flex-col gap-2">
               <h3 className="text-h3">{step.title}</h3>
               <p>{step.text}</p>
@@ -140,12 +140,12 @@ export default async function HowItWorksPage() {
         </h2>
         <div className="group/how grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <div className="flex flex-col gap-6">
-            <fieldset className="flex w-fit border-2 border-foreground bg-card">
+            <fieldset className="flex w-fit overflow-hidden rounded-full border-2 border-foreground bg-card">
               <legend className="sr-only">{t("steps.switchLabel")}</legend>
               {(["seek", "offer"] as const).map((side) => (
                 <label
                   key={side}
-                  className="flex min-h-12 cursor-pointer items-center px-5 font-semibold has-checked:bg-secondary has-checked:text-secondary-foreground has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-ring"
+                  className="flex min-h-12 cursor-pointer items-center rounded-full px-5 font-semibold has-checked:bg-secondary has-checked:text-secondary-foreground has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-ring"
                 >
                   <input
                     type="radio"
@@ -174,7 +174,7 @@ export default async function HowItWorksPage() {
             aria-labelledby="side-title"
             className="flex flex-col gap-4 tablet:order-first lg:order-none lg:mt-19"
           >
-            <div className="on-dark flex flex-col gap-3 bg-secondary p-6 text-secondary-foreground">
+            <div className="on-dark flex flex-col gap-3 bg-secondary p-6 text-secondary-foreground rounded-card">
               <h2 id="side-title" className="text-h3">
                 {t("side.title")}
               </h2>
@@ -192,7 +192,7 @@ export default async function HowItWorksPage() {
                 {shared("cta.offerHelp")}
               </ButtonLink>
             </div>
-            <div className="flex flex-col gap-1 bg-card p-5">
+            <div className="flex flex-col gap-1 bg-card p-5 rounded-card">
               <p className="font-semibold">{t("side.questions")}</p>
               <a href={call.href} className={`${linkClass} gap-2`}>
                 <PhoneIcon size={20} />
@@ -205,7 +205,7 @@ export default async function HowItWorksPage() {
           </aside>
         </div>
 
-        <div className="flex flex-col gap-4 border-l-4 border-foreground bg-card p-6 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-4 border-l-4 border-foreground bg-card p-6 lg:flex-row lg:items-center lg:justify-between rounded-card">
           <div className="flex gap-3">
             <ShieldIcon className="mt-1" />
             <div className="flex flex-col gap-1">
@@ -228,14 +228,14 @@ export default async function HowItWorksPage() {
           {t("scope.title")}
         </h2>
         <div className="grid grid-cols-1 gap-4 tablet:grid-cols-2">
-          <div className="flex flex-col gap-3 bg-card p-6">
+          <div className="flex flex-col gap-3 bg-card p-6 rounded-card">
             <h3 className="text-h3">{t("scope.does")}</h3>
             <ul className="flex flex-col border-t border-border">
               {(["does1", "does2", "does3", "does4"] as const).map((key) => (
                 <li key={key} className="flex gap-3 border-b border-border py-3 last:border-b-0">
                   <span
                     aria-hidden="true"
-                    className="on-dark flex size-6 shrink-0 items-center justify-center bg-secondary text-secondary-foreground"
+                    className="on-dark flex size-6 shrink-0 items-center justify-center rounded-full bg-secondary text-secondary-foreground"
                   >
                     <CheckIcon size={16} />
                   </span>
@@ -244,7 +244,7 @@ export default async function HowItWorksPage() {
               ))}
             </ul>
           </div>
-          <div className="flex flex-col gap-3 bg-card p-6">
+          <div className="flex flex-col gap-3 bg-card p-6 rounded-card">
             <h3 className="text-h3">{t("scope.doesNot")}</h3>
             <ul className="flex flex-col border-t border-border">
               {(["doesNot1", "doesNot2", "doesNot3", "doesNot4"] as const).map((key) => (

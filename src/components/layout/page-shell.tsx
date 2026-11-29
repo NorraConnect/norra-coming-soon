@@ -120,8 +120,8 @@ export function PageShell({
           data-dienst={service}
           className={
             service
-              ? "bg-dienst-bg decor-diagonal text-foreground"
-              : "on-dark bg-secondary decor-diagonal text-secondary-foreground [&_a:not(.btn)]:text-secondary-foreground"
+              ? "bg-dienst-bg  text-foreground"
+              : "on-dark bg-secondary  text-secondary-foreground [&_a:not(.btn)]:text-secondary-foreground"
           }
         >
           <div className="mx-auto flex w-full max-w-page flex-col gap-6 page-gutter py-8 lg:flex-row lg:items-center lg:justify-between lg:px-10 lg:py-12">

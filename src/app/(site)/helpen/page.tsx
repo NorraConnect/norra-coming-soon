@@ -62,7 +62,7 @@ async function KindsTable() {
     <Band tone="ice" labelledBy="kinds-title">
       <BandHeading id="kinds-title" title={t("title")} intro={t("intro")} />
       <SiteTable caption={t("caption")} head={[t("kind"), t("examples"), t("age")]} rows={rows} />
-      <p className="flex gap-3 border-2 border-dashed border-input bg-card px-5 py-4">
+      <p className="flex gap-3 border-2 border-dashed border-input bg-card px-5 py-4 rounded-card">
         <InfoIcon size={20} className="mt-1" />
         <span>
           <strong className="font-semibold">{t("neverLabel")}</strong> {t("neverText")}
@@ -93,7 +93,7 @@ async function Screening() {
                 <li key={step.key} className="flex gap-4 border-b border-border py-3">
                   <span
                     aria-hidden="true"
-                    className="on-dark flex size-9 shrink-0 items-center justify-center bg-secondary text-figure text-secondary-foreground"
+                    className="on-dark flex size-9 shrink-0 items-center justify-center rounded-full bg-secondary text-figure text-secondary-foreground"
                   >
                     {index + 1}
                   </span>
@@ -112,7 +112,7 @@ async function Screening() {
               alt={t("photoAlt")}
               sizes="(min-width: 1024px) 440px, 100vw"
             />
-            <div className="flex flex-col gap-3 border-l-4 border-foreground bg-muted p-6">
+            <div className="flex flex-col gap-3 border-l-4 border-foreground bg-muted p-6 rounded-card">
               <h3 className="font-semibold">{t("whyTitle")}</h3>
               <p>{t("whyText")}</p>
               <p className="text-sm text-muted-foreground">{t("duration")}</p>
@@ -141,7 +141,7 @@ async function Agreements() {
           </h2>
           <ul className="flex flex-col">
             {items.map((item) => (
-              <li key={item.key} className="flex gap-3 border-b border-navy-light py-3">
+              <li key={item.key} className="flex gap-3 border-b border-white/25 py-3">
                 <CheckIcon size={20} className="mt-1" />
                 <span className="flex flex-col">
                   <span className="font-semibold">{item.title}</span>
@@ -157,7 +157,7 @@ async function Agreements() {
           </p>
         </div>
         {/* COMPLIANCE: DAC7, the tax details are asked before the first payout. */}
-        <div className="flex flex-col gap-2 bg-navy-light p-6">
+        <div className="flex flex-col gap-2 rounded-card bg-white/10 p-6">
           <h3 className="font-semibold">{t("taxTitle")}</h3>
           <p>{t("taxText")}</p>
         </div>
@@ -201,7 +201,7 @@ export default async function OfferHelpPage() {
         }
         note={
           // What a provider earns is their first question (website review 15 November).
-          <span className="flex gap-3 border-l-4 border-primary bg-band px-4 py-3">
+          <span className="flex gap-3 border-l-4 border-primary bg-band px-4 py-3 rounded-card">
             <EuroIcon className="mt-1 shrink-0" />
             <span>{t("hero.earn", { min: band.min, max: band.max, fee: fee.provider })}</span>
           </span>
