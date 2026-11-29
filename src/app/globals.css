@@ -36,8 +36,8 @@
   --violet-hover: #3c02cc;
   --lavender: #9973f9;
   --sky: #5c92ff;
-  --green: #417360;
-  --green-hover: #355e4f;
+  --green: #0f7d5f;
+  --green-hover: #0b6a50;
   /* Light lavender: small accents (photo block, footer titles). */
   --lilac: #cbb9ff;
   --night: #1c2b4a;
@@ -90,10 +90,10 @@
  * always shown next to the colour.
  */
 [data-dienst="home_help"] {
-  --dienst-solid: #417360;
+  --dienst-solid: #0f7d5f;
   --dienst-on: #ffffff;
-  --dienst-bg: #dcefe6;
-  --dienst-accent: #417360;
+  --dienst-bg: #d3efe5;
+  --dienst-accent: #0f7d5f;
 }
 [data-dienst="companionship"] {
   --dienst-solid: #7650ee;
@@ -114,16 +114,16 @@
   --dienst-accent: #4902f9;
 }
 [data-dienst="admin_help"] {
-  --dienst-solid: #3a7d1f;
+  --dienst-solid: #3b7a1e;
   --dienst-on: #ffffff;
   --dienst-bg: #e3f0d6;
-  --dienst-accent: #3a7d1f;
+  --dienst-accent: #3b7a1e;
 }
 [data-dienst="other"] {
-  --dienst-solid: #1c2b4a;
+  --dienst-solid: #1f3a7a;
   --dienst-on: #ffffff;
-  --dienst-bg: #e6e9f0;
-  --dienst-accent: #1c2b4a;
+  --dienst-bg: #e2e8f5;
+  --dienst-accent: #1f3a7a;
 }
 
 @theme inline {

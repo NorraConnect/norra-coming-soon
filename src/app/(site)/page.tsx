@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
-import { CheckIcon, LockIcon, PhoneIcon, ShieldIcon, StarIcon } from "@/components/icons";
+import { CheckIcon, LockIcon, PhoneIcon, ShieldIcon } from "@/components/icons";
 import {
   Band,
   BandEdge,
@@ -17,6 +17,7 @@ import {
   SiteHero,
 } from "@/components/site/blocks";
 import { Photo } from "@/components/site/photo";
+import { StarRating } from "@/components/site/star-rating";
 import { costExample, feePercentages, hourlyBand } from "@/modules/site";
 
 import { callNorra } from "../_chrome/call-norra";
@@ -215,10 +216,12 @@ export default async function HomePage() {
                 title: t("hero.badges.providerName"),
                 lines: [
                   t("hero.badges.providerRole"),
-                  <span key="rating" className="inline-flex items-center gap-1">
-                    <StarIcon size={16} />
-                    {t("hero.badges.providerRating")}
-                  </span>,
+                  <StarRating
+                    key="rating"
+                    value={4.6}
+                    short={t("hero.badges.providerRatingShort")}
+                    label={t("hero.badges.providerRating")}
+                  />,
                 ],
               },
               {

@@ -14,8 +14,8 @@ Next.js (App Router) met `output: "export"`: de build maakt gewone HTML-bestande
 
 Een kleurrijker, moderner ontwerp: vooral wit en zachte pastelvlakken, met hier en daar een fel gekleurde sectie, ronde blokken en een schuine rand tussen de secties.
 
-- **Kleuren** staan als tokens in `src/app/globals.css`: paars `#4902F9`, diep paars `#3101A6` (footer), groen `#417360` (hoofdknop), licht lavendel `#CBB9FF` (kleine accenten), zacht lila `#EEEAF9` en zacht blauw `#DDE7FF`. Nachtblauw `#1C2B4A` komt uit het eerste Norra-ontwerp.
-- **Soorten hulp** hebben elk een eigen volle kleur met witte tekst: groen `#417360`, lavendel `#7650EE`, blauw `#2F64E0`, paars `#4902F9`, grasgroen `#3A7D1F` en nachtblauw `#1C2B4A` (andere hulpvraag). Daarnaast een zachte tint voor kleine vlakken.
+- **Kleuren** staan als tokens in `src/app/globals.css`: paars `#4902F9`, diep paars `#3101A6` (footer), jadegroen `#0F7D5F` (hoofdknop), licht lavendel `#CBB9FF` (kleine accenten), zacht lila `#EEEAF9` en zacht blauw `#DDE7FF`. Nachtblauw `#1C2B4A` komt uit het eerste Norra-ontwerp.
+- **Soorten hulp** hebben elk een eigen volle kleur met witte tekst: jadegroen `#0F7D5F`, lavendel `#7650EE`, blauw `#2F64E0`, paars `#4902F9`, bladgroen `#3B7A1E` en nachtblauw `#1F3A7A` (andere hulpvraag). Alle zes zijn even fel, zodat geen kleur eruit springt. Daarnaast een zachte tint voor kleine vlakken.
 - **Regels voor kleurgebruik**: op een volle kleur staat altijd witte tekst, op een zacht vlak altijd donkere tekst. Nooit twee volle secties achter elkaar; daartussen wit of een zacht vlak. Een knop op een volle kleur is wit met donkere tekst; op wit of een zacht vlak is de hoofdknop groen en de tweede knop paars. Elk paar haalt WCAG AA (witte tekst op de dienstkleuren minimaal 5:1).
 - **Lettertype**: Figtree (open licentie) voor alle tekst; Lexend Exa alleen voor het woordmerk "norra". Beide zelf gehost via `next/font`.
 - **Menu**: zes items, "Bel Norra" en "Inloggen" als gewone links, op één regel vanaf 1280 px; daaronder een menuknop.
