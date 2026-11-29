@@ -17,8 +17,8 @@ const PHOTO_OF: Readonly<Record<KindCode, PhotoName>> = {
 
 /**
  * The six kinds of help as large rounded blocks in their service colour (V2):
- * the name, a short story of three sentences and "Bekijk" on top, the photo at
- * the bottom. The whole block is one link to `/soorten-hulp/[soort]`. `full`
+ * the name and a short story of three sentences on top, a small arrow in the
+ * corner, the photo at the bottom. The whole block is one link to `/soorten-hulp/[soort]`. `full`
  * adds the minimum age (W7).
  */
 export async function KindCards({
@@ -41,29 +41,27 @@ export async function KindCards({
             <Link
               href={`/soorten-hulp/${kindSlugFor(code)}`}
               prefetch={false}
-              className="group flex w-full flex-col overflow-hidden rounded-card bg-dienst-solid text-dienst-on no-underline outline-offset-4 transition-[filter] hover:brightness-[1.06]"
+              className="group relative flex w-full flex-col overflow-hidden rounded-card bg-dienst-solid text-dienst-on no-underline outline-offset-4 transition-[filter] hover:brightness-[1.06]"
             >
+              {/* A small arrow in the corner shows the block is a link, without a "Bekijk" row. */}
+              <span
+                aria-hidden="true"
+                className="absolute top-5 right-5 flex size-9 items-center justify-center rounded-full bg-white/20 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 lg:top-6 lg:right-6"
+              >
+                <ArrowRightIcon size={18} className="-rotate-45" />
+              </span>
               <span className="flex flex-1 flex-col gap-3 p-6 lg:p-7">
-                <Heading className="text-[1.444rem] leading-tight font-extrabold tracking-[-0.02em] underline-offset-4 group-hover:underline">
+                <Heading className="pr-12 text-[1.444rem] leading-tight font-extrabold tracking-[-0.02em] underline-offset-4 group-hover:underline">
                   {t(`kinds.${code}.name`)}
                 </Heading>
                 <span className="leading-relaxed">{t(`kinds.${code}.story`)}</span>
-                <span className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-2 font-bold">
-                  {variant === "full" ? (
-                    <span className="text-sm font-semibold">
-                      {kind.requiresSupportReview
-                        ? t("kindsMeta.reviewFirst")
-                        : t("kindsMeta.fromAge", { age: kind.minProviderAge })}
-                    </span>
-                  ) : null}
-                  <span className="inline-flex items-center gap-2">
-                    {t("kindsMeta.view")}
-                    <ArrowRightIcon
-                      size={18}
-                      className="transition-transform group-hover:translate-x-1"
-                    />
+                {variant === "full" ? (
+                  <span className="mt-auto pt-1 text-sm font-semibold">
+                    {kind.requiresSupportReview
+                      ? t("kindsMeta.reviewFirst")
+                      : t("kindsMeta.fromAge", { age: kind.minProviderAge })}
                   </span>
-                </span>
+                ) : null}
               </span>
               <span className={cn("mx-4 mb-4 block aspect-[2/1] overflow-hidden rounded-card tablet:aspect-[16/10]")}>
                 <Photo
