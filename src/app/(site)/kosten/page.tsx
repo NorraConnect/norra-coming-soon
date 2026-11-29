@@ -101,40 +101,6 @@ async function PhoneDisclosure({
   );
 }
 
-/** One segment of the split bar: its share in thousandths and its colour. */
-interface Segment {
-  readonly label: string;
-  readonly amount: number;
-  readonly fill: string;
-  readonly swatch: string;
-}
-
-/**
- * "Waar gaat de € … naartoe?": a stacked bar (decorative SVG, widths from the
- * real amounts) with a legend that carries the same information as text.
- */
-function SplitBar({ segments, total }: { segments: readonly Segment[]; total: number }) {
-  const share = (amount: number) => (total > 0 ? (amount / total) * 1000 : 0);
-  const bars = segments.map((segment, index) => ({
-    ...segment,
-    x: segments.slice(0, index).reduce((sum, before) => sum + share(before.amount), 0),
-    width: share(segment.amount),
-  }));
-  return (
-    <svg
-      aria-hidden="true"
-      focusable="false"
-      viewBox="0 0 1000 40"
-      preserveAspectRatio="none"
-      className="h-10 w-full"
-    >
-      {bars.map((bar) => (
-        <rect key={bar.label} x={bar.x} y={0} width={bar.width} height={40} className={bar.fill} />
-      ))}
-    </svg>
-  );
-}
-
 /** `/kosten` (W6, INT-01): the fee example from both sides, prices, when and how to pay, cancelling; public. */
 export default async function CostsPage() {
   const t = await getTranslations("Site.costs");
@@ -148,7 +114,7 @@ export default async function CostsPage() {
     paymentTimeoutHours(),
     siteQuestions(["payUpfront", "cash", "cancel"]),
   ]);
-  // The same fee rules as costExample, for the provider's side and the bar's proportions.
+  // The same fee rules as costExample, for the provider's side.
   const fees = calculateFees(cents(EXAMPLE_PRICE_CENTS), config);
   const requesterPct = percent(config.requesterFeeBps);
   const providerPct = percent(config.providerFeeBps);
@@ -156,26 +122,6 @@ export default async function CostsPage() {
   const paymentLogos = companyDetails().paymentLogos.filter((logo) => !isPlaceholder(logo));
   const minus = (amount: number) => t("example.minus", { amount: formatEuro(amount) });
 
-  const segments: Segment[] = [
-    {
-      label: t("example.split.provider"),
-      amount: fees.providerPayout,
-      fill: "fill-secondary",
-      swatch: "bg-secondary",
-    },
-    {
-      label: t("example.split.norra"),
-      amount: fees.platformRevenueExcl,
-      fill: "fill-sky",
-      swatch: "bg-sky",
-    },
-    {
-      label: t("example.split.vat"),
-      amount: fees.vatPayable,
-      fill: "fill-border",
-      swatch: "bg-border",
-    },
-  ];
 
   const priceRows = TABLE_HOURS.map((duration) => [
     t("price.hours", { hours: duration }),
@@ -240,25 +186,13 @@ export default async function CostsPage() {
           </PhoneDisclosure>
         </div>
         <PhoneDisclosure summary={t("example.split.title", { total: example.requesterTotal })}>
-          <div className="flex flex-col gap-4 bg-card tablet:p-6">
-            <p className="hidden font-semibold tablet:block">
+          {/* Text only, no coloured split bar: the amounts are in the receipts above. */}
+          <div className="flex max-w-text flex-col gap-3 rounded-card bg-card text-foreground tablet:p-8">
+            <p className="hidden text-h3 tablet:block">
               {t("example.split.title", { total: example.requesterTotal })}
             </p>
-            <SplitBar segments={segments} total={fees.requesterTotal} />
-            <ul className="flex flex-wrap gap-x-6 gap-y-2">
-              {segments.map((segment) => (
-                <li key={segment.label} className="flex items-center gap-2">
-                  <span aria-hidden="true" className={`size-4 shrink-0 ${segment.swatch}`} />
-                  {t("example.split.legend", {
-                    label: segment.label,
-                    amount: formatEuro(segment.amount),
-                  })}
-                </li>
-              ))}
-            </ul>
-            <p className="text-sm text-muted-foreground">
-              {t("example.split.note", { pct: requesterPct })}
-            </p>
+            <p className="font-semibold">{t("example.split.text", { pct: requesterPct })}</p>
+            <p>{t("example.split.note")}</p>
           </div>
         </PhoneDisclosure>
       </Band>

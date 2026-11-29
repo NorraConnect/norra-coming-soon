@@ -31,11 +31,8 @@
     "close": "Sluiten",
     "split": {
       "title": "Waar gaat de {total} naartoe?",
-      "provider": "Hulpaanbieder",
-      "norra": "Norra",
-      "vat": "Btw",
-      "legend": "{label}: {amount}",
-      "note": "Norra rekent {pct}% aan beide kanten. Daarvan betaalt Norra de betaalpartner, de ID-controles en de medewerkers die u helpen."
+      "text": "Norra rekent {pct}% aan beide kanten: bij de hulpvrager en bij de hulpaanbieder.",
+      "note": "Daarmee betalen we alles wat nodig is om hulp veilig te regelen. Denk aan de betaalpartner die het geld bewaart, de ID-controles van hulpaanbieders, het platform zelf en de medewerkers die u helpen. Over de servicekosten betalen we btw."
     }
   },
   "price": {
