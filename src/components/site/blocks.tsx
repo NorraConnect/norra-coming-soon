@@ -66,7 +66,7 @@ export function BandEdge({
       viewBox="0 0 1440 80"
       preserveAspectRatio="none"
       className={cn(
-        "pointer-events-none absolute bottom-[calc(100%-1px)] left-0 h-[clamp(1.5rem,5vw,4.5rem)] w-full fill-[var(--band-bg)]",
+        "band-edge pointer-events-none absolute bottom-[calc(100%-1px)] left-0 h-[clamp(1.5rem,5vw,4.5rem)] w-full fill-[var(--band-bg)]",
         mirror && "-scale-x-100",
       )}
     >
@@ -79,7 +79,8 @@ export function BandEdge({
  * A full-width band with the page gutters: 64 px apart on phones, 104 px on
  * desktop. `edge` draws the top edge (a calm slope by default, or another
  * shape; `false` for none). It is invisible when the band above has the same
- * colour.
+ * colour, and the space between two bands of one colour is not doubled
+ * (see globals.css).
  */
 export function Band({
   tone = "page",
@@ -100,10 +101,11 @@ export function Band({
   return (
     <section
       aria-labelledby={labelledBy}
+      data-tone={tone}
       className={cn("relative bg-[var(--band-bg)]", BAND_TONE[tone], className)}
     >
       {edge ? <BandEdge shape={edge === true ? "slant" : edge} mirror={mirror} /> : null}
-      <div className="relative mx-auto flex w-full max-w-page flex-col gap-8 page-gutter py-16 lg:px-10 xl:py-[5.778rem]">
+      <div className="band-inner relative mx-auto flex w-full max-w-page flex-col gap-8 page-gutter py-16 lg:px-10 xl:py-[5.778rem]">
         {children}
       </div>
     </section>
@@ -254,7 +256,7 @@ export function SiteHero({
   badges?: ReactNode;
 }) {
   return (
-    <div className={cn("bg-[var(--band-bg)]", BAND_TONE[tone])}>
+    <div data-tone={tone} className={cn("bg-[var(--band-bg)]", BAND_TONE[tone])}>
       <div
         className={cn(
           "mx-auto grid w-full max-w-page grid-cols-[minmax(0,1fr)] items-center gap-10 page-gutter pt-10 pb-20 lg:px-10 lg:pt-16 lg:pb-28",

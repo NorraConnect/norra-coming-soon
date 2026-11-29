@@ -334,6 +334,29 @@
 }
 
 /*
+ * Two bands of the same colour in a row read as one: no edge between them and
+ * no doubled space (the second band drops its top padding).
+ */
+[data-tone="white"] + [data-tone="white"] > .band-edge,
+[data-tone="ice"] + [data-tone="ice"] > .band-edge,
+[data-tone="page"] + [data-tone="page"] > .band-edge,
+[data-tone="navy"] + [data-tone="navy"] > .band-edge,
+[data-tone="deep"] + [data-tone="deep"] > .band-edge,
+[data-tone="green"] + [data-tone="green"] > .band-edge,
+[data-tone="sky"] + [data-tone="sky"] > .band-edge {
+  display: none;
+}
+[data-tone="white"] + [data-tone="white"] > .band-inner,
+[data-tone="ice"] + [data-tone="ice"] > .band-inner,
+[data-tone="page"] + [data-tone="page"] > .band-inner,
+[data-tone="navy"] + [data-tone="navy"] > .band-inner,
+[data-tone="deep"] + [data-tone="deep"] > .band-inner,
+[data-tone="green"] + [data-tone="green"] > .band-inner,
+[data-tone="sky"] + [data-tone="sky"] > .band-inner {
+  padding-top: 0;
+}
+
+/*
  * BUSINESS RULE (V2): never a colour on a colour. A filled button on a vivid
  * surface (violet, green, night blue) turns white with ink text, so it stands
  * out without clashing. Unlayered, so it beats the button utilities.

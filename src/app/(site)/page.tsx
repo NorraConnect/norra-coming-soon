@@ -229,9 +229,9 @@ export default async function HomePage() {
         }
       />
 
-      <section aria-label={t("trust.label")} className="relative bg-[var(--band-bg)] [--band-bg:var(--card)]">
+      <section aria-label={t("trust.label")} data-tone="white" className="relative bg-[var(--band-bg)] [--band-bg:var(--card)]">
         <BandEdge shape="kink" />
-        <ul className="relative mx-auto grid w-full max-w-page grid-cols-1 gap-4 page-gutter pt-6 pb-0 tablet:grid-cols-3 lg:px-10">
+        <ul className="relative mx-auto grid w-full max-w-page grid-cols-1 gap-4 page-gutter pt-6 pb-16 tablet:grid-cols-3 xl:pb-20 lg:px-10">
           {[
             { icon: <ShieldIcon />, title: t("trust.checked"), text: t("trust.checkedText") },
             { icon: <LockIcon />, title: t("trust.money"), text: t("trust.moneyText") },
@@ -254,7 +254,7 @@ export default async function HomePage() {
         </ul>
       </section>
 
-      <Band tone="white" labelledBy="kinds-title" edge={false}>
+      <Band tone="white" labelledBy="kinds-title">
         <BandHeading id="kinds-title" title={t("kinds.title")} intro={t("kinds.intro")} />
         <KindCards />
         <p>
