@@ -1,0 +1,127 @@
+{
+  "metaTitle": "Hulp dichtbij, eerlijk en veilig geregeld",
+  "metaDescription": "Norra brengt mensen die wat hulp kunnen gebruiken in contact met gecontroleerde hulpaanbieders uit de buurt.",
+  "hero": {
+    "title": "Hulp dichtbij, eerlijk en veilig geregeld",
+    "intro": "Norra brengt mensen die wat hulp kunnen gebruiken in contact met gecontroleerde hulpaanbieders uit de buurt.",
+    "forOther": "Regelt u hulp voor iemand anders?",
+    "forOtherLink": "Dat kan ook.",
+    "photoAlt": "Een oudere vrouw met een rollator en een jonge man lopen samen over de markt.",
+    "prototype": "Binnenkort van start in regio Oss",
+    "earn": "Wilt u helpen? Gebruikelijk is € {min} tot € {max} per uur.",
+    "badgesLabel": "Voorbeeld bij de foto",
+    "badges": {
+      "providerName": "Sjors",
+      "providerRole": "Gescreende hulpaanbieder",
+      "providerRating": "4,6 van 5 sterren",
+      "requesterName": "Truus",
+      "requesterDone": "4 hulpvragen afgerond deze maand",
+      "price": "€ 20 voor 1 uur samen boodschappen doen"
+    }
+  },
+  "trust": {
+    "label": "Waarom u Norra kunt vertrouwen",
+    "checked": "Gecontroleerde hulpaanbieders",
+    "checkedText": "ID-controle en een beoordeling door Norra",
+    "money": "Uw geld is veilig",
+    "moneyText": "Onze betaalpartner bewaart het tot de hulp klaar is",
+    "person": "Bel ons voor persoonlijke hulp",
+    "personText": "Bel Norra: {number}"
+  },
+  "why": {
+    "title": "Waarom Norra?",
+    "intro": "Soms is er net iets te weinig hulp. Niet voor zorg, maar voor de gewone dingen die het leven fijner maken.",
+    "family": "Familie woont verder weg of heeft het al druk.",
+    "neighbours": "U wilt de buren niet steeds vragen ook al zouden ze het best doen.",
+    "care": "Zorg is er voor iets anders maar een wandeling of hulp met de tablet valt daar niet onder.",
+    "close": "Norra brengt u in contact met mensen uit de buurt die graag helpen. Tegen een eerlijke prijs, die u zelf kiest.",
+    "photoAlt": "Een jonge vrouw en een oudere man spelen samen mens-erger-je-niet aan tafel."
+  },
+  "about": {
+    "title": "Over ons",
+    "intro": "Wie zit er achter Norra, en waarom doen we dit?",
+    "mission": "Onze missie",
+    "missionText": "Wij brengen mensen die wat hulp kunnen gebruiken in contact met mensen uit de buurt. Het gaat om lichte hulp: samen boodschappen doen, de tuin, of hulp met de tablet. Zo kunt u langer prettig thuis wonen, en krijgt een mantelzorger wat lucht. De hulpaanbieder verdient er eerlijk iets bij. U kiest zelf wie u helpt en wat u betaalt.",
+    "vision": "Onze visie",
+    "visionText": "Wij vinden dat hulp vragen net zo gewoon moet zijn als hulp aanbieden. In elke buurt wonen mensen die graag iets voor een ander doen. Met een veilige en eenvoudige plek vinden zij elkaar makkelijk. Norra begint in regio Oss. Werkt het daar goed, dan willen we Norra naar meer plaatsen brengen.",
+    "more": "Meer over Norra"
+  },
+  "kinds": {
+    "title": "Waar kunt u hulp bij krijgen?",
+    "intro": "Lichte, niet-medische hulp. Kies een soort hulp en zie wat u kunt vragen.",
+    "all": "Alle soorten hulp"
+  },
+  "how": {
+    "title": "Zo werkt het",
+    "switchLabel": "Kies uw kant",
+    "seek": "Ik zoek hulp",
+    "offer": "Ik wil helpen",
+    "seek1": "Vertel wat u nodig heeft",
+    "seek1Text": "Wat, wanneer en wat u wilt betalen. Norra kijkt mee of het past.",
+    "seek2": "Kies wie u helpt",
+    "seek2Text": "Hulpaanbieders uit de buurt reageren. U vergelijkt en belt eerst even kort.",
+    "seek3": "De hulp komt",
+    "seek3Text": "U betaalt vooraf. De hulp begint pas als u de startcode noemt.",
+    "offer1": "Meld u aan",
+    "offer1Text": "Maak een account en laat Norra uw identiteit controleren.",
+    "offer2": "Kies een hulpvraag",
+    "offer2Text": "U ziet hulpvragen in de buurt en schrijft u in waar u wilt helpen.",
+    "offer3": "Help en ontvang uw vergoeding",
+    "offer3Text": "Na de hulp betaalt onze betaalpartner u automatisch uit.",
+    "more": "Lees precies hoe het werkt"
+  },
+  "stories": {
+    "title": "Zo kan het gaan",
+    "intro": "Drie voorbeelden van hoe het kan gaan.",
+    "items": {
+      "s1": {
+        "title": "Een vast wandelmaatje",
+        "who": "Mevrouw Van Dijk, 82, Heesch",
+        "intro": "Haar dochter woont in Utrecht en belt elke dag, maar kan niet elke week langskomen.",
+        "outcome": "Via Norra vindt de dochter Emma (19). Nu wandelen mevrouw Van Dijk en Emma elke week langs de Maas."
+      },
+      "s2": {
+        "title": "Eindelijk videobellen",
+        "who": "Meneer Peters, 76, Oss",
+        "intro": "Hij kreeg een tablet van zijn kinderen, maar kreeg de wifi niet aan de praat.",
+        "outcome": "Daan (17) komt een uur langs. Daarna belt meneer Peters zijn kleindochter in Canada."
+      },
+      "s3": {
+        "title": "Niet alleen naar het ziekenhuis",
+        "who": "Mevrouw Bos, 79, Berghem",
+        "intro": "Ze moet voor controle naar het ziekenhuis in Den Bosch en ziet er tegenop om alleen te gaan.",
+        "outcome": "Sanne gaat met haar mee in de bus en wacht in de wachtkamer. Daarna drinken ze samen koffie."
+      }
+    }
+  },
+  "safety": {
+    "title": "Veilig en eerlijk geregeld",
+    "intro": "U weet wie er aan de deur komt, en u weet vooraf wat het kost.",
+    "checked": "Iedere hulpaanbieder is gecontroleerd",
+    "checkedText": "ID-controle via een erkende partij, een profielfoto en een beoordeling door Norra.",
+    "intro2": "Eerst kennismaken",
+    "intro2Text": "De hulpaanbieder belt u voordat er iets is afgesproken.",
+    "code": "De startcode",
+    "codeText": "De hulp begint pas als u de code noemt. Zo weet u wie er aan de deur staat.",
+    "money": "Geld veilig bewaard",
+    "moneyText": "Onze betaalpartner houdt het geld vast tot de hulp is afgerond.",
+    "more": "Meer over veiligheid"
+  },
+  "costs": {
+    "title": "Wat kost het?",
+    "intro": "U kiest zelf wat u wilt betalen. Gebruikelijk is € {min} tot € {max} per uur. Norra rekent {fee}% servicekosten.",
+    "more": "Alles over kosten en betalen",
+    "exampleTitle": "Voorbeeld: 1,5 uur gezelschap",
+    "price": "De prijs die u kiest",
+    "fee": "{fee}% servicekosten (incl. btw)",
+    "total": "U betaalt"
+  },
+  "faq": {
+    "title": "Veelgestelde vragen"
+  },
+  "call": {
+    "title": "Liever even bellen?",
+    "text": "U krijgt een medewerker van Norra aan de lijn. Maandag t/m vrijdag, 9:00–17:00."
+  },
+  "signedOut": "U bent uitgelogd."
+}

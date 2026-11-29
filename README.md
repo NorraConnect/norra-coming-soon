@@ -1,30 +1,27 @@
-# Norra – tijdelijke website (binnenkort)
+# Norra – website (binnenkort)
 
-Een statische pagina die laat zien dat Norra eraan komt, tot het platform zelf live gaat. Geen build-stap, geen scripts, geen cookies en geen externe verzoeken: lettertypen, foto's en stijl staan allemaal in deze repo.
+De informatieve website van Norra, zolang het platform zelf nog niet live is. Het is een kopie van de websitepagina's uit het platform (zelfde teksten, ontwerp en pagina's), maar zonder accounts, formulieren of database.
 
-## Inhoud
+- **Alles wat een account nodig heeft** (inloggen, account maken, hulp vragen, aanmelden om te helpen, hulpvragen in de buurt) heeft het label **Binnenkort** en leidt naar een pagina die uitlegt dat dit eraan komt.
+- **Formulieren** (contact, aanmelden voor uw regio) zijn vervangen door een korte melding dat ze binnenkort komen.
+- **Gegevens uit de database** van het platform (soorten hulp, prijsband, servicekosten, annuleerregels) staan vast in `src/modules/site/data.ts`. Verandert het platform, pas ze dan hier aan.
 
-- `index.html` – de pagina (teksten in u-vorm, B1)
-- `assets/styles.css` – stijl volgens het Norra-ontwerpsysteem (kleuren, Lexend en Lexend Exa, scherpe hoeken, dienstkleuren)
-- `assets/fonts/` – Lexend en Lexend Exa (variabel, Latin), zelf gehost; licentie in `OFL.txt`
-- `assets/images/` – drie sfeerfoto's (gegenereerde beelden van fictieve personen); gebruiksrecht nog controleren voor de lancering
-- `.nojekyll` – zorgt dat GitHub Pages de bestanden ongewijzigd serveert
+## Techniek
 
-## Lokaal bekijken
+Next.js (App Router) met `output: "export"`: de build maakt gewone HTML-bestanden in `out/`. Teksten staan in `messages/` (u-vorm, B1), het ontwerp volgt het Norra-ontwerpsysteem (Tailwind, Lexend en Lexend Exa, zelf gehost via `next/font`).
 
 ```bash
-python3 -m http.server 4400
+pnpm install
+pnpm dev        # ontwikkelen op http://localhost:4400
+pnpm build      # statische site in out/
+pnpm preview    # out/ bekijken op http://localhost:4401
+pnpm typecheck
 ```
 
-Open daarna http://localhost:4400.
+## Publiceren
 
-## Online zetten met GitHub Pages
+Elke push naar `main` bouwt de site en zet hem op GitHub Pages (`.github/workflows/pages.yml`). Zonder eigen domein staat de site op `https://norraconnect.github.io/norra-coming-soon/`; de workflow zet dan zelf het juiste basispad (`BASE_PATH`). Met een eigen domein (Settings → Pages → Custom domain) is geen basispad nodig.
 
-1. Repo-instellingen → Pages → Source: "Deploy from a branch", branch `main`, map `/ (root)`.
-2. Eigen domein: vul het domein in bij Pages → Custom domain (GitHub maakt dan een `CNAME`-bestand), zet bij de domeinbeheerder de DNS-records die GitHub noemt en zet "Enforce HTTPS" aan.
+## Bijwerken vanuit het platform
 
-## Beveiliging en privacy
-
-- Content-Security-Policy via een meta-tag: alleen bestanden van dit domein, geen scripts, geen formulieren.
-- Geen analytics, geen cookies, geen lettertypen of afbeeldingen van derden.
-- GitHub Pages kan geen eigen HTTP-headers zetten; `frame-ancestors` en HSTS-instellingen zijn daarom niet mogelijk. Voor de echte website gelden de headers van het platform.
+De pagina's staan in `src/app/(site)/`, de bouwstenen in `src/components/site/` en de teksten in `messages/site/`. Wijzigt een websitepagina in het platform, neem dan dezelfde wijziging hier over. Links naar delen die nog niet live zijn, krijgen vanzelf het label Binnenkort (`src/lib/coming-soon.ts`).

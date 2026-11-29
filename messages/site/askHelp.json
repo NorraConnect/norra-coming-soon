@@ -1,0 +1,113 @@
+{
+  "metaTitle": "Hulp vragen",
+  "metaDescription": "Hulp bij de gewone dingen, voor uzelf of voor een ander. Door mensen uit de buurt, gecontroleerd door Norra.",
+  "hero": {
+    "eyebrow": "Hulp vragen",
+    "title": "Hulp bij de gewone dingen",
+    "intro": "Een wandeling, hulp met de tablet, iemand die meegaat naar de huisarts. Door mensen uit de buurt, gecontroleerd door Norra.",
+    "orCall": "Of bel Norra: {number}",
+    "photoAlt": "Een jonge vrouw en een oudere man spelen samen mens-erger-je-niet aan tafel."
+  },
+  "example": {
+    "title": "Zo ziet het eruit op Norra",
+    "intro": "Een kijkje in de app, ook zonder account.",
+    "requests": "Zo ziet uw hulpvraag eruit",
+    "requestsText": "Dit zijn hulpvragen die nu openstaan in regio Oss. Hulpaanbieders zien ze zo in hun overzicht, met uw korte omschrijving erbij. Een naam, adres of telefoonnummer ziet niemand.",
+    "provider": "Zo reageert een hulpaanbieder",
+    "providerText": "Wil iemand u helpen? Dan ziet u een kaart zoals deze. U vergelijkt en kiest zelf.",
+    "age": "18+",
+    "distance": "Afstand",
+    "distanceValue": "ongeveer 4 km",
+    "price": "Prijs"
+  },
+  "forWhom": {
+    "title": "Voor wie zoekt u hulp?",
+    "self": "Voor mezelf",
+    "selfText": "U woont zelfstandig en kunt wel wat hulp gebruiken bij de gewone dingen.",
+    "selfLink": "Zo werkt het voor u",
+    "other": "Voor mijn vader, moeder of een ander",
+    "otherText": "U bent mantelzorger en regelt de hulp. De ander krijgt de hulp; u houdt het overzicht.",
+    "otherLink": "Hulp regelen voor een ander"
+  },
+  "kinds": {
+    "title": "Waar kunt u hulp bij krijgen?",
+    "intro": "Lichte hulp bij de gewone dingen. U beschrijft zelf wat u nodig heeft.",
+    "notLabel": "Wat Norra niet doet:",
+    "notText": "zorg, medicijnen of persoonlijke verzorging, bankzaken, klussen voor een vakman en noodhulp."
+  },
+  "whoComes": {
+    "title": "Wie komt er bij u?",
+    "intro": "U kiest zelf wie u helpt. Voordat u kiest, ziet u:",
+    "photo": "Foto, naam en een korte tekst",
+    "photoRest": "zodat u weet wie er aanbelt.",
+    "reviews": "Beoordelingen van anderen",
+    "reviewsRest": "die al door deze persoon geholpen zijn.",
+    "video": "Een filmpje",
+    "videoRest": "waarin de hulpaanbieder zich voorstelt (als die er een heeft).",
+    "call": "Eerst een telefoongesprek",
+    "callRest": "voordat u definitief kiest.",
+    "more": "Hoe Norra hulpaanbieders controleert"
+  },
+  "profile": {
+    "name": "Emma",
+    "photoAlt": "Profielfoto van Emma",
+    "checked": "ID gecontroleerd",
+    "rating": "4,8 · 12 beoordelingen",
+    "quote": "“Ik ben Emma en studeer in Den Bosch. Ik wandel graag en help mijn oma met haar tablet.”",
+    "video": "Filmpje van 30 seconden"
+  },
+  "steps": {
+    "title": "Zo gaat het",
+    "step1": "Vertel wat u nodig heeft",
+    "step1Text": "Wat, wanneer en wat u wilt betalen. Norra kijkt mee of het past.",
+    "step2": "Kies wie u helpt",
+    "step2Text": "Hulpaanbieders uit de buurt reageren. U vergelijkt en belt eerst even kort.",
+    "step3": "De hulp komt",
+    "step3Text": "U betaalt vooraf. De hulp begint pas als u de startcode noemt.",
+    "all": "Alle stappen bekijken"
+  },
+  "costs": {
+    "title": "Wat kost het?",
+    "intro": "U kiest zelf wat u wilt betalen. Gebruikelijk is € {min} tot € {max} per uur. Norra rekent {fee}% servicekosten.",
+    "more": "Alles over kosten en betalen"
+  },
+  "recognise": {
+    "title": "Herkent u dit?",
+    "far": "U woont verder weg",
+    "farText": "U belt elke dag, maar langskomen lukt niet elke week.",
+    "work": "U combineert werk en zorg",
+    "workText": "Overdag kunt u niet even mee naar de huisarts.",
+    "alone": "Uw ouder is vaak alleen",
+    "aloneText": "U merkt dat een bezoekje of wandeling veel goed zou doen.",
+    "air": "U kunt wat lucht gebruiken",
+    "airText": "U doet al veel. Iemand uit de buurt neemt een stukje over."
+  },
+  "caregivers": {
+    "eyebrow": "Voor mantelzorgers",
+    "title": "Regelt u hulp voor uw vader of moeder?",
+    "intro": "Zo regelt u de hulp vanuit uw eigen account.",
+    "account": "Eén account, meerdere personen",
+    "accountText": "U regelt hulp voor uw vader én uw moeder vanuit hetzelfde account.",
+    "overview": "U houdt het overzicht",
+    "overviewText": "Berichten, afspraken en betalingen komen bij u. De ander hoeft niets te doen.",
+    "card": "Een kaart voor aan de deur",
+    "cardText": "Print de informatiekaart: wie er komt, de startcode en wie ze kunnen bellen.",
+    "consent": "Met toestemming",
+    "consentText": "U vraagt het eerst aan de persoon zelf. Norra vraagt dit ook na bij het aanmelden.",
+    "cardLabel": "Voorbeeld van de informatiekaart",
+    "cardBrand": "norra",
+    "cardTitle": "Informatie over Norra",
+    "cardCodeLabel": "Startcode",
+    "cardContents": "Startcode · Wie komt er · Norra bellen",
+    "cardExample": "Voorbeeld bekijken (A4)",
+    "action": "Hulp regelen voor een ander",
+    "photoAlt": "Een vrouw regelt aan haar bureau, met laptop en telefoon, hulp voor haar moeder."
+  },
+  "faq": {
+    "title": "Vragen"
+  },
+  "call": {
+    "title": "Klaar om te beginnen?",
+    "text": "Een account maken duurt ongeveer vijf minuten."
+  }
+}

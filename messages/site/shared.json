@@ -1,0 +1,101 @@
+{
+  "tagline": "Hulp dichtbij, eerlijk en veilig geregeld",
+  "pilot": "Norra is een pilot in regio Oss.",
+  "documents": "Documenten",
+  "breadcrumb": "Kruimelpad",
+  "draft": {
+    "proposal": "tekstvoorstel"
+  },
+  "footer": {
+    "help": "Hulp",
+    "helpAsk": "Hulp vragen",
+    "kinds": "Soorten hulp",
+    "nearby": "Hulpvragen in de buurt",
+    "costs": "Kosten en betalen",
+    "offer": "Helpen",
+    "offerHelp": "Helpen via Norra",
+    "screening": "Zo werkt de screening",
+    "safety": "Veiligheid en vertrouwen",
+    "norra": "Norra",
+    "about": "Over ons",
+    "faq": "Veelgestelde vragen",
+    "contact": "Contact"
+  },
+  "cta": {
+    "findHelp": "Ik zoek hulp",
+    "offerHelp": "Ik wil helpen",
+    "orCall": "Of bel {number}",
+    "allQuestions": "Alle veelgestelde vragen",
+    "questions": "Vragen"
+  },
+  "kinds": {
+    "home_help": {
+      "name": "Hulp in en om het huis",
+      "short": "Kleine klussen en alledaagse taken waar u net wat hulp bij kunt gebruiken.",
+      "chips": {
+        "a": "Boodschappen",
+        "b": "Planten",
+        "c": "Meubels",
+        "d": "Afval"
+      }
+    },
+    "companionship": {
+      "name": "Gezelschap",
+      "short": "Iemand om mee te praten, te wandelen of een spelletje mee te doen.",
+      "chips": {
+        "a": "Thee drinken",
+        "b": "Wandelen",
+        "c": "Spelletjes",
+        "d": "Voorlezen"
+      }
+    },
+    "outside_support": {
+      "name": "Ondersteuning buitenshuis",
+      "short": "Iemand die met u meegaat naar de huisarts, de winkel of de gemeente.",
+      "chips": {
+        "a": "Huisarts",
+        "b": "Ziekenhuis",
+        "c": "Winkel",
+        "d": "Gemeente"
+      }
+    },
+    "digital_help": {
+      "name": "Digitale hulp",
+      "short": "Hulp met uw telefoon, tablet of computer, in uw eigen tempo.",
+      "chips": {
+        "a": "Telefoon",
+        "b": "Tablet",
+        "c": "Wifi",
+        "d": "Videobellen"
+      }
+    },
+    "admin_help": {
+      "name": "Administratieve hulp",
+      "short": "Samen de post ordenen, een brief begrijpen of een formulier invullen.",
+      "chips": {
+        "a": "Post ordenen",
+        "b": "Brieven",
+        "c": "Formulieren"
+      }
+    },
+    "other": {
+      "name": "Andere hulpvraag?",
+      "short": "Staat uw vraag er niet bij? Beschrijf hem. Norra kijkt of het kan.",
+      "chips": {}
+    }
+  },
+  "kindsMeta": {
+    "fromAge": "Vanaf {age} jaar",
+    "reviewFirst": "Norra keurt eerst goed",
+    "view": "Bekijk",
+    "viewKind": "Bekijk {kind}"
+  },
+  "nearby": {
+    "title": "Hulpvragen in de buurt",
+    "intro": "Dit zoeken mensen in regio Oss op dit moment. U ziet nooit een naam, adres of telefoonnummer.",
+    "all": "Alle hulpvragen bekijken",
+    "empty": "Er staan nu geen hulpvragen open. Kijk later nog eens.",
+    "inviteTitle": "Wilt u helpen?",
+    "inviteText": "Kies een hulpvraag in uw buurt en verdien er iets bij. Gebruikelijk is € {min} tot € {max} per uur; Norra houdt {fee}% servicekosten in. U bepaalt zelf wanneer u helpt."
+  }
+}

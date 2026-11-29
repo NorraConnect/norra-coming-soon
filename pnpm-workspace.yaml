@@ -1,0 +1,16 @@
+packages:
+  - "."
+
+# Pin exact versions; upgrades are explicit and reviewed.
+saveExact: true
+
+# SECURITY: refuse versions published less than 7 days ago. Value is in minutes.
+minimumReleaseAge: 10080
+
+# SECURITY: no install scripts of dependencies (sharp is not needed: images are not optimised at build).
+onlyBuiltDependencies: []
+allowBuilds:
+  "@parcel/watcher": false
+  "@swc/core": false
+  sharp: false
+  unrs-resolver: false

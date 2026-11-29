@@ -1,0 +1,89 @@
+{
+  "metaTitle": "Veiligheid en vertrouwen",
+  "metaDescription": "Hulp in huis vraagt vertrouwen. Daarom controleert Norra iedereen, blijven uw adres en geld beschermd, en begint de hulp pas met uw startcode.",
+  "hero": {
+    "eyebrow": "Veiligheid en vertrouwen",
+    "title": "U weet wie er aan de deur komt",
+    "intro": "Hulp in huis vraagt vertrouwen. Daarom controleert Norra iedereen, blijven uw adres en geld beschermd, en begint de hulp pas met uw startcode.",
+    "photoAlt": "Een oudere vrouw doet de voordeur open voor een jonge vrouw die vriendelijk zwaait."
+  },
+  "checks": {
+    "title": "Wat Norra controleert",
+    "intro": "Voordat iemand kan helpen of hulp kan vragen, kijkt Norra mee.",
+    "count": "{count, plural, one {# controle} other {# controles}}",
+    "open": "Bekijk",
+    "close": "Sluiten",
+    "providers": {
+      "title": "Hulpaanbieders",
+      "a": "ID-controle via een erkende partij",
+      "b": "Foto en een korte tekst over zichzelf",
+      "c": "Een medewerker van Norra beoordeelt de aanmelding",
+      "d": "Akkoord met de gedrags- en veiligheidsregels",
+      "e": "Minimaal {minAge} jaar; administratieve hulp vanaf {adminAge}"
+    },
+    "requesters": {
+      "title": "Hulpvragers",
+      "a": "Norra kijkt elke aanmelding na",
+      "b": "Het adres ligt in regio Oss",
+      "c": "Wie hulp regelt voor een ander, heeft toestemming van die persoon"
+    },
+    "requests": {
+      "title": "Hulpvragen",
+      "a": "Norra leest elke hulpvraag voordat hij online komt",
+      "b": "Geen zorg, bankzaken of gevaarlijk werk",
+      "c": "Geen telefoonnummers of adressen in de tekst"
+    }
+  },
+  "moments": {
+    "title": "Zo blijft elke afspraak veilig",
+    "intro": "Vijf momenten die Norra bij elke afspraak regelt.",
+    "photoAlt": "Een jonge vrouw en een oudere man spelen samen mens-erger-je-niet aan tafel.",
+    "address": "Uw adres blijft geheim",
+    "addressText": "De hulpaanbieder ziet uw adres pas als de afspraak is bevestigd en betaald.",
+    "chat": "Praten via Norra",
+    "chatText": "U chat in de app. Berichten met telefoonnummers, bankgegevens of links houdt Norra eerst tegen.",
+    "call": "Eerst een kort gesprek",
+    "callText": "De hulpaanbieder belt u om kennis te maken. Het nummer is alleen rond dat gesprek zichtbaar.",
+    "code": "De startcode",
+    "codeText": "De hulp begint pas als u uw code noemt. Zo weet u zeker dat de juiste persoon voor de deur staat.",
+    "finish": "U rondt af",
+    "finishText": "Pas als u bevestigt dat de hulp klaar is, gaat het geld naar de hulpaanbieder."
+  },
+  "money": {
+    "title": "Uw geld is veilig",
+    "intro": "Het geld gaat pas naar de hulpaanbieder als de hulp klaar is.",
+    "pay": "U betaalt vooraf",
+    "payText": "Met iDEAL | Wero of een betaalkaart.",
+    "held": "Onze betaalpartner bewaart het",
+    "heldText": "Niet de hulpaanbieder, niet Norra.",
+    "done": "De hulp is klaar",
+    "doneText": "U bevestigt dat het goed is gegaan.",
+    "paidOut": "Naar de hulpaanbieder",
+    "paidOutText": "Gaat er iets mis? Dan blijft het geld staan.",
+    "more": "Alles over kosten en betalen"
+  },
+  "data": {
+    "title": "Uw gegevens",
+    "minimal": "Zo min mogelijk gegevens",
+    "minimalText": "Van hulpvragers vragen we geen geboortedatum, alleen een leeftijdsgroep.",
+    "noCopy": "Geen kopie van uw ID",
+    "noCopyText": "Norra bewaart alleen de uitslag van de ID-controle.",
+    "encrypted": "Versleuteld bewaard",
+    "encryptedText": "BSN, rekeningnummer en meldingen staan versleuteld bij Norra.",
+    "privacy": "Lees de privacyverklaring"
+  },
+  "trouble": {
+    "title": "Als er iets niet goed gaat",
+    "call": "Bel Norra",
+    "callText": "Op werkdagen bereikbaar via {number}. U krijgt een mens aan de lijn.",
+    "report": "Meld het in de app",
+    "reportText": "Bij elke afspraak staat “Probleem melden”. Een medewerker neemt altijd contact met u op.",
+    "held": "Het geld blijft staan",
+    "heldText": "Zolang een melding loopt, gaat het geld niet naar de hulpaanbieder.",
+    "complaints": "Hoe Norra met klachten omgaat"
+  },
+  "closing": {
+    "title": "Nog vragen over veiligheid?",
+    "text": "Bel ons gerust. We leggen het graag uit."
+  }
+}

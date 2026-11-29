@@ -1,0 +1,145 @@
+{
+  "Common": {
+    "skipToContent": "Ga direct naar de inhoud",
+    "close": "Sluiten",
+    "signOut": "Uitloggen",
+    "backHome": "Naar de startpagina",
+    "opensInNewTab": "(opent in een nieuw tabblad)",
+    "draftNotice": "Deze tekst is nog een concept. Voor de lancering komt hier de definitieve versie.",
+    "testEnvironment": {
+      "label": "Mededeling",
+      "text": "Norra komt eraan, Q2 2027 live. Bij vragen, mail luuk@norraconnect.nl."
+    },
+    "footer": {
+      "label": "Over Norra",
+      "terms": "Voorwaarden",
+      "privacy": "Privacy",
+      "conduct": "Gedragsregels",
+      "accessibility": "Toegankelijkheid"
+    },
+    "empty": "–",
+    "duration": "{shape, select, hours {{hours} uur} minutes {{minutes, plural, one {# minuut} other {# minuten}}} other {{hours} uur en {minutes, plural, one {# minuut} other {# minuten}}}}",
+    "errorSummary": {
+      "one": "Controleer dit veld:",
+      "many": "Controleer deze velden:"
+    },
+    "characterCounter": {
+      "count": "{count} van {max} tekens",
+      "max": "Maximaal {max} tekens"
+    },
+    "tagline": "Hulp dichtbij, in regio Oss",
+    "homeLink": "Norra, naar uw overzicht",
+    "call": {
+      "label": "Bel Norra",
+      "short": "Bel"
+    },
+    "nav": {
+      "label": "Menu",
+      "overview": "Overzicht",
+      "appointments": "Afspraken",
+      "help": "Hulp & contact",
+      "helpShort": "Hulp",
+      "more": "Meer",
+      "requests": "Hulpvragen",
+      "applications": "Inschrijvingen",
+      "money": "Geld",
+      "later": "Later verder",
+      "requestsBrowse": "Hulpvragen bekijken",
+      "myApplications": "Mijn inschrijvingen",
+      "myOverview": "Mijn overzicht",
+      "actionCount": "{count, plural, one {wacht op u} other {wachten op u}}",
+      "attentionCount": "{count, plural, one {punt vraagt aandacht} other {punten vragen aandacht}}",
+      "myRequests": "Mijn hulpvragen",
+      "newRequest": "Nieuwe hulpvraag",
+      "myAccount": "Mijn account",
+      "turnCount": "{count, plural, one {hulpvraag wacht op u} other {hulpvragen wachten op u}}"
+    },
+    "site": {
+      "menu": "Menu",
+      "openMenu": "Menu",
+      "closeMenu": "Sluiten",
+      "signIn": "Inloggen",
+      "signedInAs": "Ingelogd als {name}",
+      "myOverview": "Mijn overzicht",
+      "homeLink": "Norra, naar de startpagina",
+      "helpAsk": "Hulp vragen",
+      "caregivers": "Mantelzorgers",
+      "help": "Helpen",
+      "howItWorks": "Zo werkt het",
+      "safety": "Veiligheid",
+      "costs": "Kosten",
+      "about": "Over ons"
+    }
+  },
+  "Home": {
+    "title": "Norra",
+    "subtitle": "Hulp dichtbij, in regio Oss",
+    "status": "Prototype in ontwikkeling",
+    "description": "Norra brengt mensen met een lichte hulpvraag in contact met gecontroleerde hulpaanbieders uit de buurt. Deze website is nog in aanbouw.",
+    "findHelp": "Ik zoek hulp",
+    "offerHelp": "Ik wil helpen",
+    "signIn": "Inloggen"
+  },
+  "Errors": {
+    "title": "Er ging iets mis",
+    "description": "Probeer het later opnieuw. Blijft het misgaan? Neem dan contact op met Norra en noem dit nummer:",
+    "retry": "Probeer opnieuw",
+    "notFoundTitle": "Deze pagina bestaat niet",
+    "notFoundDescription": "Controleer het adres of ga terug naar de startpagina.",
+    "backHome": "Naar de startpagina"
+  },
+  "Accessibility": {
+    "title": "Toegankelijkheid",
+    "intro": "Norra wil dat iedereen de website kan gebruiken. Ook als u slecht ziet, geen muis gebruikt of moeite heeft met lezen.",
+    "status": {
+      "title": "Hoe staat het ervoor?",
+      "text": "Norra voldoet gedeeltelijk aan de eisen. We hebben alles zelf getest. Een onafhankelijk onderzoek volgt nog voor de lancering."
+    },
+    "standard": {
+      "title": "Waar houden we ons aan?",
+      "text": "We volgen de norm WCAG 2.2, niveau AA. Dat is de Europese norm voor toegankelijke websites.",
+      "items": {
+        "text": "De letters zijn groot genoeg: minimaal 18 pixels.",
+        "buttons": "Knoppen zijn groot en goed te zien.",
+        "oneTask": "Op elk scherm doet u één ding tegelijk.",
+        "keyboard": "Alles werkt ook met alleen een toetsenbord.",
+        "contrast": "Tekst en achtergrond verschillen genoeg van kleur.",
+        "language": "We schrijven in eenvoudig Nederlands, op taalniveau B1.",
+        "errors": "Gaat er iets mis in een formulier? Dan leest u wat er mis is en wat u kunt doen."
+      }
+    },
+    "testing": {
+      "title": "Hoe controleren we dit?",
+      "automatic": "Bij elke wijziging test een computerprogramma elke pagina op de norm.",
+      "manual": "Op {date} hebben we alle stappen zelf nagelopen met alleen een toetsenbord."
+    },
+    "time": {
+      "title": "Heb ik genoeg tijd?",
+      "session": "U wordt niet uitgelogd terwijl u iets invult.",
+      "code": "Een inlogcode uit uw e-mail werkt 1 uur. U kunt altijd een nieuwe code vragen.",
+      "deadlines": "Voor betalen heeft u 24 uur. Kiest een hulpvrager u? Dan heeft u 48 uur om te bevestigen."
+    },
+    "limitations": {
+      "title": "Wat werkt nog niet goed?",
+      "intro": "Deze punten kennen we en lossen we op:",
+      "items": {
+        "externalPages": "De pagina's van onze betaalpartner en van de ID-controle maken we niet zelf. Die testen we wel, maar we kunnen ze niet aanpassen.",
+        "screenReader": "We hebben nog niet met alle schermlezers getest. Dat doen we in het onafhankelijke onderzoek."
+      }
+    },
+    "contact": {
+      "title": "Lukt iets niet?",
+      "text": "Laat het ons weten. Dan zoeken we samen een oplossing.",
+      "signedIn": "Bent u ingelogd? Maak dan een melding via Mijn meldingen.",
+      "phone": "U kunt ons ook bellen: {phone}."
+    },
+    "date": "Deze verklaring is opgesteld op {date}."
+  },
+  "Auth": {
+    "documents": {
+      "terms": "Gebruiksvoorwaarden",
+      "privacy": "Privacyverklaring",
+      "conduct": "Gedrags- en veiligheidsregels voor hulpaanbieders"
+    }
+  }
+}

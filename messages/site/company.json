@@ -1,0 +1,19 @@
+{
+  "name": "Norra",
+  "phone": "",
+  "phonePlaceholder": "0412 – 00 00 00",
+  "email": "hallo@norra.nl",
+  "kvk": "00000000",
+  "vat": "NL000000000B01",
+  "postalAddress": {
+    "name": "Norra",
+    "street": "Straatnaam 00",
+    "postcodeCity": "0000 AA Oss"
+  },
+  "printLine": "[Gegevens van Norra: KvK-nummer, adres.]",
+  "paymentLogos": [
+    "[logo iDEAL | Wero]",
+    "[logo Stripe]",
+    "[logo betaalkaart]"
+  ]
+}

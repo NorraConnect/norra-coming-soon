@@ -1,0 +1,34 @@
+{
+  "toc": "Inhoud",
+  "summary": "Kort gezegd",
+  "print": "Afdrukken",
+  "version": "Versie {version}",
+  "pending": "[Tekst volgt.]",
+  "terms": {
+    "c1": "Over deze voorwaarden",
+    "c2": "Wat Norra doet en niet doet",
+    "c3": "Uw account",
+    "c4": "Hulpvragen en inschrijvingen",
+    "c5": "Betalen en annuleren",
+    "c6": "Veiligheid en gedrag",
+    "c7": "Aansprakelijkheid",
+    "c8": "Klachten en contact"
+  },
+  "privacy": {
+    "c1": "Wie is verantwoordelijk",
+    "c2": "Welke gegevens Norra gebruikt",
+    "c3": "Waarvoor",
+    "c4": "Hoe lang",
+    "c5": "Wie uw gegevens ziet",
+    "c6": "Uw rechten",
+    "c7": "Klachten en contact"
+  },
+  "conduct": {
+    "c1": "Over deze regels",
+    "c2": "Voor de hulp",
+    "c3": "Tijdens de hulp",
+    "c4": "Geld en betalen",
+    "c5": "Privacy van de hulpvrager",
+    "c6": "Als er iets misgaat"
+  }
+}

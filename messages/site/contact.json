@@ -1,0 +1,74 @@
+{
+  "metaTitle": "Contact",
+  "eyebrow": "Contact",
+  "title": "Bel ons gerust",
+  "intro": "U krijgt een medewerker van Norra aan de lijn. Geen keuzemenu.",
+  "ways": {
+    "label": "Zo bereikt u Norra",
+    "call": "Bellen",
+    "hours": "Maandag t/m vrijdag, 9:00–17:00",
+    "email": "E-mail",
+    "emailText": "We antwoorden zo snel mogelijk, altijd binnen 2 werkdagen.",
+    "appointment": "Gaat het over een afspraak?",
+    "appointmentText": "Log in en kies bij de afspraak “Probleem melden”. Dan zien we meteen om welke afspraak het gaat.",
+    "signIn": "Inloggen"
+  },
+  "form": {
+    "title": "Stuur een bericht",
+    "intro": "Voor vragen die niet over een lopende afspraak gaan.",
+    "intro2": "U krijgt een bevestiging per e-mail. We lezen elk bericht zelf.",
+    "name": "Uw naam",
+    "email": "E-mailadres",
+    "phone": "Telefoonnummer",
+    "phoneHint": "Niet verplicht. Handig als u liever gebeld wordt.",
+    "topic": "Waar gaat uw vraag over?",
+    "topicPlaceholder": "Kies een onderwerp",
+    "topics": {
+      "ask_help": "Hulp vragen",
+      "offer_help": "Helpen via Norra",
+      "payment": "Betalen",
+      "account": "Mijn account",
+      "partnership": "Samenwerken met Norra",
+      "other": "Iets anders"
+    },
+    "message": "Uw bericht",
+    "messageHint": "Zet er geen BSN, rekeningnummer of wachtwoord in.",
+    "callback": "Bel mij liever terug",
+    "honeypot": "Laat dit veld leeg",
+    "submit": "Bericht versturen",
+    "pending": "Even geduld…",
+    "sent": "Bedankt. We hebben uw bericht ontvangen. U krijgt een bevestiging per e-mail."
+  },
+  "errors": {
+    "nameRequired": "Vul uw naam in.",
+    "nameInvalid": "Gebruik alleen letters, een streepje of een apostrof, bijvoorbeeld: Anne-Marie de Vries.",
+    "tooLong": "Dit is te lang. Maak het wat korter.",
+    "emailInvalid": "Vul een geldig e-mailadres in, bijvoorbeeld: anna@voorbeeld.nl",
+    "phoneInvalid": "Dit telefoonnummer klopt niet. Gebruik een Nederlands nummer, bijvoorbeeld: 06 12345678.",
+    "topicRequired": "Kies een onderwerp.",
+    "messageRequired": "Schrijf uw bericht.",
+    "messageTooLong": "Uw bericht is langer dan 2000 tekens. Maak het wat korter.",
+    "rateLimited": "U heeft al veel berichten gestuurd. Probeer het over {minutes, plural, one {# minuut} other {# minuten}} opnieuw, of bel Norra.",
+    "generic": "Er ging iets mis. Probeer het opnieuw. Blijft het misgaan? Bel dan Norra."
+  },
+  "complaints": {
+    "title": "Een klacht?",
+    "intro": "Vervelend dat er iets niet goed ging. Zo gaan we ermee om.",
+    "step1": "Meld het bij ons",
+    "step1Text": "Bel, mail of gebruik het formulier. Gaat het over een afspraak? Meld het dan in de app.",
+    "step2": "We reageren snel",
+    "step2Text": "Binnen 2 werkdagen hoort u dat we uw klacht hebben. Binnen 14 dagen krijgt u een inhoudelijk antwoord. Duurt het langer, dan laten we dat weten.",
+    "step3": "Niet tevreden?",
+    "step3Text": "Dan kunt u de klacht voorleggen aan een onafhankelijke geschillencommissie [naam volgt].",
+    "money": "Zolang een klacht over een afspraak loopt, gaat het geld niet naar de hulpaanbieder.",
+    "rules": "Lees de volledige klachtenregeling",
+    "rulesPending": "[Tekst volgt]"
+  },
+  "address": {
+    "postTitle": "Postadres",
+    "postNote": "Alleen voor post. Norra heeft geen kantoor waar u langs kunt komen.",
+    "detailsTitle": "Gegevens",
+    "kvk": "KvK {number}",
+    "vat": "Btw {number}"
+  }
+}

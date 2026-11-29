@@ -1,0 +1,113 @@
+{
+  "metaTitle": "Kosten en betalen",
+  "metaDescription": "U kiest zelf de prijs. U betaalt vooraf, en het geld staat veilig tot de hulp klaar is.",
+  "hero": {
+    "eyebrow": "Kosten en betalen",
+    "title": "Wat kost hulp via Norra?",
+    "intro": "U kiest zelf de prijs. Norra rekent {pct}% servicekosten. U betaalt vooraf, en het geld staat veilig tot de hulp klaar is.",
+    "photoAlt": "Een oudere vrouw en een jonge man sorteren samen de post aan de keukentafel."
+  },
+  "example": {
+    "title": "Een voorbeeld",
+    "intro": "1,5 uur gezelschap, voor de prijs die de hulpvrager kiest: {price}.",
+    "requester": {
+      "title": "U vraagt hulp",
+      "price": "De prijs die u kiest",
+      "fee": "Servicekosten Norra ({pct}%)",
+      "vat": "Btw over de servicekosten",
+      "total": "U betaalt"
+    },
+    "provider": {
+      "title": "De hulpaanbieder",
+      "summary": "Wat ontvangt de hulpaanbieder?",
+      "summaryAmount": "{payout} van de {price}",
+      "price": "Prijs van de hulp",
+      "fee": "Servicekosten Norra ({pct}%)",
+      "vat": "Btw over de servicekosten",
+      "total": "Ontvangt"
+    },
+    "minus": "– {amount}",
+    "open": "Bekijk",
+    "close": "Sluiten",
+    "split": {
+      "title": "Waar gaat de {total} naartoe?",
+      "provider": "Hulpaanbieder",
+      "norra": "Norra",
+      "vat": "Btw",
+      "legend": "{label}: {amount}",
+      "note": "Norra rekent {pct}% aan beide kanten. Daarvan betaalt Norra de betaalpartner, de ID-controles en de medewerkers die u helpen."
+    }
+  },
+  "price": {
+    "title": "U kiest zelf de prijs",
+    "intro": "Bij het plaatsen van uw hulpvraag ziet u wat gebruikelijk is. Een hogere prijs mag; een lagere ook. Hulpaanbieders kunnen een ander bedrag voorstellen.",
+    "point1": "Geen abonnement en geen inschrijfkosten.",
+    "point2": "Een hulpvraag plaatsen en kennismaken is gratis.",
+    "point3": "Prijs voor de hele hulp, niet per uur.",
+    "tableCaption": "Gebruikelijke prijs per duur van de hulp",
+    "duration": "Hoe lang",
+    "usual": "Gebruikelijke prijs",
+    "hours": "{hours} uur",
+    "range": "{min} – {max}",
+    "note": "Indicatie: € {min} tot € {max} per uur, exclusief servicekosten."
+  },
+  "when": {
+    "title": "Wanneer betaalt u?",
+    "intro": "Pas als de hulpaanbieder de afspraak heeft bevestigd.",
+    "post": "Hulpvraag plaatsen",
+    "applications": "Inschrijvingen bekijken",
+    "meet": "Kennismaken",
+    "free": "Gratis",
+    "pay": "Bevestigen en betalen",
+    "payText": "U betaalt binnen {hours} uur",
+    "help": "De hulp",
+    "helpText": "Geld staat bij onze betaalpartner",
+    "finish": "Afronden",
+    "finishText": "Geld naar de hulpaanbieder"
+  },
+  "how": {
+    "title": "Hoe betaalt u?",
+    "methods": "iDEAL | Wero of betaalkaart",
+    "methodsText": "U betaalt op de beveiligde pagina van onze betaalpartner.",
+    "noCash": "Nooit contant of via een betaalverzoek",
+    "noCashText": "Vraagt iemand dat toch? Betaal niet en meld het bij Norra.",
+    "noLinks": "Klik niet op betaallinks in berichten",
+    "noLinksText": "Norra vraagt nooit via een link om geld of om uw gegevens.",
+    "logosLabel": "Betaalmiddelen"
+  },
+  "who": {
+    "title": "Wie betaalt?",
+    "self": "U betaalt zelf",
+    "selfText": "Vanuit uw eigen account, met iDEAL | Wero of een betaalkaart.",
+    "family": "Of een familielid betaalt",
+    "familyText": "Regelt uw zoon, dochter of buur de hulp vanuit hun account? Dan betalen zij ook. U hoeft zelf niets te doen.",
+    "direct": "Niet contant, niet rechtstreeks",
+    "directText": "Betalen gaat altijd via Norra. Zo blijft het geld veilig staan tot de hulp klaar is.",
+    "refund": "Vergoeding van de gemeente of zorgverzekeraar?",
+    "refundText": "Norra rekent daar niet rechtstreeks mee af. U betaalt via Norra; vraag bij uw gemeente of zorgverzekeraar na of u iets kunt terugkrijgen."
+  },
+  "cancel": {
+    "title": "Als u moet annuleren",
+    "intro": "Hoe eerder u annuleert, hoe meer u terugkrijgt.",
+    "tableCaption": "Wat u terugkrijgt als u annuleert",
+    "when": "U annuleert",
+    "get": "U krijgt",
+    "full": "{fullHours} uur of langer van tevoren",
+    "fullGet": "Alles terug: prijs en servicekosten",
+    "late": "Minder dan {fullHours} uur van tevoren",
+    "lateGet": "De prijs terug, de servicekosten niet",
+    "veryLate": "Minder dan {lateHours} uur van tevoren",
+    "veryLateGet": "Een deel van de prijs terug. De hulpaanbieder krijgt {pct}% van de prijs als vergoeding.",
+    "provider": "Annuleert de hulpaanbieder, of komt die niet? Dan krijgt u altijd alles terug. U kunt ook meteen iemand anders kiezen.",
+    "terms": "Lees de voorwaarden"
+  },
+  "providers": {
+    "title": "Helpt u via Norra?",
+    "text": "U ontvangt de prijs min {pct}% servicekosten, automatisch na de afronding. Vóór de eerste uitbetaling vragen we uw belastinggegevens.",
+    "action": "Meer over helpen"
+  },
+  "closing": {
+    "title": "Klaar om te beginnen?",
+    "text": "Een hulpvraag plaatsen is gratis."
+  }
+}

@@ -1,0 +1,100 @@
+import Link from "next/link";
+
+import { MailIcon, PhoneIcon } from "@/components/icons";
+
+/** One column of the website footer. */
+export interface FooterColumn {
+  readonly title: string;
+  readonly links: readonly { readonly href: string; readonly label: string }[];
+}
+
+/**
+ * The website footer (norra-design W1): wordmark and tagline with the phone
+ * number and e-mail address, three link columns, the documents and "Norra is
+ * een pilot in regio Oss." Night blue; column titles in light coral.
+ */
+export function SiteFooterLarge({
+  tagline,
+  call,
+  email,
+  columns,
+  documents,
+  documentsLabel,
+  pilot,
+}: {
+  tagline: string;
+  call: { readonly href: string; readonly number: string };
+  email: string;
+  columns: readonly FooterColumn[];
+  documents: readonly { readonly href: string; readonly label: string }[];
+  documentsLabel: string;
+  pilot: string;
+}) {
+  return (
+    <footer
+      className="on-dark bg-secondary text-secondary-foreground [&_a:not(.btn)]:text-secondary-foreground"
+      data-print="hide"
+    >
+      <div className="mx-auto flex w-full max-w-page flex-col gap-10 page-gutter py-12 lg:px-10">
+        <div className="grid grid-cols-1 gap-8 tablet:grid-cols-2 lg:grid-cols-4">
+          <div className="flex flex-col gap-2">
+            <p className="font-display text-[1.556rem] leading-none font-bold tracking-[-0.04em]">
+              norra
+            </p>
+            <p>{tagline}</p>
+            <a
+              href={call.href}
+              className="inline-flex min-h-12 items-center gap-2 font-semibold underline underline-offset-4"
+            >
+              <PhoneIcon size={20} />
+              {call.number}
+            </a>
+            <a
+              href={`mailto:${email}`}
+              className="inline-flex min-h-12 items-center gap-2 underline underline-offset-4"
+            >
+              <MailIcon size={20} />
+              {email}
+            </a>
+          </div>
+          {columns.map((column) => (
+            <nav key={column.title} aria-label={column.title} className="flex flex-col gap-1">
+              <p className="font-semibold text-accent">{column.title}</p>
+              <ul className="flex flex-col">
+                {column.links.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      prefetch={false}
+                      className="inline-flex min-h-12 items-center underline underline-offset-4"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
+        <div className="flex flex-col gap-3 border-t border-navy-light pt-6 lg:flex-row lg:items-center lg:justify-between">
+          <nav aria-label={documentsLabel}>
+            <ul className="flex flex-wrap gap-x-6">
+              {documents.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    prefetch={false}
+                    className="inline-flex min-h-12 items-center text-sm underline underline-offset-4"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <p className="text-sm">{pilot}</p>
+        </div>
+      </div>
+    </footer>
+  );
+}

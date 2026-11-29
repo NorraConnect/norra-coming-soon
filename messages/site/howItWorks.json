@@ -1,0 +1,68 @@
+{
+  "metaTitle": "Zo werkt het",
+  "metaDescription": "Alle stappen van hulpvraag tot hulp aan de deur, voor wie hulp zoekt en voor wie wil helpen.",
+  "hero": {
+    "eyebrow": "Zo werkt het",
+    "title": "Van hulpvraag tot hulp aan de deur",
+    "intro": "Stap voor stap, zonder verrassingen. U ziet altijd wat er nu gebeurt en wat de volgende stap is."
+  },
+  "steps": {
+    "title": "De stappen",
+    "switchLabel": "Kies uw kant",
+    "seek": "Ik zoek hulp",
+    "offer": "Ik wil helpen",
+    "seekList": "De stappen als u hulp zoekt",
+    "offerList": "De stappen als u wilt helpen",
+    "seek1": "Maak een account",
+    "seek1Text": "Voor uzelf of voor iemand anders. Norra kijkt uw aanmelding na; meestal binnen één werkdag.",
+    "seek2": "Plaats uw hulpvraag",
+    "seek2Text": "Vertel wat er moet gebeuren, wanneer, en wat u wilt betalen. Norra controleert of de hulpvraag past.",
+    "seek3": "Hulpaanbieders reageren",
+    "seek3Text": "U ziet wie wil helpen, met foto, een korte tekst en beoordelingen. Soms doet iemand een ander prijsvoorstel.",
+    "seek4": "Kennismaken aan de telefoon",
+    "seek4Text": "U kiest iemand en een moment. De hulpaanbieder belt u. Klikt het niet? Dan kiest u een ander.",
+    "seek5": "Bevestigen en betalen",
+    "seek5Text": "U betaalt vooraf. Onze betaalpartner bewaart het geld tot de hulp klaar is.",
+    "seek6": "De hulp",
+    "seek6Text": "De hulpaanbieder komt op het afgesproken moment. U noemt de startcode: dan begint de hulp.",
+    "seek7": "Afronden en terugblikken",
+    "seek7Text": "U bevestigt dat het klaar is. Pas dan gaat het geld naar de hulpaanbieder. Daarna kunt u een beoordeling geven of opnieuw boeken.",
+    "offer1": "Meld u aan",
+    "offer1Text": "Vanaf {age} jaar. Maak een account en vertel kort wie u bent.",
+    "offer2": "Screening",
+    "offer2Text": "ID-controle via een erkende partij, een profielfoto en een beoordeling door Norra.",
+    "offer3": "Reageer op een hulpvraag",
+    "offer3Text": "Voor de gevraagde prijs, of met een eigen voorstel. De hulpvrager kiest.",
+    "offer4": "Bel om kennis te maken",
+    "offer4Text": "Is er een klik? Dan bevestigt u de afspraak.",
+    "offer5": "Help",
+    "offer5Text": "Ga op het afgesproken moment. Vraag de startcode en vul die in.",
+    "offer6": "Ontvang uw geld",
+    "offer6Text": "Na de afronding betaalt onze betaalpartner u uit, min {fee}% servicekosten."
+  },
+  "side": {
+    "label": "Beginnen of bellen",
+    "title": "Klaar om te beginnen?",
+    "text": "Een account maken duurt ongeveer vijf minuten.",
+    "questions": "Vragen?",
+    "faq": "Veelgestelde vragen"
+  },
+  "safety": {
+    "title": "Elke stap is gemaakt om veilig te zijn",
+    "text": "Lees wat Norra controleert en wat u kunt doen als er iets niet goed gaat.",
+    "action": "Veiligheid en vertrouwen"
+  },
+  "scope": {
+    "title": "Wat Norra wel en niet doet",
+    "does": "Norra doet wel",
+    "does1": "Brengt u in contact met gecontroleerde mensen uit de buurt",
+    "does2": "Regelt de betaling via onze betaalpartner",
+    "does3": "Helpt als er iets misgaat: bel of meld het",
+    "does4": "Houdt in de gaten dat afspraken goed gaan",
+    "doesNot": "Norra doet niet",
+    "doesNot1": "Geen zorg, medicatie of persoonlijke verzorging",
+    "doesNot2": "Geen bankzaken, pincodes of wachtwoorden",
+    "doesNot3": "Geen klussen voor een vakman",
+    "doesNot4": "Geen noodhulp"
+  }
+}

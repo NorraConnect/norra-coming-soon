@@ -1,0 +1,320 @@
+@import "tailwindcss";
+
+/*
+ * Norra design tokens (norra-design/design-tokens, ADR-025), with shadcn/ui
+ * names. Every text/background pair is checked against WCAG 2.2 AA in
+ * tests/unit/design-tokens.test.ts; change a colour there too.
+ * There is no dark mode (norra-design/docs/01: "Donkere modus nu niet").
+ */
+:root {
+  /* Base: ice-blue page, white panels, night-blue text. */
+  --background: #eaf3fb;
+  --foreground: #1c2b4a;
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --popover: #ffffff;
+  --popover-foreground: var(--foreground);
+  --surface-subtle: #f7fbfe;
+  /* A tinted block inside a white panel; same tint as the page. */
+  --muted: #eaf3fb;
+  --muted-foreground: #4f5b73;
+  --sky: #a8cbf2;
+  /* The darker ice-blue bands of the website (W1–W11). */
+  --band: #dde9f5;
+  --bright: #4f8fe6;
+  --navy-light: #26385f;
+
+  /* Actions. BUSINESS RULE: coral only for the one main action per screen. */
+  --primary: #ff6f59;
+  --primary-foreground: #1c2b4a;
+  --primary-hover: #ff8b78;
+  /* Light coral: "uw beurt" (your turn). */
+  --accent: #ffb3a5;
+  --accent-foreground: #1c2b4a;
+  --secondary: #1c2b4a;
+  --secondary-foreground: #ffffff;
+  --secondary-hover: #2c3f66;
+
+  /* Status. Raspberry is for errors and problems only. */
+  --success: #1d6b3a;
+  --success-bg: #ddf0d3;
+  --destructive: #b3123e;
+  --destructive-foreground: #ffffff;
+  --destructive-bg: #fde7ec;
+  --destructive-hover: #8c0e30;
+
+  /* Controls. */
+  --input: #7b8296;
+  --border: #cfddea;
+  --ring: #1c2b4a;
+  --ring-on-dark: #ff6f59;
+  --disabled: #e3eaf1;
+  --disabled-border: #c5d0dc;
+  --disabled-foreground: #5b6478;
+
+  /* Shape: blocks are square (controls and tags: see @theme below). */
+  --radius: 0;
+  --duration: 150ms;
+}
+
+/* Controls 6 px, tags and statuses 4 px (at the 18 px root); the sticky bar shadow. */
+@theme {
+  --radius-control: 0.333rem;
+  --radius-tag: 0.222rem;
+  --shadow-sticky: 0 6px 20px rgb(28 43 74 / 0.12);
+}
+
+/*
+ * Colours per kind of help. Never used for a status; the name is always shown
+ * next to the colour. Text on a --dienst-bg is always night blue.
+ */
+[data-dienst="home_help"] {
+  --dienst-bg: #d3f0cf;
+  --dienst-accent: #6cc36a;
+}
+[data-dienst="companionship"] {
+  --dienst-bg: #ffd9e4;
+  --dienst-accent: #f28aae;
+}
+[data-dienst="outside_support"] {
+  --dienst-bg: #cdf1ec;
+  --dienst-accent: #3fbfb0;
+}
+[data-dienst="digital_help"] {
+  --dienst-bg: #e6dcfb;
+  --dienst-accent: #9873e6;
+}
+[data-dienst="admin_help"] {
+  --dienst-bg: #ffe3cc;
+  --dienst-accent: #f7a35c;
+}
+[data-dienst="other"] {
+  --dienst-bg: #ffffff;
+  --dienst-accent: #1c2b4a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-sky: var(--sky);
+  --color-band: var(--band);
+  --color-bright: var(--bright);
+  --color-navy-light: var(--navy-light);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-bg: var(--destructive-bg);
+  --color-destructive-hover: var(--destructive-hover);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-on-dark: var(--ring-on-dark);
+  --color-disabled: var(--disabled);
+  --color-disabled-border: var(--disabled-border);
+  --color-disabled-foreground: var(--disabled-foreground);
+  --color-dienst-bg: var(--dienst-bg);
+  --color-dienst-accent: var(--dienst-accent);
+
+  /* Explicit radii: the shadcn calc() on --radius: 0 would go negative. */
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-4xl: 0;
+
+  /* Lexend and Lexend Exa, self-hosted by next/font in src/app/layout.tsx. */
+  --font-sans: var(--font-lexend), system-ui, sans-serif;
+  --font-display: var(--font-lexend-exa), var(--font-lexend), system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Breakpoints (board T0): phone < 600, tablet 600–1023, landscape 1024–1279, desktop ≥ 1280. */
+  --breakpoint-tablet: 37.5rem;
+
+  /* Widths at the 18 px root: content 1200 px, text 680 px, form fields 560 px. */
+  --container-page: 66.667rem;
+  /* The help request overview (feedback 14 November): filters left, up to four cards. */
+  --container-wide: 100rem;
+  --container-text: 37.778rem;
+  --container-form: 31.111rem;
+
+  /* Never smaller than 16 px (norra-design/docs/01). */
+  --text-xs: 0.889rem;
+  --text-sm: 0.889rem;
+}
+
+/* Headings and large numbers in Lexend Exa; sizes per norra-design/docs/01. */
+@utility text-h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  font-size: 1.778rem;
+  @media (width >= 37.5rem) {
+    font-size: 2.222rem;
+  }
+  @media (width >= 80rem) {
+    font-size: 3.556rem;
+  }
+}
+@utility text-h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  font-size: 1.444rem;
+  @media (width >= 37.5rem) {
+    font-size: 1.556rem;
+  }
+  @media (width >= 80rem) {
+    font-size: 2.222rem;
+  }
+}
+@utility text-h3 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  line-height: 1.25;
+  font-size: 1.167rem;
+  @media (width >= 37.5rem) {
+    font-size: 1.333rem;
+  }
+}
+@utility text-intro {
+  font-size: 1.056rem;
+  line-height: 1.5;
+  @media (width >= 37.5rem) {
+    font-size: 1.167rem;
+  }
+}
+@utility text-figure {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+/* Small uppercase caption above a group ("KEUZEKAARTEN"). */
+@utility text-caption {
+  font-size: 0.889rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+/* Page gutters: 16 px phone, 40 px tablet, centred 1200 px column on desktop. */
+@utility page-gutter {
+  padding-inline: 16px;
+  @media (width >= 37.5rem) {
+    padding-inline: 40px;
+  }
+}
+/* The diagonal decoration: a lighter tint of the surface, never a shadow. */
+@utility decor-diagonal {
+  background-image: linear-gradient(
+    115deg,
+    transparent 0 62%,
+    color-mix(in srgb, currentColor 6%, transparent) 62% 100%
+  );
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    /* Base font size 18px; all rem-based Tailwind sizes scale with it. */
+    font-size: 18px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground;
+    line-height: 1.6;
+    /* Long Dutch compounds ("Gebruiksvoorwaarden") must wrap at 320 px (WCAG 1.4.10).
+       No automatic hyphenation: "gewo-ne" and "huis-arts" are harder to read for
+       older readers and at B1. `anywhere` (unlike `break-word`) also lets narrow
+       grid and flex cells shrink, so a word only breaks when it does not fit at all. */
+    overflow-wrap: anywhere;
+    hyphens: manual;
+  }
+
+  h1,
+  h2,
+  h3 {
+    hyphens: manual;
+    max-width: 70ch;
+  }
+
+  a {
+    color: var(--foreground);
+    text-underline-offset: 4px;
+  }
+
+  /* Visible focus for everything that is not styled by a component. */
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  /* On night-blue surfaces the focus ring is coral (norra-design tokens). */
+  .on-dark:focus-visible,
+  .on-dark :focus-visible {
+    outline-color: var(--ring-on-dark);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/*
+ * Unlayered on purpose, so it beats the component utilities: a field with an
+ * error has a raspberry border (aria-invalid) that otherwise hides the focus
+ * ring, and keyboard users lose track of where they are (WCAG 2.4.7). The
+ * focus outline comes on top of the error border.
+ */
+[aria-invalid="true"]:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
+}
+
+/*
+ * Printed pages (information card, transaction overview; norra-design S11):
+ * A4, no header, navigation, footer or buttons, black on white. Browsers
+ * leave background colours out on paper, so the printed design uses lines,
+ * never fills.
+ */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  [data-print="hide"] {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+  }
+}

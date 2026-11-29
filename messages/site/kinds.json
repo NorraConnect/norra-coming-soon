@@ -1,0 +1,485 @@
+{
+  "overview": {
+    "metaTitle": "Soorten hulp",
+    "metaDescription": "Lichte hulp bij de gewone dingen, van mensen uit de buurt. Kies een soort hulp en zie wat er kan.",
+    "eyebrow": "Soorten hulp",
+    "title": "Waar kunt u hulp bij krijgen?",
+    "intro": "Lichte hulp bij de gewone dingen, van mensen uit de buurt. Kies een soort hulp en zie wat er kan.",
+    "browse": "Of bekijk hulpvragen om te helpen",
+    "photoAlt": "Een oudere vrouw en een jonge vrouw verpotten samen geraniums in de achtertuin.",
+    "notTitle": "Wat Norra niet doet",
+    "notIntro": "Voor deze hulp kunt u beter bij uw huisarts, de gemeente of een vakman terecht.",
+    "not": {
+      "care": {
+        "label": "Zorg.",
+        "text": "Geen medicijnen, wondzorg of persoonlijke verzorging zoals wassen of aankleden."
+      },
+      "money": {
+        "label": "Geld en bankzaken.",
+        "text": "Geen pincodes, wachtwoorden, DigiD of betalingen namens u."
+      },
+      "trade": {
+        "label": "Vakwerk.",
+        "text": "Geen elektra, loodgieterswerk, verbouwingen of gevaarlijk werk."
+      },
+      "transport": {
+        "label": "Vervoer.",
+        "text": "Een hulpaanbieder rijdt u voorlopig niet met de auto."
+      },
+      "emergency": {
+        "label": "Noodhulp.",
+        "text": "Daar is Norra niet voor."
+      }
+    },
+    "whyTitle": "Waarom deze grenzen?",
+    "whyText": "Hulpaanbieders zijn mensen uit de buurt, geen zorgverleners of vakmensen. Door de hulp licht te houden, blijft het veilig voor u en voor hen.",
+    "whyLink": "Lees over veiligheid",
+    "doubtTitle": "Twijfelt u of uw vraag past?",
+    "doubtText": "Bel ons. We denken met u mee, ook als het uiteindelijk niet via Norra kan.",
+    "closingTitle": "Weet u wat u nodig heeft?",
+    "closingText": "Een hulpvraag plaatsen is gratis."
+  },
+  "detail": {
+    "root": "Soorten hulp",
+    "eyebrow": "Soort hulp",
+    "ideasTitle": "Waar kunt u aan denken?",
+    "ideasIntro": "Een paar voorbeelden. U beschrijft zelf wat u fijn vindt.",
+    "whoTitle": "Wie komt er?",
+    "whoText": "Een gecontroleerde hulpaanbieder van {age} jaar of ouder uit regio Oss. U ziet vooraf de foto, een korte tekst en beoordelingen, en u belt eerst kort voordat u kiest.",
+    "whoTextReview": "Een gecontroleerde hulpaanbieder van {age} jaar of ouder uit regio Oss, nadat Norra uw hulpvraag heeft goedgekeurd. U ziet vooraf de foto, een korte tekst en beoordelingen, en u belt eerst kort voordat u kiest.",
+    "whoLink": "Hoe Norra hulpaanbieders controleert",
+    "examplesTitle": "Zo zien hulpvragen eruit",
+    "examplesIntro": "Voorbeelden van hoe iemand een vraag kan beschrijven.",
+    "examplePlace": "Plaats",
+    "exampleWhen": "Wanneer en hoe lang",
+    "examplePrice": "Prijs",
+    "costsLink": "Meer over kosten",
+    "tipsTitle": "Tips voor uw hulpvraag",
+    "offerText": "Vanaf {age} jaar, naast school of werk, op momenten die u uitkomen.",
+    "offerAction": "Meer over helpen",
+    "questionsTitle": "Vragen",
+    "closingText": "Een hulpvraag plaatsen is gratis.",
+    "review": {
+      "title": "Norra keurt eerst goed",
+      "intro": "Norra beoordeelt deze hulpvraag eerst en neemt daarna contact met u op.",
+      "step1": "U beschrijft uw vraag",
+      "step1Text": "Staat uw vraag er niet bij? Beschrijf hem zelf.",
+      "step2": "Norra kijkt of het kan",
+      "step2Text": "Norra is bedoeld voor lichte, niet-medische ondersteuning.",
+      "step3": "Norra neemt contact met u op",
+      "step3Text": "Kan het niet via Norra? Dan hoort u dat van ons.",
+      "allowedTitle": "Dit keurt Norra goed",
+      "allowed": "Lichte, niet-medische ondersteuning bij de gewone dingen."
+    },
+    "home_help": {
+      "intro": "Kleine klussen en alledaagse taken waar u net wat hulp bij kunt gebruiken.",
+      "cta": "Hulp vragen in en om het huis",
+      "photoAlt": "Een oudere vrouw en een jonge vrouw verpotten samen geraniums in de achtertuin.",
+      "ideas": {
+        "a": {
+          "title": "Boodschappen",
+          "text": "Samen boodschappen doen, of boodschappen ophalen die al betaald zijn."
+        },
+        "b": {
+          "title": "Planten verzorgen",
+          "text": "Planten water geven of in grotere bakken zetten."
+        },
+        "c": {
+          "title": "Meubels verplaatsen",
+          "text": "Een stoel, tafel of kastje een andere plek geven."
+        },
+        "d": {
+          "title": "Meubels in elkaar zetten",
+          "text": "Bijvoorbeeld een nieuwe kast in elkaar zetten."
+        },
+        "e": {
+          "title": "Afval wegbrengen",
+          "text": "Iemand die het afval voor u wegbrengt."
+        },
+        "f": {
+          "title": "Alledaagse taken",
+          "text": "Kleine klussen in en om het huis waar u net wat hulp bij kunt gebruiken."
+        }
+      },
+      "boundaryTitle": "Dit valt niet onder hulp in en om het huis",
+      "boundary": {
+        "a": "Elektra, loodgieterswerk of verbouwingen",
+        "b": "Klussen waarvoor een vakman nodig is",
+        "c": "Gevaarlijke werkzaamheden",
+        "d": "Boodschappen betalen met eigen geld of met uw geld"
+      },
+      "examples": {
+        "a": {
+          "quote": "“De planten op mijn balkon moeten in grotere bakken. Die zijn te zwaar voor mij…”",
+          "place": "Geffen",
+          "when": "Zo snel mogelijk · 1 uur",
+          "price": "€ 20"
+        },
+        "b": {
+          "quote": "“Ik heb een nieuwe kast gekocht. Wie helpt mij hem in elkaar te zetten?”",
+          "place": "Schaijk",
+          "when": "Binnen een week · 2 uur",
+          "price": "€ 35"
+        },
+        "c": {
+          "quote": "“Ik doe graag zelf mijn boodschappen, maar de tassen zijn te zwaar. Wie gaat er mee?”",
+          "place": "Nuland",
+          "when": "Het maakt niet uit wanneer · 1 uur",
+          "price": "€ 18"
+        }
+      },
+      "priceLine": "Voor hulp in en om het huis is € {min} tot € {max} per uur gebruikelijk. U kiest zelf de prijs; daar komt {fee}% servicekosten bij.",
+      "tips": {
+        "a": {
+          "title": "Beschrijf de klus",
+          "text": "Wat moet er gebeuren, en hoe groot of zwaar is het?"
+        },
+        "b": {
+          "title": "Houd het klein",
+          "text": "Is het zwaar werk of iets voor een vakman? Maak de vraag dan kleiner."
+        },
+        "c": {
+          "title": "Boodschappen? Ga mee",
+          "text": "De hulpaanbieder betaalt niet met eigen geld of met uw geld. Ga dus mee, of laat betaalde boodschappen ophalen."
+        }
+      },
+      "offerTitle": "Wilt u zelf helpen in en om het huis?",
+      "closingTitle": "Weet u wat u nodig heeft?"
+    },
+    "companionship": {
+      "intro": "Iemand uit de buurt die langskomt voor een kop koffie, een wandeling of een spelletje. U bepaalt zelf hoe vaak en hoe lang.",
+      "cta": "Hulp vragen bij gezelschap",
+      "photoAlt": "Een jonge vrouw en een oudere man spelen samen mens-erger-je-niet aan tafel.",
+      "ideas": {
+        "a": {
+          "title": "Praten en koffie drinken",
+          "text": "Over vroeger, het nieuws of gewoon over de dag."
+        },
+        "b": {
+          "title": "Samen wandelen",
+          "text": "Een rondje door de wijk of langs de Maas, in uw tempo."
+        },
+        "c": {
+          "title": "Een spelletje",
+          "text": "Rummikub, kaarten, een puzzel of sjoelen."
+        },
+        "d": {
+          "title": "Voorlezen",
+          "text": "De krant, een boek of de post die u wilt horen."
+        },
+        "e": {
+          "title": "Samen iets ondernemen",
+          "text": "Naar de markt, een terras of de bibliotheek."
+        },
+        "f": {
+          "title": "Vaste momenten",
+          "text": "Elke week dezelfde middag, met dezelfde persoon als het klikt."
+        }
+      },
+      "boundaryTitle": "Dit valt niet onder gezelschap",
+      "boundary": {
+        "a": "Medische zorg of medicijnen geven",
+        "b": "Wassen, aankleden of naar het toilet helpen",
+        "c": "Toezicht houden als dat nodig is voor uw veiligheid",
+        "d": "Professionele begeleiding"
+      },
+      "examples": {
+        "a": {
+          "quote": "“Mijn moeder houdt van wandelen langs de Maas, maar gaat niet graag alleen.”",
+          "place": "Heesch",
+          "when": "Binnen een week · 1,5 uur",
+          "price": "€ 25"
+        },
+        "b": {
+          "quote": "“Ik speel graag rummikub, maar mijn vaste maatje is verhuisd. Wie komt er een middag spelen?”",
+          "place": "Berghem",
+          "when": "Op een doordeweekse middag · 2 uur",
+          "price": "€ 35"
+        },
+        "c": {
+          "quote": "“Mijn ogen worden slechter. Ik zou het fijn vinden als iemand de krant voorleest.”",
+          "place": "Ravenstein",
+          "when": "Het maakt niet uit wanneer · 1 uur",
+          "price": "€ 18"
+        }
+      },
+      "priceLine": "Voor gezelschap is € {min} tot € {max} per uur gebruikelijk. U kiest zelf de prijs; daar komt {fee}% servicekosten bij.",
+      "tips": {
+        "a": {
+          "title": "Vertel wat u leuk vindt",
+          "text": "Hoe meer u vertelt over uzelf, hoe beter iemand bij u past."
+        },
+        "b": {
+          "title": "Noem uw tempo",
+          "text": "Loopt u met een stok of rollator? Zet het erbij."
+        },
+        "c": {
+          "title": "Klikt het? Spreek vaker af",
+          "text": "Bij een nieuwe hulpvraag kunt u dezelfde persoon opnieuw kiezen."
+        }
+      },
+      "offerTitle": "Wilt u zelf gezelschap bieden?",
+      "closingTitle": "Zin in gezelschap?",
+      "questions": {
+        "sameAgain": {
+          "q": "Kan ik steeds dezelfde persoon vragen?",
+          "a": "Ja. Plaats een nieuwe hulpvraag. Schrijft dezelfde hulpaanbieder zich weer in, dan kunt u hem of haar opnieuw kiezen."
+        }
+      }
+    },
+    "outside_support": {
+      "intro": "Iemand die met u meegaat naar de huisarts, de winkel of de gemeente.",
+      "cta": "Hulp vragen bij ondersteuning buitenshuis",
+      "photoAlt": "Een oudere vrouw met een rollator en een jonge man lopen samen over de markt.",
+      "ideas": {
+        "a": {
+          "title": "Mee naar de huisarts",
+          "text": "Iemand die met u meegaat en in de wachtkamer wacht."
+        },
+        "b": {
+          "title": "Mee naar het ziekenhuis",
+          "text": "Bijvoorbeeld voor een controle in het ziekenhuis in Den Bosch."
+        },
+        "c": {
+          "title": "Mee naar de winkel",
+          "text": "Samen naar de winkel of de markt."
+        },
+        "d": {
+          "title": "Mee naar de gemeente",
+          "text": "Iemand die met u meegaat naar het gemeentehuis."
+        },
+        "e": {
+          "title": "Mee naar de apotheek",
+          "text": "Iemand die met u meegaat naar de apotheek."
+        },
+        "f": {
+          "title": "Mee naar een activiteit",
+          "text": "Naar een sociale activiteit, zodat u niet alleen hoeft te gaan."
+        }
+      },
+      "boundaryTitle": "Dit valt niet onder ondersteuning buitenshuis",
+      "boundary": {
+        "a": "Medische handelingen",
+        "b": "Medische beslissingen nemen",
+        "c": "Professionele zorgbegeleiding",
+        "d": "U met de auto rijden (voorlopig niet)"
+      },
+      "examples": {
+        "a": {
+          "quote": "“Ik moet over twee weken naar het ziekenhuis in Den Bosch en wil graag dat iemand met me meegaat…”",
+          "place": "Berghem",
+          "when": "Binnen twee weken · 2 uur",
+          "price": "€ 40"
+        },
+        "b": {
+          "quote": "“Ik moet naar de huisarts en ga liever niet alleen. Wie gaat er met mij mee?”",
+          "place": "Herpen",
+          "when": "Binnen een week · 1 uur",
+          "price": "€ 18"
+        },
+        "c": {
+          "quote": "“Ik moet naar het gemeentehuis in Oss. Wie gaat er met mij mee met de bus?”",
+          "place": "Megen",
+          "when": "Het maakt niet uit wanneer · 1,5 uur",
+          "price": "€ 25"
+        }
+      },
+      "priceLine": "Voor ondersteuning buitenshuis is € {min} tot € {max} per uur gebruikelijk. U kiest zelf de prijs; daar komt {fee}% servicekosten bij.",
+      "tips": {
+        "a": {
+          "title": "Noem waar u heen moet",
+          "text": "Zet erbij waar de afspraak is en hoe laat."
+        },
+        "b": {
+          "title": "Vertel hoe u reist",
+          "text": "De hulpaanbieder rijdt u niet met de auto. Gaat u met de bus? Zet het erbij."
+        },
+        "c": {
+          "title": "Plaats uw vraag op tijd",
+          "text": "Weet u de datum al? Plaats uw hulpvraag dan bijvoorbeeld twee weken van tevoren."
+        }
+      },
+      "offerTitle": "Wilt u zelf mensen buitenshuis helpen?",
+      "closingTitle": "Weet u wat u nodig heeft?"
+    },
+    "digital_help": {
+      "intro": "Hulp met uw telefoon, tablet of computer, in uw eigen tempo.",
+      "cta": "Hulp vragen bij digitale hulp",
+      "photoAlt": "Een jongen laat een oudere man zien hoe zijn tablet werkt.",
+      "ideas": {
+        "a": {
+          "title": "Uw telefoon",
+          "text": "Hulp met uw telefoon, in uw eigen tempo."
+        },
+        "b": {
+          "title": "Tablet of computer",
+          "text": "Uitleg over uw tablet of computer, stap voor stap."
+        },
+        "c": {
+          "title": "E-mail",
+          "text": "Leren e-mailen met familie of vrienden."
+        },
+        "d": {
+          "title": "Wifi",
+          "text": "Uw tablet of telefoon verbinden met de wifi."
+        },
+        "e": {
+          "title": "Televisie",
+          "text": "Hulp met uw televisie."
+        },
+        "f": {
+          "title": "Videobellen",
+          "text": "Leren videobellen met familie, ook als die ver weg woont."
+        }
+      },
+      "boundaryTitle": "Dit valt niet onder digitale hulp",
+      "boundary": {
+        "a": "Uw wachtwoorden, pincodes of DigiD overnemen",
+        "b": "Bankzaken of betalingen namens u",
+        "c": "Specialistische IT-reparaties",
+        "d": "Werk aan elektrische installaties"
+      },
+      "examples": {
+        "a": {
+          "quote": "“Mijn nieuwe tablet doet het niet met de wifi. Ik wil graag leren videobellen met…”",
+          "place": "Oss",
+          "when": "Op een doordeweekse ochtend · 1 uur",
+          "price": "€ 18"
+        },
+        "b": {
+          "quote": "“Ik heb een nieuwe telefoon. Wie legt mij rustig uit hoe hij werkt?”",
+          "place": "Heesch",
+          "when": "Binnen een week · 1 uur",
+          "price": "€ 18"
+        },
+        "c": {
+          "quote": "“Ik wil graag leren e-mailen met mijn kleinkinderen.”",
+          "place": "Ravenstein",
+          "when": "Het maakt niet uit wanneer · 1,5 uur",
+          "price": "€ 25"
+        }
+      },
+      "priceLine": "Voor digitale hulp is € {min} tot € {max} per uur gebruikelijk. U kiest zelf de prijs; daar komt {fee}% servicekosten bij.",
+      "tips": {
+        "a": {
+          "title": "Noem uw apparaat",
+          "text": "Gaat het om een telefoon, tablet of computer? Zet het erbij."
+        },
+        "b": {
+          "title": "Houd uw codes voor uzelf",
+          "text": "Een hulpaanbieder neemt geen wachtwoorden, pincodes of DigiD over. Die typt u zelf in."
+        },
+        "c": {
+          "title": "In uw eigen tempo",
+          "text": "Vraag om uitleg stap voor stap, zodat u het daarna zelf kunt."
+        }
+      },
+      "offerTitle": "Wilt u zelf digitale hulp bieden?",
+      "closingTitle": "Weet u wat u nodig heeft?"
+    },
+    "admin_help": {
+      "intro": "Samen de post ordenen, een brief begrijpen of een formulier invullen.",
+      "cta": "Hulp vragen bij administratieve hulp",
+      "photoAlt": "Een oudere vrouw en een jonge man sorteren samen de post aan de keukentafel.",
+      "ideas": {
+        "a": {
+          "title": "Post ordenen",
+          "text": "Samen de post doorlopen en op volgorde leggen."
+        },
+        "b": {
+          "title": "Brieven begrijpen",
+          "text": "Samen een brief lezen die u niet goed begrijpt."
+        },
+        "c": {
+          "title": "Formulieren invullen",
+          "text": "Hulp bij het invullen van eenvoudige formulieren."
+        },
+        "d": {
+          "title": "Overzicht houden",
+          "text": "Post van de gemeente en de zorgverzekering bij elkaar houden."
+        },
+        "e": {
+          "title": "Eenvoudige administratie",
+          "text": "Samen uw papieren netjes opbergen."
+        },
+        "f": {
+          "title": "U houdt de regie",
+          "text": "U beslist zelf over uw gegevens en uw keuzes."
+        }
+      },
+      "boundaryTitle": "Dit valt niet onder administratieve hulp",
+      "boundary": {
+        "a": "Financiële beslissingen",
+        "b": "Belastingadvies of juridisch advies",
+        "c": "Uw geld beheren",
+        "d": "Betalingen uitvoeren"
+      },
+      "examples": {
+        "a": {
+          "quote": "“Ik krijg veel post van de gemeente en de zorgverzekering. Ik raak het overzicht…”",
+          "place": "Lith",
+          "when": "Het maakt niet uit wanneer · 1 uur",
+          "price": "€ 18"
+        },
+        "b": {
+          "quote": "“Ik kreeg een brief van de gemeente die ik niet goed begrijp. Wie leest hem met mij door?”",
+          "place": "Nuland",
+          "when": "Binnen een week · 1 uur",
+          "price": "€ 18"
+        },
+        "c": {
+          "quote": "“Mijn post ligt op een grote stapel. Wie helpt mij die te ordenen?”",
+          "place": "Schaijk",
+          "when": "Het maakt niet uit wanneer · 1,5 uur",
+          "price": "€ 25"
+        }
+      },
+      "priceLine": "Voor administratieve hulp is € {min} tot € {max} per uur gebruikelijk. U kiest zelf de prijs; daar komt {fee}% servicekosten bij.",
+      "tips": {
+        "a": {
+          "title": "Leg de post klaar",
+          "text": "Dan kunt u samen meteen beginnen."
+        },
+        "b": {
+          "title": "U beslist zelf",
+          "text": "De hulpaanbieder helpt met ordenen en begrijpen. Beslissingen over geld neemt u zelf."
+        },
+        "c": {
+          "title": "Geen pincodes",
+          "text": "Geef nooit uw pincode, wachtwoord of DigiD aan een hulpaanbieder."
+        }
+      },
+      "offerTitle": "Wilt u zelf administratieve hulp bieden?",
+      "closingTitle": "Weet u wat u nodig heeft?"
+    },
+    "other": {
+      "intro": "Staat uw vraag er niet bij? Beschrijf hem. Norra kijkt of het kan.",
+      "cta": "Ik zoek hulp",
+      "boundaryTitle": "Dit keurt Norra niet goed",
+      "boundary": {
+        "a": "Medische of persoonlijke zorg",
+        "b": "Financiële dienstverlening",
+        "c": "Specialistische werkzaamheden",
+        "d": "Andere risicovolle taken"
+      },
+      "priceLine": "Ook voor een andere hulpvraag is € {min} tot € {max} per uur gebruikelijk. U kiest zelf de prijs; daar komt {fee}% servicekosten bij.",
+      "tips": {
+        "a": {
+          "title": "Beschrijf uw vraag zelf",
+          "text": "Vertel wat u nodig heeft, wanneer en hoe lang."
+        },
+        "b": {
+          "title": "Norra keurt eerst goed",
+          "text": "Norra beoordeelt uw hulpvraag eerst en neemt daarna contact met u op."
+        },
+        "c": {
+          "title": "Twijfelt u? Bel ons",
+          "text": "We denken met u mee, ook als het uiteindelijk niet via Norra kan."
+        }
+      },
+      "offerTitle": "Wilt u zelf helpen?",
+      "closingTitle": "Weet u wat u nodig heeft?",
+      "photoAlt": "Een oudere vrouw laat haar hondje uit langs het water, samen met een jonge vrouw."
+    }
+  }
+}

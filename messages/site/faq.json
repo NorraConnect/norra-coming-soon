@@ -1,0 +1,113 @@
+{
+  "metaTitle": "Veelgestelde vragen",
+  "eyebrow": "Veelgestelde vragen",
+  "title": "Waar kunnen we mee helpen?",
+  "searchLabel": "Zoek een vraag",
+  "searchButton": "Zoeken",
+  "searchHint": "Typ een woord, bijvoorbeeld: annuleren",
+  "searchPlaceholder": "Bijvoorbeeld: annuleren",
+  "noResults": "Geen vraag gevonden met dit woord. Bel Norra of stuur ons een bericht.",
+  "results": "{count, plural, one {# vraag} other {# vragen}} gevonden met “{query}”.",
+  "showAll": "Toon alle vragen",
+  "topicsLabel": "Onderwerpen",
+  "notListed": "Staat uw vraag er niet bij?",
+  "message": "Of stuur ons een bericht",
+  "topics": {
+    "about": "Over Norra",
+    "ask": "Hulp vragen",
+    "offer": "Helpen",
+    "safety": "Veiligheid",
+    "payment": "Betalen en annuleren",
+    "account": "Uw account"
+  },
+  "items": {
+    "whatIsNorra": {
+      "q": "Wat is Norra?",
+      "a": "Een plek waar mensen die wat hulp kunnen gebruiken, en mensen uit de buurt die graag helpen, elkaar vinden. Het gaat om lichte hulp bij de gewone dingen."
+    },
+    "isCare": {
+      "q": "Is Norra zorg?",
+      "a": "Nee. Norra is voor lichte, niet-medische hulp: gezelschap, klusjes, meegaan naar een afspraak of hulp met de tablet. Voor zorg kunt u terecht bij uw huisarts of de wijkverpleging."
+    },
+    "places": {
+      "q": "In welke plaatsen werkt Norra?",
+      "a": "In regio Oss: Oss, Heesch, Berghem, Schaijk, Ravenstein, Herpen, Geffen, Nuland, Lith, Lithoijen, Macharen en Megen. Dat is ongeveer 15 kilometer rond Oss."
+    },
+    "cost": {
+      "q": "Wat kost het?",
+      "a": "U kiest zelf de prijs. Gebruikelijk is € {min} tot € {max} per uur. Daar komt {fee}% servicekosten bij. Er is geen abonnement."
+    },
+    "forParent": {
+      "q": "Kan ik hulp regelen voor mijn vader of moeder?",
+      "a": "Ja. U maakt zelf een account en regelt de hulp voor uw vader of moeder. U krijgt de berichten; zij krijgen de hulp."
+    },
+    "computer": {
+      "q": "Moet ik handig zijn met de computer?",
+      "a": "Nee. De schermen zijn eenvoudig, met grote letters en één vraag per scherm. Lukt het toch niet? Bel Norra, dan helpen we u op weg."
+    },
+    "noResponse": {
+      "q": "Wat als niemand reageert?",
+      "a": "Dan krijgt u een e-mail. U kunt een nieuwe hulpvraag plaatsen, bijvoorbeeld met een ander moment. Of bel Norra, dan denken we met u mee."
+    },
+    "age": {
+      "q": "Vanaf welke leeftijd kan ik helpen?",
+      "a": "Vanaf 16 jaar. Voor administratieve hulp bent u minimaal 18 jaar."
+    },
+    "screening": {
+      "q": "Hoe word ik gecontroleerd?",
+      "a": "U vult uw woonplaats in en laat uw identiteit controleren door een erkende partij. U voegt ook een foto en een korte tekst toe. Daarna kijkt een medewerker van Norra uw aanmelding na en zet uw account open."
+    },
+    "whenPaid": {
+      "q": "Wanneer krijg ik mijn geld?",
+      "a": "Na de hulp. Zodra de hulpvrager bevestigt dat de hulp klaar is, of uiterlijk 48 uur nadat u de hulp heeft afgerond. Stel vóór uw eerste uitbetaling uw uitbetalingen in en vul uw belastinggegevens in."
+    },
+    "kvk": {
+      "q": "Moet ik mij inschrijven bij de KvK?",
+      "a": "[Tekst volgt]"
+    },
+    "whoComes": {
+      "q": "Wie komt er bij mij thuis?",
+      "a": "Een hulpaanbieder van 16 jaar of ouder uit de buurt. Norra heeft de identiteit gecontroleerd en de aanmelding beoordeeld. U ziet vooraf een foto en een korte tekst, en u belt eerst even."
+    },
+    "noShow": {
+      "q": "Wat als de hulpaanbieder niet komt?",
+      "a": "Meld het via Probleem melden of bel Norra. Een medewerker neemt contact met u op. U krijgt uw geld terug en u kunt iemand anders kiezen."
+    },
+    "goesWrong": {
+      "q": "Wat als er iets misgaat?",
+      "a": "Meld het via Probleem melden of bel Norra. Een medewerker neemt altijd contact met u op. Het geld blijft bij onze betaalpartner tot het is opgelost. Bij direct gevaar belt u 112."
+    },
+    "insured": {
+      "q": "Is de hulpaanbieder verzekerd?",
+      "a": "[Tekst volgt]"
+    },
+    "payUpfront": {
+      "q": "Waarom betaal ik vooraf?",
+      "a": "Zo weet de hulpaanbieder dat de afspraak doorgaat, en weet u dat het geld veilig staat. Onze betaalpartner bewaart het tot de hulp klaar is."
+    },
+    "cash": {
+      "q": "Kan ik contant betalen?",
+      "a": "Nee. Betalen gaat altijd via Norra. Zo blijft het geld veilig staan tot de hulp klaar is. Vraagt iemand om contant geld? Meld het dan bij Norra."
+    },
+    "cancel": {
+      "q": "Wat als ik moet annuleren?",
+      "a": "Annuleert u {fullHours} uur of langer van tevoren? Dan krijgt u alles terug. Later krijgt u de prijs van de hulp terug, maar niet de servicekosten. Annuleert u minder dan {lateHours} uur van tevoren? Dan krijgt de hulpaanbieder een deel van de prijs."
+    },
+    "twoRoles": {
+      "q": "Kan ik hulp vragen én helpen met één account?",
+      "a": "Nee. Een account is om hulp te vragen óf om te helpen. Wilt u allebei? Dan maakt u twee accounts, met twee e-mailadressen."
+    },
+    "deleteAccount": {
+      "q": "Hoe verwijder ik mijn account?",
+      "a": "Ga naar Mijn gegevens en kies Mijn account verwijderen. Een medewerker van Norra controleert of er nog een afspraak of betaling loopt. Daarna verwijderen we uw gegevens."
+    },
+    "forgotPassword": {
+      "q": "Ik ben mijn wachtwoord vergeten",
+      "a": "Kies op de inlogpagina Wachtwoord vergeten. U krijgt een e-mail met een knop om een nieuw wachtwoord te kiezen. U kunt ook inloggen met een code per e-mail."
+    },
+    "breaksAgreements": {
+      "q": "Wat als de hulpaanbieder zich niet aan de afspraken houdt?",
+      "a": "Meld het in de app of bel Norra. Een medewerker neemt contact op met u en met de hulpaanbieder. Bij ernstige zaken kan Norra een account blokkeren."
+    }
+  }
+}

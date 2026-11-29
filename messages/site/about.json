@@ -1,0 +1,156 @@
+{
+  "metaTitle": "Over ons",
+  "metaDescription": "Norra verbindt mensen die wat hulp kunnen gebruiken met mensen in de buurt die graag helpen.",
+  "hero": {
+    "eyebrow": "Over ons",
+    "title": "Hulp dichtbij, van mensen uit de buurt",
+    "intro": "Norra verbindt mensen die wat hulp kunnen gebruiken met mensen in de buurt die graag helpen. Zonder zorg, zonder gedoe, met een mens aan de lijn.",
+    "photoAlt": "Een oudere vrouw met een rollator en een jonge man lopen samen over de markt."
+  },
+  "missionTitle": "Missie en visie",
+  "why": {
+    "title": "Waarom Norra er is",
+    "p1": "Steeds meer mensen wonen langer zelfstandig thuis. Dat is fijn, maar soms lukt een klein ding net niet meer alleen: een lamp vervangen, een brief begrijpen, even naar buiten. Familie woont verder weg of heeft het druk. En voor zulke kleine dingen is er geen zorgverlener.",
+    "p2": "Tegelijk wonen er in dezelfde straat mensen die graag iets voor een ander doen. Een student, een buurvrouw, iemand die net met pensioen is. Ze weten alleen niet bij wie ze kunnen aanbellen.",
+    "p3Strong": "Norra brengt die twee bij elkaar.",
+    "p3": "Veilig, eerlijk betaald, en met een mens aan de lijn als u een vraag heeft.",
+    "quote": "Hulp vragen moet net zo gewoon zijn als hulp aanbieden.",
+    "quoteCaption": "De gedachte achter Norra",
+    "factsLabel": "Cijfers",
+    "facts": {
+      "a": {
+        "figure": "Ongeveer de helft",
+        "text": "van de 55-plussers had in 2023 moeite met huishoudelijke klussen.",
+        "source": "Bron: CBS, 2024"
+      },
+      "b": {
+        "figure": "Bijna 1 op de 4",
+        "text": "alleenwonende 55-plussers die moeite hebben met het huishouden, wil meer hulp dan ze krijgen.",
+        "source": "Bron: CBS, 2024"
+      },
+      "c": {
+        "figure": "1 op de 10",
+        "text": "75-plussers voelt zich sterk sociaal eenzaam.",
+        "source": "Bron: CBS, 2025"
+      }
+    }
+  },
+  "values": {
+    "title": "Waar Norra voor staat",
+    "safe": "Veilig voor iedereen",
+    "safeText": "Iedereen wordt gecontroleerd. Adressen en geld zijn beschermd.",
+    "fair": "Eerlijk betaald",
+    "fairText": "Hulp is werk. De hulpaanbieder krijgt een eerlijke vergoeding, de hulpvrager kiest zelf de prijs.",
+    "control": "U houdt de regie",
+    "controlText": "U kiest zelf wie u helpt, wanneer en voor hoeveel.",
+    "person": "Een mens aan de lijn",
+    "personText": "Niet alles hoeft via een scherm. U kunt Norra altijd bellen.",
+    "light": "Lichte hulp, geen zorg",
+    "lightText": "Norra is er voor de gewone dingen. Voor zorg verwijzen we door.",
+    "near": "Dichtbij",
+    "nearText": "Mensen uit de eigen regio. Wie weet wordt het een vast gezicht."
+  },
+  "region": {
+    "title": "Waar Norra werkt",
+    "intro": "Norra begint als pilot in regio Oss. Zo kunnen we goed kijken wat werkt, voordat we groter worden.",
+    "placesLabel": "Plaatsen in het werkgebied",
+    "mapAttribution": "Kaartgegevens van",
+    "mapAttributionLink": "OpenStreetMap",
+    "places": {
+      "oss": "Oss",
+      "heesch": "Heesch",
+      "berghem": "Berghem",
+      "schaijk": "Schaijk",
+      "ravenstein": "Ravenstein",
+      "herpen": "Herpen",
+      "geffen": "Geffen",
+      "nuland": "Nuland",
+      "lith": "Lith",
+      "lithoijen": "Lithoijen",
+      "macharen": "Macharen",
+      "megen": "Megen"
+    },
+    "outsideTitle": "Woont u buiten de regio?",
+    "outsideText": "Laat het ons weten. Dan horen we waar Norra gemist wordt, en krijgt u bericht als Norra bij u in de buurt komt.",
+    "form": {
+      "name": "Uw naam (niet verplicht)",
+      "email": "E-mailadres",
+      "postcode": "Postcode",
+      "postcodeHint": "De 4 cijfers zijn genoeg, bijvoorbeeld 6511.",
+      "city": "Uw woonplaats of regio",
+      "submit": "Houd mij op de hoogte",
+      "pending": "Even geduld…",
+      "sent": "Bedankt. U krijgt een e-mail met een link. Klik op de link om uw aanmelding te bevestigen.",
+      "honeypot": "Laat dit veld leeg",
+      "errors": {
+        "nameInvalid": "Gebruik alleen letters, een streepje of een apostrof, bijvoorbeeld: Anne-Marie de Vries.",
+        "tooLong": "Dit is te lang. Maak het wat korter.",
+        "emailInvalid": "Vul een geldig e-mailadres in, bijvoorbeeld: anna@voorbeeld.nl",
+        "postcodeInvalid": "Vul de 4 cijfers van uw postcode in, bijvoorbeeld 6511.",
+        "cityRequired": "Vul uw woonplaats of regio in.",
+        "consentRequired": "Zet een vinkje als u die ene e-mail wilt krijgen.",
+        "rateLimited": "U heeft dit formulier al vaak gebruikt. Probeer het over {minutes, plural, one {# minuut} other {# minuten}} opnieuw.",
+        "generic": "Er ging iets mis. Probeer het opnieuw. Blijft het misgaan? Bel dan Norra."
+      }
+    },
+    "confirm": {
+      "title": "Aanmelding bevestigen",
+      "intro": "Bevestig dat u één e-mail wilt krijgen als Norra in uw plaats start.",
+      "submit": "Ja, bevestig mijn aanmelding",
+      "pending": "Even geduld…",
+      "confirmed": "Bedankt. Uw aanmelding is bevestigd. U krijgt één e-mail als Norra in uw plaats start.",
+      "alreadyConfirmed": "Uw aanmelding was al bevestigd. U hoeft niets meer te doen.",
+      "errors": {
+        "invalid": "Deze link klopt niet. Gebruik de hele link uit de e-mail, of meld u opnieuw aan.",
+        "expired": "Deze link werkt niet meer. Meld u opnieuw aan op de pagina Over Norra.",
+        "gone": "Deze aanmelding bestaat niet meer. Meld u opnieuw aan op de pagina Over Norra.",
+        "rateLimited": "U heeft deze link al vaak gebruikt. Probeer het over een uur opnieuw.",
+        "generic": "Er ging iets mis. Probeer het opnieuw."
+      },
+      "back": "Naar Over Norra"
+    },
+    "unsubscribe": {
+      "title": "Afmelden voor bericht van Norra",
+      "intro": "Wilt u toch geen e-mail als Norra in uw plaats start? Dan verwijderen we uw aanmelding.",
+      "submit": "Ja, meld mij af",
+      "pending": "Even geduld…",
+      "done": "U bent afgemeld. We hebben uw aanmelding en uw gegevens verwijderd.",
+      "errors": {
+        "invalid": "Deze link klopt niet. Gebruik de hele link uit de e-mail, of neem contact op met Norra.",
+        "rateLimited": "U heeft deze link al vaak gebruikt. Probeer het over een uur opnieuw.",
+        "generic": "Er ging iets mis. Probeer het opnieuw."
+      }
+    }
+  },
+  "team": {
+    "title": "Wie zit er achter Norra?",
+    "intro": "Als u belt, krijgt u Luuk aan de lijn.",
+    "name": "Luuk van Bodegom",
+    "role": "Initiatiefnemer",
+    "photoAlt": "Foto van Luuk van Bodegom"
+  },
+  "partners": {
+    "title": "Samen met de regio",
+    "intro": "Norra werkt samen met organisaties die mensen in de regio al kennen. Zij weten wie hulp kan gebruiken, en wij verwijzen door als iets geen lichte hulp is.",
+    "logo": "[logo partner]",
+    "logosLabel": "Partners",
+    "askStrong": "Werkt u bij de gemeente, een welzijnsorganisatie of een zorgorganisatie?",
+    "ask": "We denken graag met u mee.",
+    "action": "Neem contact op"
+  },
+  "next": {
+    "help": "Hulp nodig?",
+    "helpText": "Voor uzelf of voor uw vader of moeder.",
+    "helpAction": "Hulp vragen",
+    "offer": "Iets betekenen?",
+    "offerText": "Help mensen in de buurt, vanaf {age} jaar.",
+    "offerAction": "Helpen via Norra"
+  },
+  "company": {
+    "title": "Bedrijfsgegevens",
+    "name": "Naam",
+    "kvk": "KvK-nummer",
+    "address": "Adres",
+    "vat": "Btw-nummer"
+  }
+}

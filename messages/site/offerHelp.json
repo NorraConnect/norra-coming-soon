@@ -1,0 +1,91 @@
+{
+  "metaTitle": "Helpen",
+  "metaDescription": "Help mensen in uw buurt. U kiest zelf wanneer en waarbij u helpt, en u krijgt er een eerlijke vergoeding voor.",
+  "hero": {
+    "eyebrow": "Helpen via Norra",
+    "title": "Help mensen in uw buurt",
+    "intro": "Vanaf {age} jaar. U kiest zelf wanneer en waarbij u helpt, en u krijgt er een eerlijke vergoeding voor.",
+    "nearby": "Bekijk hulpvragen in de buurt",
+    "photoAlt": "Een jonge vrouw zet haar fiets op slot in een straat met rijtjeshuizen.",
+    "earn": "U kiest zelf voor welke prijs u helpt. Gebruikelijk is € {min} tot € {max} per uur; Norra houdt {fee}% servicekosten in."
+  },
+  "why": {
+    "title": "Waarom helpen via Norra?",
+    "when": "U kiest zelf wanneer",
+    "whenText": "Geen vaste uren. U reageert op de hulpvragen die bij u passen.",
+    "fair": "Een eerlijke vergoeding",
+    "fairText": "U ziet de prijs vooraf. Past hij niet? Doe een eigen voorstel.",
+    "near": "Dichtbij",
+    "nearText": "Hulpvragen uit regio Oss. U ziet hoe ver het ongeveer is.",
+    "matters": "Het doet ertoe",
+    "mattersText": "Een wandeling of een uurtje hulp maakt voor iemand echt verschil."
+  },
+  "earn": {
+    "title": "Wat verdient u?",
+    "intro": "De hulpvrager kiest een prijs; gebruikelijk is € {min} tot € {max} per uur. U kunt ook een ander bedrag voorstellen.",
+    "point1": "De hulpvrager betaalt vooraf; het geld staat veilig bij onze betaalpartner.",
+    "point2": "Na de afronding krijgt u het automatisch op uw rekening.",
+    "point3": "Geen inschrijfkosten of abonnement.",
+    "exampleTitle": "Voorbeeld: 1,5 uur gezelschap",
+    "price": "Prijs van de hulp",
+    "fee": "{fee}% servicekosten Norra (incl. btw)",
+    "feeAmount": "– {amount}",
+    "payout": "U ontvangt"
+  },
+  "kinds": {
+    "title": "Waarbij kunt u helpen?",
+    "intro": "Lichte hulp, geen zorg. Wat wel en niet mag, staat bij elke hulpvraag.",
+    "caption": "Soorten hulp, met voorbeelden en de leeftijd die u minimaal heeft",
+    "kind": "Soort hulp",
+    "examples": "Bijvoorbeeld",
+    "age": "Leeftijd",
+    "example": {
+      "home_help": "Boodschappen, Planten, Meubels, Afval",
+      "companionship": "Thee drinken, Wandelen, Spelletjes, Voorlezen",
+      "outside_support": "Huisarts, Ziekenhuis, Winkel, Gemeente",
+      "digital_help": "Telefoon, Tablet, Wifi, Videobellen",
+      "admin_help": "Post ordenen, Brieven, Formulieren",
+      "other": "Andere lichte hulp, na controle door Norra"
+    },
+    "neverLabel": "U doet nooit:",
+    "neverText": "medische of persoonlijke zorg, bankzaken, pincodes of wachtwoorden, of werk voor een vakman."
+  },
+  "screening": {
+    "title": "Zo werkt de screening",
+    "step1": "Account maken",
+    "step1Text": "Naam, e-mailadres en telefoonnummer.",
+    "step2": "Woonplaats",
+    "step2Text": "Alleen uw postcode. Hulpvragers zien nooit uw adres.",
+    "step3": "ID-controle",
+    "step3Text": "Via een erkende partij. Norra bewaart alleen de uitslag.",
+    "step4": "Foto en een korte tekst",
+    "step4Text": "Een filmpje mag ook, maar hoeft niet.",
+    "step5": "Norra beoordeelt uw aanmelding",
+    "step5Text": "Norra kijkt alles na en zet uw account open. Daarna kunt u reageren.",
+    "whyTitle": "Waarom een screening?",
+    "whyText": "U komt bij mensen thuis, soms bij iemand die alleen woont. Hulpvragers moeten erop kunnen vertrouwen dat u bent wie u zegt. De screening beschermt hen, en u.",
+    "duration": "Duurt meestal een paar dagen.",
+    "photoAlt": "Een gepensioneerde man harkt bladeren in de voortuin en praat met de buurman over het hek."
+  },
+  "agreements": {
+    "title": "Afspraken die we samen maken",
+    "viaNorra": "Alles via Norra",
+    "viaNorraText": "Neem geen geld of cadeaus aan buiten Norra.",
+    "noPins": "Geen pincodes of sleutels",
+    "noPinsText": "U beheert nooit geld, wachtwoorden of de sleutel van iemand.",
+    "startCode": "Vraag de startcode",
+    "startCodeText": "Zo weten u én de hulpvrager dat het klopt.",
+    "doubt": "Twijfel? Meld het",
+    "doubtText": "Bel Norra of meld een probleem in de app.",
+    "rules": "Lees de gedrags- en veiligheidsregels",
+    "taxTitle": "Belasting",
+    "taxText": "U bent zelf verantwoordelijk voor de juiste belasting over uw inkomsten. Norra kan wettelijk verplicht zijn uw gegevens en inkomsten via het platform door te geven aan de Belastingdienst. Daarom vragen we vóór de eerste uitbetaling uw belastinggegevens."
+  },
+  "faq": {
+    "title": "Vragen"
+  },
+  "call": {
+    "title": "Zin om te helpen?",
+    "text": "Aanmelden duurt ongeveer tien minuten."
+  }
+}
