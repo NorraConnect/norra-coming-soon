@@ -187,7 +187,7 @@ export default async function CostsPage() {
         </div>
         <PhoneDisclosure summary={t("example.split.title", { total: example.requesterTotal })}>
           {/* Text only, no coloured split bar: the amounts are in the receipts above. */}
-          <div className="flex max-w-text flex-col gap-3 rounded-card bg-card text-foreground tablet:p-8">
+          <div className="flex flex-col gap-3 rounded-card bg-card text-foreground tablet:p-8">
             <p className="hidden text-h3 tablet:block">
               {t("example.split.title", { total: example.requesterTotal })}
             </p>
