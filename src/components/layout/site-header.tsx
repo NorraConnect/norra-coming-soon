@@ -28,7 +28,8 @@ export interface SiteHeaderProps {
 
 /**
  * Header of the public website (V2): the wordmark, six menu items, "Bel Norra"
- * and "Inloggen" as plain links, all on one line from 1280 px. Below that,
+ * (to the contact page with the number, so a desktop click does not open a
+ * calling app) and "Inloggen" as plain links, all on one line from 1280 px. Below that,
  * "Bel" and "Menu"; the menu opens as a full screen (a `<details>` element,
  * no modal, works without JavaScript).
  */
@@ -97,24 +98,26 @@ export function SiteHeader(props: SiteHeaderProps) {
           </nav>
         </div>
         <div className="hidden items-center gap-5 px-6 whitespace-nowrap xl:flex">
-          <a
-            href={props.call.href}
+          <Link
+            href="/contact#bellen"
+            prefetch={false}
             className="inline-flex min-h-12 items-center gap-2 font-semibold no-underline hover:underline"
           >
             <PhoneIcon size={20} />
             {props.call.label}
-          </a>
+          </Link>
           {account}
         </div>
         {/* Below 1280 px: call and the full-screen menu. */}
         <div className="flex items-center gap-1 pr-2 xl:hidden">
-          <a
-            href={props.call.href}
+          <Link
+            href="/contact#bellen"
+            prefetch={false}
             className="inline-flex min-h-12 min-w-12 flex-col items-center justify-center gap-0.5 px-2 text-sm font-semibold no-underline"
           >
             <PhoneIcon size={22} />
             {props.call.shortLabel}
-          </a>
+          </Link>
           <details className="group">
             <summary className="inline-flex min-h-12 min-w-12 cursor-pointer list-none flex-col items-center justify-center gap-0.5 px-2 text-sm font-semibold [&::-webkit-details-marker]:hidden">
               <span className="group-open:hidden">
