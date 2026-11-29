@@ -114,10 +114,10 @@
   --dienst-accent: #4902f9;
 }
 [data-dienst="admin_help"] {
-  --dienst-solid: #3b7a1e;
+  --dienst-solid: #2e7d32;
   --dienst-on: #ffffff;
-  --dienst-bg: #e3f0d6;
-  --dienst-accent: #3b7a1e;
+  --dienst-bg: #ddefdd;
+  --dienst-accent: #2e7d32;
 }
 [data-dienst="other"] {
   --dienst-solid: #1f3a7a;
