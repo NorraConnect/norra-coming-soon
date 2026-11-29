@@ -34,12 +34,32 @@ export const BAND_TONE = {
 
 export type BandTone = keyof typeof BAND_TONE;
 
+/** The shapes of a band's top edge; all share the same height and style. */
+const EDGE_PATH = {
+  /** A long slope with a step halfway: the signature edge, under the hero. */
+  kink: "M0 80V58L820 10v40L1440 0v80Z",
+  /** One calm slope: most bands. */
+  slant: "M0 80V52L1440 12v68Z",
+  /** A soft wave: once, for a playful moment. */
+  wave: "M0 80V44C260 4 520 70 860 36 1080 14 1280 18 1440 28v52Z",
+  /** A gentle arc: into the footer. */
+  arc: "M0 80V44Q720 0 1440 44v36Z",
+} as const;
+
+export type EdgeShape = keyof typeof EDGE_PATH;
+
 /**
- * The slanted edge on top of a band, in the band's own colour, so the band
- * rises into the one above it: a long slope with a step halfway. Decoration
- * only (`aria-hidden`); `mirror` flips it for variety down the page.
+ * The edge on top of a band, in the band's own colour, so the band rises into
+ * the one above it. Decoration only (`aria-hidden`); `mirror` flips it for
+ * variety down the page.
  */
-export function BandEdge({ mirror = false }: { mirror?: boolean }) {
+export function BandEdge({
+  shape = "slant",
+  mirror = false,
+}: {
+  shape?: EdgeShape;
+  mirror?: boolean;
+}) {
   return (
     <svg
       aria-hidden="true"
@@ -50,15 +70,16 @@ export function BandEdge({ mirror = false }: { mirror?: boolean }) {
         mirror && "-scale-x-100",
       )}
     >
-      <path d="M0 80V58L820 10v40L1440 0v80Z" />
+      <path d={EDGE_PATH[shape]} />
     </svg>
   );
 }
 
 /**
  * A full-width band with the page gutters: 64 px apart on phones, 104 px on
- * desktop. `edge` draws the slanted top edge (on by default; it is invisible
- * when the band above has the same colour).
+ * desktop. `edge` draws the top edge (a calm slope by default, or another
+ * shape; `false` for none). It is invisible when the band above has the same
+ * colour.
  */
 export function Band({
   tone = "page",
@@ -72,7 +93,7 @@ export function Band({
   /** Id of the band's h2, so the section is a named region. */
   labelledBy?: string;
   className?: string;
-  edge?: boolean;
+  edge?: boolean | EdgeShape;
   mirror?: boolean;
   children: ReactNode;
 }) {
@@ -81,7 +102,7 @@ export function Band({
       aria-labelledby={labelledBy}
       className={cn("relative bg-[var(--band-bg)]", BAND_TONE[tone], className)}
     >
-      {edge ? <BandEdge mirror={mirror} /> : null}
+      {edge ? <BandEdge shape={edge === true ? "slant" : edge} mirror={mirror} /> : null}
       <div className="relative mx-auto flex w-full max-w-page flex-col gap-8 page-gutter py-16 lg:px-10 xl:py-[5.778rem]">
         {children}
       </div>
@@ -148,7 +169,7 @@ export function PhotoFrame({
         aria-hidden="true"
         className={cn(
           "absolute -top-4 -left-4 h-2/3 w-2/3 rounded-card",
-          dienst ? "bg-dienst-solid" : "bg-coral",
+          dienst ? "bg-dienst-solid" : "bg-lilac",
         )}
       />
       <div className="relative h-full overflow-hidden rounded-card">
@@ -463,7 +484,7 @@ export function InfoStrip({ children }: { children: ReactNode }) {
   return <div className="rounded-card border-l-8 border-sky bg-card px-5 py-4 text-foreground">{children}</div>;
 }
 
-/** A timeline of steps in a row (on phones a list); one step can be highlighted in coral. */
+/** A timeline of steps in a row (on phones a list); one step can be highlighted. */
 export function StepTimeline({
   steps,
 }: {
@@ -711,6 +732,7 @@ export function ButtonLink({
       href={href}
       prefetch={false}
       data-button=""
+      data-variant={variant}
       className={cn(
         buttonVariants({ variant }),
         "no-underline",

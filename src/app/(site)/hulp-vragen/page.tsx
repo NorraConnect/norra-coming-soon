@@ -200,7 +200,7 @@ async function Caregivers() {
       <Band tone="navy" labelledBy="caregivers-title">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
           <div className="flex max-w-text flex-col gap-3">
-            <span className="text-caption text-coral">{t("eyebrow")}</span>
+            <span className="text-caption text-lilac">{t("eyebrow")}</span>
             <h2 id="caregivers-title" className="text-h2">
               {t("title")}
             </h2>

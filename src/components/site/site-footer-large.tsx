@@ -13,7 +13,7 @@ export interface FooterColumn {
 /**
  * The website footer (norra-design W1): wordmark and tagline with the phone
  * number and e-mail address, three link columns, the documents and "Norra is
- * een pilot in regio Oss." Deep violet; column titles in light coral.
+ * een pilot in regio Oss." Deep violet; column titles in light lavender.
  */
 export function SiteFooterLarge({
   tagline,
@@ -37,7 +37,7 @@ export function SiteFooterLarge({
       className="on-dark relative bg-[var(--band-bg)] text-white [--band-bg:var(--violet-deep)] [&_a:not(.btn)]:text-white"
       data-print="hide"
     >
-      <BandEdge mirror />
+      <BandEdge shape="arc" />
       <div className="relative mx-auto flex w-full max-w-page flex-col gap-10 page-gutter py-12 lg:px-10">
         <div className="grid grid-cols-1 gap-8 tablet:grid-cols-2 lg:grid-cols-4">
           <div className="flex flex-col gap-2">
@@ -62,7 +62,7 @@ export function SiteFooterLarge({
           </div>
           {columns.map((column) => (
             <nav key={column.title} aria-label={column.title} className="flex flex-col gap-1">
-              <p className="font-bold text-coral">{column.title}</p>
+              <p className="font-bold text-lilac">{column.title}</p>
               <ul className="flex flex-col">
                 {column.links.map((link) => (
                   <li key={link.href}>

@@ -51,7 +51,7 @@ async function HowItWorks() {
     text: t(`offer${String(n)}Text` as "offer1Text"),
   }));
   return (
-    <Band tone="green" labelledBy="how-title" mirror>
+    <Band tone="green" labelledBy="how-title" edge="wave">
       <div className="group/how flex flex-col gap-6 rounded-card bg-card p-6 text-foreground tablet:p-10 [&_a:not(.btn)]:text-foreground">
       <h2 id="how-title" className="text-h2">
         {t("title")}
@@ -166,7 +166,7 @@ export default async function HomePage() {
       <SiteHero
         tone="navy"
         eyebrow={
-          <span className="inline-block rounded-full bg-coral px-3 py-1 text-sm font-bold text-foreground">
+          <span className="inline-block rounded-full bg-white/20 px-3 py-1 text-sm font-bold text-white">
             {t("hero.prototype")}
           </span>
         }
@@ -181,7 +181,7 @@ export default async function HomePage() {
               href="/registreren/helpen?via=website_home"
               variant="outline"
               size="large"
-              className="border-white bg-white text-foreground hover:bg-band"
+              className="border-white bg-transparent text-white hover:bg-white/10"
             >
               {shared("cta.offerHelp")}
             </ButtonLink>
@@ -232,7 +232,7 @@ export default async function HomePage() {
       />
 
       <section aria-label={t("trust.label")} className="relative bg-[var(--band-bg)] [--band-bg:var(--card)]">
-        <BandEdge />
+        <BandEdge shape="kink" />
         <ul className="relative mx-auto grid w-full max-w-page grid-cols-1 gap-4 page-gutter pt-6 pb-0 tablet:grid-cols-3 lg:px-10">
           {[
             { icon: <ShieldIcon />, title: t("trust.checked"), text: t("trust.checkedText") },
