@@ -40,8 +40,17 @@
   --blue: #2f64e0;
   --green: #0f7d5f;
   --green-hover: #0b6a50;
-  /* Light lavender: small accents (photo block, footer titles). */
+  /* Light lavender: small accents (photo block, footer titles, the announcement). */
   --lilac: #cbb9ff;
+  /* Soft look (feedback Luuk, 3 December): deep indigo ink for headings and the
+     main buttons, a softer ink for running text, and a lavender-to-warm ground. */
+  --ink: #261d4f;
+  --ink-hover: #3a2f6e;
+  --ink-soft: #4d4670;
+  --soft-top: #f6f2ff;
+  --soft-mid: #f1eefb;
+  --soft-warm: #fbf3ec;
+  --peach: #ffe3cc;
   --night: #1c2b4a;
 
   /* Actions: green for the main action, violet for the second. */
@@ -147,6 +156,11 @@
   --color-lavender: var(--lavender);
   --color-green: var(--green);
   --color-lilac: var(--lilac);
+  --color-ink: var(--ink);
+  --color-ink-hover: var(--ink-hover);
+  --color-ink-soft: var(--ink-soft);
+  --color-soft-top: var(--soft-top);
+  --color-peach: var(--peach);
   --color-night: var(--night);
   --color-bright: var(--bright);
   --color-navy-light: var(--navy-light);
@@ -334,6 +348,522 @@
       scroll-behavior: auto !important;
     }
   }
+}
+
+/*
+ * The soft ground (feedback Luuk, 3 December): a lavender-to-warm gradient with
+ * two slowly drifting, blurred light spots and a moving wave at the bottom.
+ * Used for every page's top and for "Zo werkt het". Decoration only; it stands
+ * still with "prefers-reduced-motion".
+ */
+.soft-ground {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(165deg, var(--soft-top) 0%, var(--soft-mid) 55%, var(--soft-warm) 100%);
+  color: var(--ink);
+}
+.soft-glow {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.75;
+  pointer-events: none;
+}
+.soft-glow-a {
+  width: 34rem;
+  height: 34rem;
+  background: var(--lilac);
+  top: -12rem;
+  right: -8rem;
+  animation: soft-drift-a 22s ease-in-out infinite alternate;
+}
+.soft-glow-b {
+  width: 28rem;
+  height: 28rem;
+  background: var(--peach);
+  bottom: -14rem;
+  left: -10rem;
+  animation: soft-drift-b 26s ease-in-out infinite alternate;
+}
+@keyframes soft-drift-a {
+  to {
+    transform: translate(-9rem, 7rem) scale(1.15);
+  }
+}
+@keyframes soft-drift-b {
+  to {
+    transform: translate(12rem, -6rem) scale(0.9);
+  }
+}
+.soft-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: clamp(3.25rem, 8vw, 6.5rem);
+  overflow: hidden;
+  pointer-events: none;
+}
+/* Closes the hairline seam between the wave and the next section. */
+.soft-wave::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--wave-next, var(--card));
+}
+.soft-wave svg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+}
+.soft-wave .soft-wave-back {
+  fill: var(--lilac);
+  opacity: 0.9;
+  animation: soft-slide 18s linear infinite;
+}
+.soft-wave .soft-wave-front {
+  fill: var(--wave-next, var(--card));
+  animation: soft-slide 26s linear infinite reverse;
+}
+@keyframes soft-slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .soft-glow,
+  .soft-wave svg {
+    animation: none;
+  }
+}
+/*
+ * Home hero (feedback Luuk, 3 December): the switch, the first-visit label,
+ * the crossfading photos with a slow zoom, and the progress dots.
+ */
+.hero-switch {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 100%;
+  padding: 0.35rem;
+  border: 2px solid var(--lilac);
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: 0 10px 24px -14px rgb(38 29 79 / 0.35);
+}
+.hero-switch-thumb {
+  position: absolute;
+  top: 0.35rem;
+  bottom: 0.35rem;
+  left: 0.35rem;
+  width: calc(50% - 0.35rem);
+  border-radius: 999px;
+  background: var(--violet);
+  box-shadow: 0 8px 18px -8px rgb(73 2 249 / 0.6);
+  transition: transform 0.45s cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+.hero-switch[data-mode="offer"] .hero-switch-thumb {
+  transform: translateX(100%);
+}
+.hero-switch button {
+  position: relative;
+  z-index: 1;
+  min-height: 3.4rem;
+  padding: 0.6rem 1.4rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--violet);
+  font-weight: 800;
+  font-size: 1.1rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.hero-switch button[aria-pressed="true"] {
+  color: #ffffff;
+}
+@media (width < 30rem) {
+  .hero-switch {
+    width: 100%;
+  }
+  .hero-switch button {
+    padding-inline: 0.6rem;
+    font-size: 1rem;
+  }
+}
+.hero-switch-attention {
+  animation: hero-halo 1.8s ease-out 1.1s 4;
+}
+@keyframes hero-halo {
+  0% {
+    box-shadow: 0 0 0 0 rgb(73 2 249 / 0.35);
+  }
+  100% {
+    box-shadow: 0 0 0 22px rgb(73 2 249 / 0);
+  }
+}
+.hero-hint {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+  padding: 0.35rem 0.9rem 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: var(--lilac);
+  color: var(--foreground);
+  font-weight: 700;
+  font-size: 0.889rem;
+  animation: hero-rise 0.6s cubic-bezier(0.22, 0.8, 0.24, 1) 0.8s both;
+}
+.hero-hint::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 2.2rem;
+  border: 7px solid transparent;
+  border-top: 0;
+  border-bottom-color: var(--lilac);
+}
+.hero-hint svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hero-swap {
+  animation: hero-rise 0.5s cubic-bezier(0.22, 0.8, 0.24, 1) both;
+}
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.08);
+  transition: opacity 1.1s ease;
+}
+.hero-photo-on {
+  opacity: 1;
+  animation: hero-kenburns 9s linear forwards;
+}
+@keyframes hero-kenburns {
+  from {
+    transform: scale(1.08) translate(1%, 1%);
+  }
+  to {
+    transform: scale(1) translate(0, 0);
+  }
+}
+.hero-dot {
+  position: relative;
+  width: 2rem;
+  height: 0.4rem;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(73 2 249 / 0.15);
+  cursor: pointer;
+}
+/* A larger touch area than the thin bar itself. */
+.hero-dot::before {
+  content: "";
+  position: absolute;
+  inset: -12px -2px;
+}
+.hero-dot span {
+  position: absolute;
+  inset: 0;
+  width: 0;
+  border-radius: inherit;
+  background: var(--violet);
+}
+.hero-dot-done span {
+  width: 100%;
+}
+.hero-dot-active span {
+  animation: hero-fill 6s linear forwards;
+}
+.hero-paused .hero-dot-active span {
+  animation-play-state: paused;
+}
+@keyframes hero-fill {
+  to {
+    width: 100%;
+  }
+}
+@media (width < 40rem) {
+  .hero-dot {
+    width: 1.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-switch-attention,
+  .hero-hint,
+  .hero-swap,
+  .hero-photo-on {
+    animation: none;
+  }
+  .hero-dot-active span {
+    animation: none;
+    width: 100%;
+  }
+}
+
+/*
+ * "Waar kunt u hulp bij krijgen?" on the home page: one endless row of cards
+ * (feedback Luuk, 3 December). The card in the middle comes forward a little.
+ */
+.kinds-deck {
+  --cw: min(80vw, 360px);
+  --gap: 20px;
+  position: relative;
+  margin-inline: calc(50% - 50vw);
+}
+.kinds-track {
+  display: flex;
+  gap: var(--gap);
+  margin: 0;
+  padding: 22px calc(50% - var(--cw) / 2) 34px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  list-style: none;
+  cursor: grab;
+  user-select: none;
+}
+.kinds-track::-webkit-scrollbar {
+  display: none;
+}
+.kinds-track.dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+}
+.kinds-track.dragging a,
+.kinds-track.nolink a {
+  pointer-events: none;
+}
+.kinds-track > li {
+  display: flex;
+  flex: 0 0 var(--cw);
+  min-width: 0;
+  scroll-snap-align: center;
+}
+.kinds-track > li > a {
+  transform: scale(0.95);
+  filter: saturate(0.92);
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.45s ease,
+    filter 0.45s ease;
+}
+.kinds-track > li > a img {
+  pointer-events: none;
+}
+.kinds-track > li.is-active > a {
+  transform: translateY(-8px) scale(1.02);
+  filter: none;
+  box-shadow: 0 26px 44px -22px rgb(28 27 29 / 0.55);
+}
+.kinds-track.dragging > li > a {
+  transition: none;
+}
+.kinds-dot {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  opacity: 0.35;
+  cursor: pointer;
+  transition:
+    width 0.4s ease,
+    opacity 0.3s;
+}
+/* A larger touch area than the dot itself. */
+.kinds-dot::before {
+  content: "";
+  position: absolute;
+  inset: -12px -4px;
+}
+.kinds-dot-on {
+  width: 44px;
+  opacity: 1;
+}
+.kinds-nav {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 2px solid var(--foreground);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--foreground);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.kinds-nav:hover {
+  background: var(--foreground);
+  color: var(--card);
+}
+@media (prefers-reduced-motion: reduce) {
+  .kinds-track > li > a,
+  .kinds-dot {
+    transition: none;
+  }
+}
+
+/* "Zo werkt het" on the home page: steps that light up one after another. */
+.how-progress {
+  position: relative;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: rgb(73 2 249 / 0.1);
+}
+.how-progress-bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--lavender), var(--violet));
+  transition: width 0.7s cubic-bezier(0.45, 0.05, 0.25, 1);
+}
+.how-step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px;
+  border-radius: var(--radius-card);
+  background: var(--card);
+  color: var(--ink);
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.45s ease;
+}
+@media (width < 37.5rem) {
+  .how-step {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+  }
+}
+.how-num {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--violet);
+  color: #ffffff;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease,
+    transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.how-play .how-num {
+  background: #e9e3fb;
+  color: var(--violet);
+}
+.how-play .how-step-done .how-num {
+  background: var(--lilac);
+  color: var(--ink);
+}
+.how-play .how-step-on {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 40px -24px rgb(73 2 249 / 0.55);
+}
+.how-play .how-step-on .how-num {
+  background: var(--violet);
+  color: #ffffff;
+  transform: scale(1.12);
+}
+.how-play .how-step-on h3 {
+  color: var(--violet);
+}
+@media (prefers-reduced-motion: reduce) {
+  .how-step,
+  .how-num,
+  .how-progress-bar {
+    transition: none;
+  }
+}
+
+/* The pulsing dot in the announcement: Norra is coming. */
+.announce-dot {
+  position: relative;
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--green);
+}
+.announce-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--green);
+  animation: announce-ping 2s cubic-bezier(0.22, 0.8, 0.24, 1) infinite;
+}
+@keyframes announce-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .announce-dot::after {
+    animation: none;
+  }
+}
+/* The front wave flows into the colour of the section that follows. */
+.soft-ground:has(+ [data-tone="ice"]),
+.soft-ground:has(+ [data-tone="navy"]) {
+  --wave-next: var(--band);
+}
+.soft-ground:has(+ [data-tone="page"]) {
+  --wave-next: var(--band-blue);
+}
+/* The wave replaces the slanted edge of the section below it. */
+.soft-ground + [data-tone] > .band-edge,
+.soft-wrap + [data-tone] > .band-edge {
+  display: none;
 }
 
 /*

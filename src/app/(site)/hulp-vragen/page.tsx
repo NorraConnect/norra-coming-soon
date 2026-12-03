@@ -200,7 +200,7 @@ async function Caregivers() {
       <Band tone="navy" labelledBy="caregivers-title">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
           <div className="flex max-w-text flex-col gap-3">
-            <span className="text-caption text-lilac">{t("eyebrow")}</span>
+            <span className="text-caption text-violet">{t("eyebrow")}</span>
             <h2 id="caregivers-title" className="text-h2">
               {t("title")}
             </h2>
@@ -229,7 +229,7 @@ async function Caregivers() {
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <ul className="grid grid-cols-1 gap-4 tablet:grid-cols-2">
             {points.map((point) => (
-              <li key={point.key} className="flex flex-col gap-2 rounded-card bg-white/10 p-6">
+              <li key={point.key} className="flex flex-col gap-2 rounded-card bg-card p-6">
                 <h3 className="text-h3">{point.title}</h3>
                 <p>{point.text}</p>
               </li>

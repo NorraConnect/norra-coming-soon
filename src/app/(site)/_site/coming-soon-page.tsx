@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
 import { ButtonLink, Eyebrow } from "@/components/site/blocks";
+import { SoftGround } from "@/components/site/soft-ground";
 
 import { websiteRobots } from "../../_chrome/website-index";
 
@@ -31,15 +32,16 @@ export async function ComingSoonPage({ part }: { part: ComingSoonPart }) {
   const t = await getTranslations("Site.comingSoon");
   return (
     <main id="main-content" className="flex flex-1 flex-col">
-      <div className="bg-card ">
-        <div className="mx-auto flex w-full max-w-page flex-col gap-6 page-gutter py-10 lg:px-10 lg:py-16">
+      <div className="soft-ground">
+        <SoftGround />
+        <div className="mx-auto flex w-full max-w-page flex-col gap-6 page-gutter pt-10 pb-28 lg:px-10 lg:pt-16 lg:pb-36">
           <Eyebrow>{t("eyebrow")}</Eyebrow>
           <h1 className="max-w-text text-h1">{t(`pages.${part}.title`)}</h1>
-          <p className="max-w-text text-intro">{t("intro")}</p>
+          <p className="max-w-text text-intro text-ink-soft">{t("intro")}</p>
           <p className="max-w-text">{t(`pages.${part}.text`)}</p>
         </div>
       </div>
-      <div className="bg-band">
+      <div data-tone="ice" className="bg-band">
         <div className="mx-auto flex w-full max-w-page flex-col gap-6 page-gutter py-16 lg:px-10 lg:py-[104px]">
           <h2 className="text-h2">{t("meanwhile")}</h2>
           <p className="max-w-text">{t("meanwhileText")}</p>

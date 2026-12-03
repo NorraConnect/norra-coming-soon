@@ -89,7 +89,7 @@ export function SiteHeader(props: SiteHeaderProps) {
   );
 
   return (
-    <header className="relative z-30 border-b border-border bg-card">
+    <header className="relative z-30 bg-soft-top">
       <div className="mx-auto flex max-w-[90rem] items-stretch justify-between">
         <div className="flex items-stretch">
           <Wordmark href="/" label={props.homeLabel} />
@@ -101,9 +101,9 @@ export function SiteHeader(props: SiteHeaderProps) {
           <Link
             href="/contact#bellen"
             prefetch={false}
-            className="inline-flex min-h-12 items-center gap-2 font-semibold no-underline hover:underline"
+            className="inline-flex min-h-12 items-center gap-2 rounded-control border-2 border-violet px-4 font-bold text-violet no-underline transition-colors hover:bg-violet/10"
           >
-            <PhoneIcon size={20} />
+            <PhoneIcon size={18} />
             {props.call.label}
           </Link>
           {account}

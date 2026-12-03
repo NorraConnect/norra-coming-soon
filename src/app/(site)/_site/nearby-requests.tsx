@@ -29,7 +29,7 @@ export async function NearbyRequests({
       {invite ? (
         <section
           aria-labelledby="nearby-invite-title"
-          className="on-dark flex flex-col gap-5 rounded-card bg-secondary p-6 text-secondary-foreground lg:flex-row lg:items-center lg:justify-between lg:p-8"
+          className="flex flex-col gap-5 rounded-card bg-band p-6 text-ink lg:flex-row lg:items-center lg:justify-between lg:p-8"
         >
           <div className="flex max-w-text flex-col gap-2">
             <h3 id="nearby-invite-title" className="text-h3">
@@ -40,8 +40,8 @@ export async function NearbyRequests({
           <ButtonLink
             href="/registreren/helpen?via=website_home"
             size="large"
-            variant="outline"
-            className="shrink-0 border-card bg-card text-foreground hover:bg-surface-subtle"
+            variant="ink"
+            className="shrink-0"
           >
             {shared("cta.offerHelp")}
           </ButtonLink>

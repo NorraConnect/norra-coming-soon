@@ -9,19 +9,20 @@ import {
   BandHeading,
   ButtonLink,
   ClosingCta,
-  NumberedCard,
-  PhotoBadges,
   PhotoFrame,
   QuestionsBlock,
   Receipt,
-  SiteHero,
 } from "@/components/site/blocks";
-import { Photo } from "@/components/site/photo";
-import { StarRating } from "@/components/site/star-rating";
-import { costExample, feePercentages, hourlyBand } from "@/modules/site";
+import { PHOTOS, Photo, type PhotoName } from "@/components/site/photo";
+import { SoftGround } from "@/components/site/soft-ground";
+import { allMessages } from "@/i18n/messages";
+import { costExample, feePercentages, hourlyBand, type KindCode } from "@/modules/site";
 
 import { callNorra } from "../_chrome/call-norra";
-import { KindCards } from "./_site/kind-cards";
+import { HomeHero, type HeroSlide } from "./_site/home-hero";
+import { HowSteps } from "./_site/how-steps";
+import { kindCardItems } from "./_site/kind-cards";
+import { KindsDeck } from "./_site/kinds-deck";
 import { MissionVision } from "./_site/mission-vision";
 import { NearbyRequests } from "./_site/nearby-requests";
 import { siteQuestions } from "./_site/questions";
@@ -37,79 +38,47 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-/** The example price of W1: 1,5 uur gezelschap for € 25. */
+/** The example price in "Wat kost het?": 1,5 uur gezelschap for € 25. */
 const EXAMPLE_PRICE_CENTS = 2500;
 
-/** "Zo werkt het" with a switch between the two sides; works without JavaScript (radio + :has). */
+/**
+ * "Zo werkt het" (feedback Luuk, 3 December): on the soft ground like the top
+ * of the page, with only the step titles; they light up one after another.
+ */
 async function HowItWorks() {
   const t = await getTranslations("Site.home.how");
-  const seek = [1, 2, 3].map((n) => ({
-    title: t(`seek${String(n)}` as "seek1"),
-    text: t(`seek${String(n)}Text` as "seek1Text"),
-  }));
-  const offer = [1, 2, 3].map((n) => ({
-    title: t(`offer${String(n)}` as "offer1"),
-    text: t(`offer${String(n)}Text` as "offer1Text"),
-  }));
+  const how = allMessages.Site.home.how;
   return (
-    <Band tone="green" labelledBy="how-title" edge="wave">
-      <div className="group/how flex flex-col gap-6 rounded-card bg-card p-6 text-foreground tablet:p-10 [&_a:not(.btn)]:text-foreground">
-      <h2 id="how-title" className="text-h2">
-        {t("title")}
-      </h2>
-        <fieldset className="flex w-fit gap-1 rounded-full bg-band p-1">
-          <legend className="sr-only">{t("switchLabel")}</legend>
-          {(["seek", "offer"] as const).map((side) => (
-            <label
-              key={side}
-              className="flex min-h-12 cursor-pointer items-center rounded-full px-5 font-semibold transition-colors hover:text-violet has-checked:bg-secondary has-checked:text-secondary-foreground has-checked:hover:text-secondary-foreground has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-ring"
-            >
-              <input
-                type="radio"
-                name="how-side"
-                value={side}
-                defaultChecked={side === "seek"}
-                className="sr-only"
-              />
-              {t(side)}
-            </label>
-          ))}
-        </fieldset>
-        <ol className="grid grid-cols-1 gap-4 group-has-[input[value=offer]:checked]/how:hidden lg:grid-cols-3">
-          {seek.map((step, index) => (
-            <NumberedCard
-              key={step.title}
-              number={index + 1}
-              title={step.title}
-              text={step.text}
-              surface="band"
-            />
-          ))}
-        </ol>
-        <ol className="hidden grid-cols-1 gap-4 group-has-[input[value=offer]:checked]/how:grid lg:grid-cols-3">
-          {offer.map((step, index) => (
-            <NumberedCard
-              key={step.title}
-              number={index + 1}
-              title={step.title}
-              text={step.text}
-              surface="band"
-            />
-          ))}
-        </ol>
-      <p>
-        <Link
-          href="/zo-werkt-het"
-          prefetch={false}
-          className="inline-flex min-h-12 items-center font-semibold underline underline-offset-4"
-        >
-          {t("more")}
-        </Link>
-      </p>
+    <section aria-labelledby="how-title" className="soft-wrap relative [--band-bg:var(--soft-top)]">
+      <BandEdge shape="wave" />
+      <div className="soft-ground">
+        <SoftGround />
+        <div className="relative mx-auto w-full max-w-page page-gutter pt-16 pb-36 lg:px-10 xl:pt-[5.778rem] xl:pb-44">
+        <HowSteps
+          texts={{
+            title: t("title"),
+            switchLabel: t("switchLabel"),
+            seek: t("seek"),
+            offer: t("offer"),
+            seekLabel: t("seekLabel"),
+            offerLabel: t("offerLabel"),
+            seekSteps: how.seekSteps,
+            offerSteps: how.offerSteps,
+            more: t("more"),
+          }}
+        />
+        </div>
       </div>
-    </Band>
+    </section>
   );
 }
+
+/** The stories keep the photos that match their text (the kinds got new ones). */
+const STORY_PHOTO = {
+  companionship: "story_companionship",
+  digital_help: "story_digital",
+  outside_support: "story_outside",
+} as const satisfies Record<string, PhotoName>;
 
 /**
  * One of the three example stories (W1 "Zo kan het gaan"): the situation and
@@ -130,7 +99,7 @@ async function Story({
       className="flex flex-col overflow-hidden rounded-card bg-dienst-solid text-dienst-on"
     >
       <div className="relative m-3 mb-0 aspect-[16/10] overflow-hidden rounded-card">
-        <Photo name={dienst} alt="" sizes="(min-width: 1024px) 380px, 100vw" />
+        <Photo name={STORY_PHOTO[dienst]} alt="" sizes="(min-width: 1024px) 380px, 100vw" />
         <span className="absolute top-3 left-3 rounded-tag bg-white px-2.5 py-0.5 text-sm font-semibold text-foreground">
           {kinds(`${dienst}.name`)}
         </span>
@@ -161,74 +130,42 @@ export default async function HomePage() {
     feePercentages(),
     siteQuestions(["isCare", "whoComes", "noShow", "forParent", "payUpfront"]),
   ]);
+  const kinds = await kindCardItems();
+  const kindName = (code: string) => shared(`kinds.${code as KindCode}.name`);
+  // Fictitious examples for the photo card (names, places and scores are made up).
+  const slides: HeroSlide[] = allMessages.Site.home.hero.slides.map((slide) => {
+    const photo = PHOTOS[slide.photo as PhotoName];
+    return {
+      img: { src: photo.src, width: photo.width, height: photo.height },
+      alt: slide.alt,
+      kind: slide.kind,
+      kindName: kindName(slide.kind),
+      title: slide.title,
+      helper: slide.helper,
+      score: slide.score,
+      result: slide.result,
+      price: slide.price,
+      place: slide.place,
+    };
+  });
 
   return (
     <main id="main-content" className="flex flex-1 flex-col">
-      <SiteHero
-        tone="blue"
-        title={t("hero.title")}
-        intro={t("hero.intro")}
-        actions={
-          <>
-            <ButtonLink href="/registreren/hulp-zoeken?via=website_home" size="large">
-              {shared("cta.findHelp")}
-            </ButtonLink>
-            <ButtonLink
-              href="/registreren/helpen?via=website_home"
-              variant="outline"
-              size="large"
-              className="border-white bg-transparent text-white hover:bg-white/10"
-            >
-              {shared("cta.offerHelp")}
-            </ButtonLink>
-            {/* Feedback Luuk (3 December): arranging help for someone else is a way in of
-                its own, expected to be used more than "Ik zoek hulp". */}
-            <ButtonLink
-              href="/hulp-vragen#mantelzorger"
-              variant="outline"
-              size="large"
-              className="border-white bg-transparent text-white hover:bg-white/10"
-            >
-              {t("hero.forOtherButton")}
-            </ButtonLink>
-          </>
-        }
-        note={
-          // Feedback 28 November: the home page also speaks to would-be providers.
-          t("hero.earn", { min: band.min, max: band.max })
-        }
-        photo="digital_help"
-        photoAlt={t("hero.photoAlt")}
-        photoCaption={t("hero.caption")}
-        badges={
-          // Fictitious people, the same as the "Eindelijk videobellen" story below.
-          // Meneer Peters sits on the right of the photo, Daan on the left.
-          <PhotoBadges
-            label={t("hero.badgesLabel")}
-            badges={[
-              {
-                title: t("hero.badges.requesterName"),
-                lines: [t("hero.badges.requesterDone")],
-              },
-              {
-                title: t("hero.badges.providerName"),
-                lines: [
-                  t("hero.badges.providerRole"),
-                  <StarRating
-                    key="rating"
-                    value={4.6}
-                    short={t("hero.badges.providerRatingShort")}
-                    label={t("hero.badges.providerRating")}
-                  />,
-                ],
-              },
-            ]}
-          />
-        }
+      <HomeHero
+        texts={{
+          label: t("hero.label"),
+          switchLabel: t("hero.switchLabel"),
+          hint: t("hero.hint"),
+          seek: allMessages.Site.home.hero.seek,
+          offer: allMessages.Site.home.hero.offer,
+          card: allMessages.Site.home.hero.card,
+        }}
+        slides={slides}
+        phone={{ href: call.href, number: call.number }}
+        fee={fee.provider}
       />
 
       <section aria-label={t("trust.label")} data-tone="white" className="relative bg-[var(--band-bg)] [--band-bg:var(--card)]">
-        <BandEdge shape="kink" />
         <ul className="relative mx-auto grid w-full max-w-page grid-cols-1 gap-4 page-gutter pt-6 pb-16 tablet:grid-cols-3 xl:pb-20 lg:px-10">
           {[
             { icon: <ShieldIcon />, title: t("trust.checked"), text: t("trust.checkedText") },
@@ -252,9 +189,18 @@ export default async function HomePage() {
         </ul>
       </section>
 
-      <Band tone="white" labelledBy="kinds-title">
+      <Band tone="white" labelledBy="kinds-title" className="overflow-x-clip">
         <BandHeading id="kinds-title" title={t("kinds.title")} intro={t("kinds.intro")} />
-        <KindCards />
+        <KindsDeck
+          items={kinds}
+          texts={{
+            label: t("kinds.deckLabel"),
+            dots: t("kinds.dotsLabel"),
+            prev: t("kinds.prev"),
+            next: t("kinds.next"),
+            position: allMessages.Site.home.kinds.position,
+          }}
+        />
         <p>
           <Link
             href="/soorten-hulp"
@@ -268,10 +214,9 @@ export default async function HomePage() {
 
       <HowItWorks />
 
-      <NearbyRequests tone="page" invite />
+      <NearbyRequests tone="white" invite />
 
-
-      <Band tone="white" labelledBy="stories-title" mirror>
+      <Band tone="white" labelledBy="stories-title" edge={false}>
         <BandHeading id="stories-title" title={t("stories.title")} intro={t("stories.intro")} />
         <ul className="grid grid-cols-1 gap-4 lg:grid-cols-3">
           <Story story="s1" dienst="companionship" />
@@ -295,7 +240,7 @@ export default async function HomePage() {
             <p>{t("why.close")}</p>
           </div>
           <PhotoFrame
-            photo="companionship"
+            photo="story_companionship"
             alt={t("why.photoAlt")}
             sizes="(min-width: 1024px) 440px, 100vw"
           />
@@ -329,7 +274,7 @@ export default async function HomePage() {
                 { icon: <CheckIcon />, title: t("safety.money"), text: t("safety.moneyText") },
               ].map((item) => (
                 <li key={item.title} className="flex gap-4">
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white text-violet">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-violet text-white">
                     {item.icon}
                   </span>
                   <span className="flex flex-col gap-1">

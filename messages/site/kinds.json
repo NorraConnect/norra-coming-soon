@@ -6,7 +6,7 @@
     "title": "Waar kunt u hulp bij krijgen?",
     "intro": "Lichte hulp bij de gewone dingen, van mensen uit de buurt. Kies een soort hulp en zie wat er kan.",
     "browse": "Of bekijk hulpvragen om te helpen",
-    "photoAlt": "Een oudere vrouw en een jonge vrouw verpotten samen geraniums in de achtertuin.",
+    "photoAlt": "Een jonge man zet een kastje in elkaar terwijl een oudere man de bouwtekening vasthoudt.",
     "notTitle": "Wat Norra niet doet",
     "notIntro": "Voor deze hulp kunt u beter bij uw huisarts, de gemeente of een vakman terecht.",
     "not": {
@@ -74,7 +74,7 @@
     "home_help": {
       "intro": "Kleine klussen en alledaagse taken waar u net wat hulp bij kunt gebruiken.",
       "cta": "Hulp vragen in en om het huis",
-      "photoAlt": "Een oudere vrouw en een jonge vrouw verpotten samen geraniums in de achtertuin.",
+      "photoAlt": "Een jonge man zet een kastje in elkaar terwijl een oudere man de bouwtekening vasthoudt.",
       "ideas": {
         "a": {
           "title": "Boodschappen",
@@ -149,7 +149,7 @@
     "companionship": {
       "intro": "Iemand uit de buurt die langskomt voor een kop koffie, een wandeling of een spelletje. U bepaalt zelf hoe vaak en hoe lang.",
       "cta": "Hulp vragen bij gezelschap",
-      "photoAlt": "Een jonge vrouw en een oudere man spelen samen mens-erger-je-niet aan tafel.",
+      "photoAlt": "Een jonge vrouw en een oudere vrouw spelen samen een potje kaart aan de eettafel.",
       "ideas": {
         "a": {
           "title": "Praten en koffie drinken",
@@ -230,7 +230,7 @@
     "outside_support": {
       "intro": "Iemand die met u meegaat naar de huisarts, de winkel of de gemeente.",
       "cta": "Hulp vragen bij ondersteuning buitenshuis",
-      "photoAlt": "Een oudere vrouw met een rollator en een jonge man lopen samen over de markt.",
+      "photoAlt": "Een jonge man draagt een tas met boodschappen en loopt gearmd met een oudere vrouw met wandelstok door een winkelstraat.",
       "ideas": {
         "a": {
           "title": "Mee naar de huisarts",
@@ -305,7 +305,7 @@
     "digital_help": {
       "intro": "Hulp met uw telefoon, tablet of computer, in uw eigen tempo.",
       "cta": "Hulp vragen bij digitale hulp",
-      "photoAlt": "Een jongen laat een oudere man zien hoe zijn tablet werkt.",
+      "photoAlt": "Een jonge vrouw wijst een oudere man de weg op zijn tablet.",
       "ideas": {
         "a": {
           "title": "Uw telefoon",
@@ -380,7 +380,7 @@
     "admin_help": {
       "intro": "Samen de post ordenen, een brief begrijpen of een formulier invullen.",
       "cta": "Hulp vragen bij administratieve hulp",
-      "photoAlt": "Een oudere vrouw en een jonge man sorteren samen de post aan de keukentafel.",
+      "photoAlt": "Een jonge vrouw en een oudere man nemen samen papieren en een ordner door aan de eettafel.",
       "ideas": {
         "a": {
           "title": "Post ordenen",
@@ -479,7 +479,7 @@
       },
       "offerTitle": "Wilt u zelf helpen?",
       "closingTitle": "Weet u wat u nodig heeft?",
-      "photoAlt": "Een oudere vrouw laat haar hondje uit langs het water, samen met een jonge vrouw."
+      "photoAlt": "Een jongen schept sneeuw van de oprit terwijl een oudere man vanuit de voordeur toekijkt."
     }
   }
 }

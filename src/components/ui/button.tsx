@@ -15,6 +15,8 @@ const baseButtonVariants = cva(
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary-hover",
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary-hover",
+        // Deep indigo: the main button on the soft grounds and lilac boxes.
+        ink: "bg-ink text-white hover:bg-ink-hover",
         outline: "border-current bg-transparent hover:bg-band",
         ghost: "text-foreground hover:bg-muted",
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive-hover",

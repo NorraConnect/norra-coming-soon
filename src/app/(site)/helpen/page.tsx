@@ -141,7 +141,7 @@ async function Agreements() {
           </h2>
           <ul className="flex flex-col">
             {items.map((item) => (
-              <li key={item.key} className="flex gap-3 border-b border-white/25 py-3">
+              <li key={item.key} className="flex gap-3 border-b border-lilac py-3">
                 <CheckIcon size={20} className="mt-1" />
                 <span className="flex flex-col">
                   <span className="font-semibold">{item.title}</span>
@@ -157,7 +157,7 @@ async function Agreements() {
           </p>
         </div>
         {/* COMPLIANCE: DAC7, the tax details are asked before the first payout. */}
-        <div className="flex flex-col gap-2 rounded-card bg-white/10 p-6">
+        <div className="flex flex-col gap-2 rounded-card bg-card p-6">
           <h3 className="font-semibold">{t("taxTitle")}</h3>
           <p>{t("taxText")}</p>
         </div>

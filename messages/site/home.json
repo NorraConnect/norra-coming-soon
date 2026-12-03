@@ -2,21 +2,124 @@
   "metaTitle": "Hulp dichtbij, eerlijk en veilig geregeld",
   "metaDescription": "Norra brengt mensen die wat hulp kunnen gebruiken in contact met gecontroleerde hulpaanbieders uit de buurt.",
   "hero": {
-    "title": "Hulp dichtbij, eerlijk en veilig geregeld",
-    "intro": "Norra brengt mensen die wat hulp kunnen gebruiken in contact met gecontroleerde hulpaanbieders uit de buurt.",
-    "photoAlt": "Een jongen laat een oudere man zien hoe zijn tablet werkt.",
-    "earn": "Wilt u helpen? Gebruikelijk is € {min} tot € {max} per uur.",
-    "badgesLabel": "Voorbeeld bij de foto",
-    "badges": {
-      "providerName": "Daan (17)",
-      "providerRole": "Gescreende hulpaanbieder",
-      "providerRating": "4,6 van 5 sterren",
-      "providerRatingShort": "4,6/5",
-      "requesterName": "Meneer Peters",
-      "requesterDone": "4 hulpvragen geplaatst"
+    "label": "Welkom bij Norra",
+    "switchLabel": "Waarvoor komt u naar Norra?",
+    "hint": "Kies hier wat bij u past",
+    "seek": {
+      "tab": "Ik zoek hulp",
+      "title": "Hulp uit de buurt, wanneer u wilt en veilig geregeld",
+      "intro": "Een boodschap, gezelschap of hulp met de tablet. Norra brengt u in contact met gecontroleerde mensen uit de buurt.",
+      "cta1": "Hulp vragen voor mezelf",
+      "cta2": "Hulp regelen voor iemand anders",
+      "callLead": "Graag een persoon aan de lijn?",
+      "callLink": "Bel Norra"
     },
-    "forOtherButton": "Ik regel hulp voor een ander",
-    "caption": "Daan (17) komt een uur langs. Daarna belt meneer Peters zijn kleindochter in Canada en heeft Daan € 20 verdiend."
+    "offer": {
+      "tab": "Ik wil helpen",
+      "title": "Help iemand in uw buurt en verdien er wat bij",
+      "intro": "Kies een hulpvraag bij u in de buurt en help wanneer het u uitkomt. Naast school, werk of pensioen, vanaf 16 jaar.",
+      "cta1": "Meld u aan",
+      "cta2": "Zo werkt helpen",
+      "noteId": "Norra controleert eerst uw identiteit, zodat iedereen weet wie er aan de deur komt.",
+      "noteFee": "Norra houdt {fee}% servicekosten in."
+    },
+    "card": {
+      "label": "Voorbeeld bij de foto",
+      "screened": "{name} · gescreende hulpaanbieder",
+      "requestIn": "Hulpvraag in {place} · {name} heeft geholpen",
+      "earned": "{name} verdiende {amount} voor deze hulp",
+      "rating": "{score} van 5 sterren",
+      "photos": "Kies een foto",
+      "photo": "Foto {n}: {kind}",
+      "pause": "Pauze",
+      "play": "Afspelen"
+    },
+    "slides": [
+      {
+        "photo": "outside_support",
+        "kind": "outside_support",
+        "title": "Samen boodschappen doen",
+        "helper": "Sjors",
+        "score": "4,6",
+        "requester": "Truus",
+        "result": "Truus kan weer zelf naar de markt",
+        "price": 20,
+        "place": "Heesch",
+        "alt": "Een jonge man draagt een tas met boodschappen en loopt gearmd met een oudere vrouw met wandelstok door een winkelstraat."
+      },
+      {
+        "photo": "home_help",
+        "kind": "home_help",
+        "title": "Een kastje in elkaar zetten",
+        "helper": "Sjors",
+        "score": "4,6",
+        "requester": "Meneer Peters",
+        "result": "Meneer Peters heeft zijn nieuwe kast in de kamer",
+        "price": 20,
+        "place": "Oss",
+        "alt": "Een jonge man zet een kastje in elkaar terwijl een oudere man de bouwtekening vasthoudt."
+      },
+      {
+        "photo": "companionship",
+        "kind": "companionship",
+        "title": "Een potje kaarten",
+        "helper": "Emma",
+        "score": "4,8",
+        "requester": "Mevrouw Van Dijk",
+        "result": "Mevrouw Van Dijk heeft elke donderdag een kaartmaatje",
+        "price": 18,
+        "place": "Oss",
+        "alt": "Een jonge vrouw en een oudere vrouw spelen samen een potje kaart aan de eettafel."
+      },
+      {
+        "photo": "other_help",
+        "kind": "home_help",
+        "title": "De stoep sneeuwvrij maken",
+        "helper": "Tim",
+        "score": "4,9",
+        "requester": "Meneer De Groot",
+        "result": "Meneer De Groot kan weer veilig de deur uit",
+        "price": 16,
+        "place": "Ravenstein",
+        "alt": "Een jongen schept sneeuw van de oprit terwijl een oudere man vanuit de voordeur toekijkt."
+      },
+      {
+        "photo": "digital_help",
+        "kind": "digital_help",
+        "title": "Wegwijs op de tablet",
+        "helper": "Emma",
+        "score": "4,8",
+        "requester": "Meneer Peters",
+        "result": "Meneer Peters videobelt nu zelf met Canada",
+        "price": 16,
+        "place": "Berghem",
+        "alt": "Een jonge vrouw wijst een oudere man de weg op zijn tablet."
+      },
+      {
+        "photo": "garden",
+        "kind": "home_help",
+        "title": "Het terras bladvrij maken",
+        "helper": "Milan",
+        "score": "4,7",
+        "requester": "Mevrouw Van Dijk",
+        "result": "Mevrouw Van Dijk heeft haar terras weer netjes",
+        "price": 20,
+        "place": "Nistelrode",
+        "alt": "Een jonge man en een oudere vrouw vegen samen bladeren van het terras in de tuin."
+      },
+      {
+        "photo": "admin_help",
+        "kind": "admin_help",
+        "title": "De post doornemen",
+        "helper": "Emma",
+        "score": "4,8",
+        "requester": "Meneer Peters",
+        "result": "Meneer Peters heeft zijn post weer op orde",
+        "price": 22,
+        "place": "Geffen",
+        "alt": "Een jonge vrouw en een oudere man nemen samen papieren en een ordner door aan de eettafel."
+      }
+    ]
   },
   "trust": {
     "label": "Waarom u Norra kunt vertrouwen",
@@ -42,32 +145,45 @@
     "mission": "Onze missie",
     "missionText": "Norra brengt mensen die hulp kunnen gebruiken samen met mensen uit de buurt die willen helpen. Zo maken we alledaagse ondersteuning toegankelijk, betrouwbaar en persoonlijk, zodat mensen langer zelfstandig kunnen blijven en mantelzorgers er niet alleen voor staan.",
     "vision": "Onze visie",
-    "visionText": "Onze visie is een samenleving waarin ouderen zich gezien en ondersteund voelen, mantelzorgers niet overbelast raken en informele hulp op een veilige en betrouwbare manier wordt georganiseerd door niet alleen directe kringen maar door de gehele maatschappij. We streven naar een maatschappij waar de verantwoordelijkheid van informele zorg door iedereen wordt gedragen. En waar de technologie niet de mens vervangt, maar mensen met elkaar verbindt.\n\nWij willen bijdragen aan een zorgsysteem waarin ouderen langer en comfortabel thuis kunnen blijven wonen op een toekomstbestendige manier: Voor, Door en Met onze Hulpbehoevende.",
+    "visionText": "Een samenleving waarin ouderen zich gezien en ondersteund voelen, mantelzorgers niet overbelast raken en informele hulp veilig en betrouwbaar wordt georganiseerd, niet alleen door directe kringen, maar door de hele maatschappij. Waar iedereen samen de verantwoordelijkheid voor informele zorg draagt, en waar technologie de mens niet vervangt, maar mensen met elkaar verbindt.\n\nZo dragen we bij aan een toekomstbestendig zorgsysteem waarin ouderen langer en comfortabel thuis kunnen blijven wonen: voor, door en met hulpbehoevenden.",
     "more": "Meer over Norra"
   },
   "kinds": {
     "title": "Waar kunt u hulp bij krijgen?",
     "intro": "Lichte, niet-medische hulp. Kies een soort hulp en zie wat u kunt vragen.",
-    "all": "Alle soorten hulp"
+    "all": "Alle soorten hulp",
+    "deckLabel": "Soorten hulp",
+    "dotsLabel": "Kies een soort hulp",
+    "prev": "Vorige soort hulp",
+    "next": "Volgende soort hulp",
+    "position": "{n} van {total}"
   },
   "how": {
     "title": "Zo werkt het",
     "switchLabel": "Kies uw kant",
     "seek": "Ik zoek hulp",
     "offer": "Ik wil helpen",
-    "seek1": "Vertel wat u nodig heeft",
-    "seek1Text": "Wat, wanneer en wat u wilt betalen. Norra kijkt mee of het past.",
-    "seek2": "Kies wie u helpt",
-    "seek2Text": "Hulpaanbieders uit de buurt reageren. U vergelijkt en belt eerst even kort.",
-    "seek3": "De hulp komt",
-    "seek3Text": "U betaalt vooraf. De hulp begint pas als u de startcode noemt.",
-    "offer1": "Meld u aan",
-    "offer1Text": "Maak een account en laat Norra uw identiteit controleren.",
-    "offer2": "Kies een hulpvraag",
-    "offer2Text": "U ziet hulpvragen in de buurt en schrijft u in waar u wilt helpen.",
-    "offer3": "Help en ontvang uw vergoeding",
-    "offer3Text": "Na de hulp betaalt onze betaalpartner u automatisch uit.",
-    "more": "Lees precies hoe het werkt"
+    "more": "Lees precies hoe het werkt",
+    "seekSteps": [
+      "Maak een account",
+      "Plaats uw hulpvraag",
+      "Hulpaanbieders reageren",
+      "Kies uw hulpaanbieder",
+      "Kennismaken aan de telefoon",
+      "Bevestigen en betalen",
+      "De hulp",
+      "Afronden en terugblikken"
+    ],
+    "offerSteps": [
+      "Meld u aan",
+      "Screening",
+      "Reageer op een hulpvraag",
+      "Bel om kennis te maken",
+      "Help",
+      "Ontvang uw geld"
+    ],
+    "seekLabel": "Stappen voor hulpvragers",
+    "offerLabel": "Stappen voor hulpaanbieders"
   },
   "stories": {
     "title": "Zo kan het gaan",

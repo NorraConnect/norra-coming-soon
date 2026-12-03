@@ -94,10 +94,11 @@ export default async function HowItWorksPage() {
     <PersonIcon key="1" />,
     <GridIcon key="2" />,
     <ChatIcon key="3" />,
-    <PhoneIcon key="4" />,
-    <LockIcon key="5" />,
-    <CheckIcon key="6" />,
-    <StarIcon key="7" />,
+    <PersonIcon key="4" />,
+    <PhoneIcon key="5" />,
+    <LockIcon key="6" />,
+    <CheckIcon key="7" />,
+    <StarIcon key="8" />,
   ];
   const offerIcons = [
     <PersonIcon key="1" />,
@@ -174,19 +175,21 @@ export default async function HowItWorksPage() {
             aria-labelledby="side-title"
             className="flex flex-col gap-4 tablet:order-first lg:order-none lg:mt-19"
           >
-            <div className="on-dark flex flex-col gap-3 bg-secondary p-6 text-secondary-foreground rounded-card">
+            <div className="flex flex-col gap-3 bg-band p-6 text-ink rounded-card">
               <h2 id="side-title" className="text-h3">
                 {t("side.title")}
               </h2>
               <p className="group-has-[input[value=offer]:checked]/how:hidden">{t("side.text")}</p>
               <ButtonLink
                 href="/registreren/hulp-zoeken?via=website_help"
+                variant="ink"
                 className="group-has-[input[value=offer]:checked]/how:hidden"
               >
                 {shared("cta.findHelp")}
               </ButtonLink>
               <ButtonLink
                 href="/registreren/helpen?via=website_help"
+                variant="ink"
                 className="hidden group-has-[input[value=offer]:checked]/how:inline-flex"
               >
                 {shared("cta.offerHelp")}

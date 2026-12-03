@@ -6,6 +6,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 import { Photo, type PhotoName } from "./photo";
+import { SoftGround } from "./soft-ground";
 
 /*
  * Building blocks of the public website (V2): coloured bands with a slanted
@@ -19,15 +20,15 @@ const ON_DARK = "on-dark text-white [&_a:not(.btn)]:text-white";
 
 /**
  * The band colours. Each sets `--band-bg`, which the slanted edge reuses.
- * `ice` and `page` are the soft pastels; `navy` is the vivid violet (the name
- * is kept so pages written for the first design still work).
+ * `ice`, `page` and `navy` are the soft pastels (`navy` keeps its name so pages
+ * written for the first design still work); `green` and `deep` are vivid.
  */
 export const BAND_TONE = {
   white: "[--band-bg:var(--card)]",
   ice: "[--band-bg:var(--band)]",
   page: "[--band-bg:var(--band-blue)]",
-  navy: `[--band-bg:var(--violet)] ${ON_DARK}`,
-  blue: `[--band-bg:var(--blue)] ${ON_DARK}`,
+  // Was the vivid violet; since the soft look (3 December) a lilac band with dark text.
+  navy: "[--band-bg:var(--band)]",
   deep: `[--band-bg:var(--violet-deep)] ${ON_DARK}`,
   green: `[--band-bg:var(--green)] ${ON_DARK}`,
   sky: "[--band-bg:var(--sky)]",
@@ -182,57 +183,10 @@ export function PhotoFrame({
   );
 }
 
-/** One label next to a photo: a name in bold and up to two short lines. */
-export interface PhotoBadge {
-  readonly title: string;
-  readonly lines?: readonly ReactNode[];
-}
-
 /**
- * Where each of up to three labels sits on the photo: small in the corners on
- * phones and tablets, larger and partly outside the photo from 1024 px.
- */
-const BADGE_POSITION = [
-  "bottom-2 right-2 tablet:top-[14%] tablet:bottom-auto lg:top-[42%] lg:-right-4",
-  "bottom-2 left-2 tablet:bottom-[30%] tablet:left-6 lg:bottom-16 lg:-left-6",
-  // The third label (the price) only from 600 px; on phones the price is in the text above.
-  "hidden tablet:flex bottom-2 right-2 lg:-bottom-6 lg:right-6",
-] as const;
-
-/**
- * Small text labels on a photo ("Sjors · Gescreende hulpaanbieder"), as in a
- * marketplace hero: they name the people in the picture and what they agreed.
- * Real text, never baked into the image, so it is readable, translatable and
- * zoomable. On phones they are deliberately small (12 px, an example rather
- * than reading text): two labels in the bottom corners, so the faces stay free.
- */
-export function PhotoBadges({ label, badges }: { label: string; badges: readonly PhotoBadge[] }) {
-  return (
-    <ul aria-label={label}>
-      {badges.slice(0, BADGE_POSITION.length).map((badge, index) => (
-        <li
-          key={badge.title}
-          className={cn(
-            "absolute flex w-fit max-w-[46%] flex-col rounded-[0.5rem] bg-card px-2 py-1 text-[0.667rem] leading-tight text-foreground shadow-badge tablet:max-w-[11rem] tablet:rounded-[0.6rem] tablet:px-2.5 tablet:py-1.5 tablet:text-[0.778rem] tablet:leading-snug lg:max-w-[18rem] lg:rounded-card lg:px-4 lg:py-2.5 lg:text-base",
-            BADGE_POSITION[index],
-          )}
-        >
-          <span className="font-semibold">{badge.title}</span>
-          {badge.lines?.map((line, lineIndex) => (
-            <span key={lineIndex} className="lg:text-sm">
-              {line}
-            </span>
-          ))}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/**
- * The top of a website page: eyebrow, h1, intro, actions and a photo on the
- * right (on phones the photo goes below the text). `badges` puts labels on the
- * photo (home page).
+ * The top of a website page on the soft ground (gradient, light spots, wave):
+ * eyebrow, h1, intro, actions and a photo on the right (on phones the photo
+ * goes below the text).
  */
 export function SiteHero({
   eyebrow,
@@ -244,30 +198,24 @@ export function SiteHero({
   photoAlt,
   dienst,
   breadcrumb,
-  tone = "page",
-  badges,
-  photoCaption,
 }: {
   eyebrow?: ReactNode;
   title: string;
   intro: string;
   actions?: ReactNode;
-  /** A line under the buttons ("Regelt u hulp voor iemand anders? …"). */
+  /** A line under the buttons. */
   note?: ReactNode;
   photo?: PhotoName | undefined;
   photoAlt?: string;
   dienst?: string;
   breadcrumb?: ReactNode;
-  tone?: BandTone;
-  badges?: ReactNode;
-  /** A line under the photo, e.g. what happened in the picture. */
-  photoCaption?: ReactNode;
 }) {
   return (
-    <div data-tone={tone} className={cn("bg-[var(--band-bg)]", BAND_TONE[tone])}>
+    <div className="soft-ground">
+      <SoftGround />
       <div
         className={cn(
-          "mx-auto grid w-full max-w-page grid-cols-[minmax(0,1fr)] items-center gap-10 page-gutter pt-10 pb-20 lg:px-10 lg:pt-16 lg:pb-28",
+          "mx-auto grid w-full max-w-page grid-cols-[minmax(0,1fr)] items-center gap-10 page-gutter pt-10 pb-28 lg:px-10 lg:pt-16 lg:pb-36",
           photo ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" : "",
         )}
       >
@@ -275,28 +223,20 @@ export function SiteHero({
           {breadcrumb}
           {eyebrow ? <div>{eyebrow}</div> : null}
           <h1 className="text-h1">{title}</h1>
-          <p className="max-w-text text-intro">{intro}</p>
+          <p className="max-w-text text-intro text-ink-soft">{intro}</p>
           {actions ? (
             <div className="flex flex-col gap-3 tablet:flex-row tablet:flex-wrap">{actions}</div>
           ) : null}
-          {note ? <p>{note}</p> : null}
+          {note ? <p className="text-ink-soft">{note}</p> : null}
         </div>
         {photo ? (
-          <figure>
-            <div className="relative">
-              <PhotoFrame
-                photo={photo}
-                alt={photoAlt ?? ""}
-                sizes="(min-width: 1024px) 560px, 100vw"
-                priority
-                {...(dienst ? { dienst } : {})}
-              />
-              {badges}
-            </div>
-            {photoCaption ? (
-              <figcaption className="mt-4 ml-4 max-w-text text-sm lg:mt-10">{photoCaption}</figcaption>
-            ) : null}
-          </figure>
+          <PhotoFrame
+            photo={photo}
+            alt={photoAlt ?? ""}
+            sizes="(min-width: 1024px) 560px, 100vw"
+            priority
+            {...(dienst ? { dienst } : {})}
+          />
         ) : null}
       </div>
     </div>
@@ -616,7 +556,7 @@ export function CtaStrip({
   );
 }
 
-/** The closing violet block: a question, one green action and "Of bel …". */
+/** The closing block on lilac: a question, one dark action and "Of bel …" in violet. */
 export function ClosingCta({
   title,
   text,
@@ -629,22 +569,22 @@ export function ClosingCta({
   call: { href: string; label: string };
 }) {
   return (
-    <div className="on-dark flex flex-col gap-5 rounded-card bg-secondary p-8 text-secondary-foreground lg:flex-row lg:items-center lg:justify-between lg:p-12 [&_a:not(.btn)]:text-secondary-foreground">
+    <div className="flex flex-col gap-5 rounded-card bg-band p-8 text-ink lg:flex-row lg:items-center lg:justify-between lg:p-12">
       <div className="flex flex-col gap-2">
         <p className="text-h2">{title}</p>
-        <p>{text}</p>
+        <p className="text-ink-soft">{text}</p>
       </div>
       <div className="flex flex-col gap-3">
         <Link
           href={action.href}
           data-button=""
-          className={cn(buttonVariants(), "min-h-14 bg-white text-foreground hover:bg-band")}
+          className={cn(buttonVariants({ variant: "ink" }), "min-h-14")}
         >
           {action.label}
         </Link>
         <a
           href={call.href}
-          className="inline-flex min-h-12 items-center justify-center gap-2 font-semibold underline underline-offset-4"
+          className="inline-flex min-h-12 items-center justify-center gap-2 font-semibold text-violet underline underline-offset-4"
         >
           <PhoneIcon size={20} />
           {call.label}
@@ -737,7 +677,7 @@ export function ButtonLink({
 }: {
   href: string;
   children: ReactNode;
-  variant?: "default" | "secondary" | "outline";
+  variant?: "default" | "secondary" | "outline" | "ink";
   /** `large`: the two entry buttons of the home page hero ("Ik zoek hulp", "Ik wil helpen"). */
   size?: "default" | "large";
   className?: string;

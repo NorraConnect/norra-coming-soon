@@ -101,7 +101,7 @@ export default async function AboutPage() {
               <strong>{t("why.p3Strong")}</strong> {t("why.p3")}
             </p>
           </div>
-          <figure className="on-dark flex flex-col gap-3 bg-secondary  p-8 text-secondary-foreground rounded-card">
+          <figure className="flex flex-col gap-3 bg-card  p-8 text-ink rounded-card">
             <blockquote className="text-h3">{t("why.quote")}</blockquote>
             <figcaption className="text-sm">{t("why.quoteCaption")}</figcaption>
           </figure>
@@ -214,7 +214,7 @@ export default async function AboutPage() {
             <section
               key={card.id}
               aria-labelledby={card.id}
-              className="on-dark flex flex-col gap-3 bg-secondary p-8 text-secondary-foreground [&_a:not(.btn)]:text-secondary-foreground rounded-card"
+              className="flex flex-col gap-3 bg-band p-8 text-ink rounded-card"
             >
               <h2 id={card.id} className="text-h2">
                 {card.title}

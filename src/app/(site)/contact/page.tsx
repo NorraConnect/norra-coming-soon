@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 
 import { ChatIcon, MailIcon, PhoneIcon } from "@/components/icons";
 import { Band, BandHeading, Eyebrow, NumberedCard } from "@/components/site/blocks";
+import { SoftGround } from "@/components/site/soft-ground";
 import { companyDetails } from "@/lib/company";
 
 import { callNorra } from "../../_chrome/call-norra";
@@ -27,11 +28,12 @@ export default async function ContactPage() {
 
   return (
     <main id="main-content" className="flex flex-1 flex-col">
-      <div className="bg-card">
-        <div className="mx-auto flex w-full max-w-page flex-col gap-6 page-gutter py-10 lg:px-10 lg:py-16">
+      <div className="soft-ground">
+        <SoftGround />
+        <div className="mx-auto flex w-full max-w-page flex-col gap-6 page-gutter pt-10 pb-28 lg:px-10 lg:pt-16 lg:pb-36">
           <Eyebrow>{t("eyebrow")}</Eyebrow>
           <h1 className="text-h1">{t("title")}</h1>
-          <p className="max-w-text text-intro">{t("intro")}</p>
+          <p className="max-w-text text-intro text-ink-soft">{t("intro")}</p>
         </div>
       </div>
 
@@ -42,7 +44,7 @@ export default async function ContactPage() {
         <ul className="grid grid-cols-1 gap-4 lg:grid-cols-3">
           <li
             id="bellen"
-            className="on-dark flex flex-col gap-3 bg-secondary p-6 text-secondary-foreground [&_a:not(.btn)]:text-secondary-foreground rounded-card"
+            className="flex flex-col gap-3 bg-band p-6 text-ink rounded-card"
           >
             <PhoneIcon size={26} />
             <h3 className="text-h3">{t("ways.call")}</h3>

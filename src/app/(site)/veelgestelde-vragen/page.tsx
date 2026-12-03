@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 
 import { PhoneIcon } from "@/components/icons";
 import { Band, Eyebrow } from "@/components/site/blocks";
+import { SoftGround } from "@/components/site/soft-ground";
 
 import { callNorra } from "../../_chrome/call-norra";
 import { siteQuestions, type FaqKey } from "../_site/questions";
@@ -59,8 +60,9 @@ export default async function FaqPage() {
 
   return (
     <main id="main-content" className="flex flex-1 flex-col">
-      <div className="border-b border-border bg-card">
-        <div className="mx-auto flex w-full max-w-page flex-col gap-6 page-gutter py-10 lg:px-10 lg:py-16">
+      <div className="soft-ground">
+        <SoftGround />
+        <div className="mx-auto flex w-full max-w-page flex-col gap-6 page-gutter pt-10 pb-28 lg:px-10 lg:pt-16 lg:pb-36">
           <Eyebrow>{t("eyebrow")}</Eyebrow>
           <h1 className="text-h1">{t("title")}</h1>
         </div>
@@ -70,7 +72,7 @@ export default async function FaqPage() {
         <FaqSearch topics={topics} />
         <section
           aria-labelledby="not-listed-title"
-          className="on-dark flex max-w-text flex-col gap-2 bg-secondary p-5 text-secondary-foreground [&_a:not(.btn)]:text-secondary-foreground rounded-card"
+          className="flex max-w-text flex-col gap-2 bg-band p-5 text-ink rounded-card"
         >
           <h2 id="not-listed-title" className="text-h3">
             {t("notListed")}

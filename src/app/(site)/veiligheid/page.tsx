@@ -163,15 +163,15 @@ async function Money() {
         {steps.map((step, index) => (
           <li
             key={step.title}
-            className="relative flex gap-4 rounded-card bg-white/10 p-5 lg:flex-col lg:gap-3"
+            className="relative flex gap-4 rounded-card bg-card p-5 lg:flex-col lg:gap-3"
           >
             <span
               aria-hidden="true"
-              className="flex size-8 shrink-0 items-center justify-center rounded-full bg-secondary font-bold lg:hidden"
+              className="flex size-8 shrink-0 items-center justify-center rounded-full bg-secondary font-bold text-white lg:hidden"
             >
               {index + 1}
             </span>
-            <span aria-hidden="true" className="hidden text-accent lg:block">
+            <span aria-hidden="true" className="hidden text-violet lg:block">
               {step.icon}
             </span>
             <span className="flex flex-col gap-1">

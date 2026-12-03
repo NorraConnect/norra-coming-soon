@@ -10,16 +10,17 @@ De informatieve website van Norra, zolang het platform zelf nog niet live is. He
 
 Next.js (App Router) met `output: "export"`: de build maakt gewone HTML-bestanden in `out/`. Teksten staan in `messages/` (u-vorm, B1).
 
-## Ontwerp V2
+## Ontwerp
 
-Een kleurrijker, moderner ontwerp: vooral wit en zachte pastelvlakken, met hier en daar een fel gekleurde sectie, ronde blokken en een schuine rand tussen de secties.
+Een rustig, licht ontwerp (prototype van Luuk, 3 december) met hier en daar kleur.
 
-- **Kleuren** staan als tokens in `src/app/globals.css`: paars `#4902F9`, diep paars `#3101A6` (footer), jadegroen `#0F7D5F` (hoofdknop), licht lavendel `#CBB9FF` (kleine accenten), zacht lila `#EEEAF9` en zacht blauw `#DDE7FF`. Nachtblauw `#1C2B4A` komt uit het eerste Norra-ontwerp.
-- **Soorten hulp** hebben elk een eigen volle kleur met witte tekst: jadegroen `#0F7D5F`, lavendel `#7650EE`, blauw `#2F64E0`, paars `#4902F9`, grasgroen `#2E7D32` en nachtblauw `#1F3A7A` (andere hulpvraag). Alle zes zijn even fel, zodat geen kleur eruit springt. Daarnaast een zachte tint voor kleine vlakken.
-- **Regels voor kleurgebruik**: op een volle kleur staat altijd witte tekst, op een zacht vlak altijd donkere tekst. Nooit twee volle secties achter elkaar; daartussen wit of een zacht vlak. Een knop op een volle kleur is wit met donkere tekst; op wit of een zacht vlak is de hoofdknop groen en de tweede knop paars. Elk paar haalt WCAG AA (witte tekst op de dienstkleuren minimaal 5:1).
-- **Lettertype**: Figtree (open licentie) voor alle tekst; Lexend Exa alleen voor het woordmerk "norra". Beide zelf gehost via `next/font`.
-- **Menu**: zes items, "Bel Norra" en "Inloggen" als gewone links, op één regel vanaf 1280 px; daaronder een menuknop.
-- **Secties** (`Band` in `src/components/site/blocks.tsx`) hebben een kleur (`tone`) en standaard een rustige schuine bovenrand in hun eigen kleur. Andere vormen via `edge`: `kink` (alleen onder de hero), `wave` (één keer, naar Zo werkt het) en `arc` (naar de footer).
+- **Zachte achtergrond** (`.soft-ground` en `SoftGround` in `src/components/site/soft-ground.tsx`): een verloop van lila naar perzik met twee zwevende lichtvlekken en een bewegende golf onderaan. Bovenaan elke pagina en bij "Zo werkt het" op de homepagina. De golf neemt vanzelf de kleur van de volgende sectie aan.
+- **Kleuren** (tokens in `src/app/globals.css`): violet `#4902F9` (schakelaars, cijfers, links, logo), donker indigo `#261D4F` (koppen en hoofdknoppen op zachte vlakken), `#4D4670` (lopende tekst op zachte vlakken), lichtlila `#EEEAF9` (vlakken en blokken), licht lavendel `#CBB9FF` (mededeling, golf, accenten), groen `#0F7D5F` (knop "Ik zoek hulp" op witte vlakken).
+- **Soorten hulp** hebben elk een eigen volle kleur met witte tekst: jadegroen `#0F7D5F`, lavendel `#7650EE`, blauw `#2F64E0`, paars `#4902F9`, grasgroen `#2E7D32` en nachtblauw `#1F3A7A`.
+- **Regels**: op een volle kleur witte tekst, op een zacht vlak donkere tekst. Blokken op een zacht vlak hebben een donkere indigo knop (`variant="ink"`). Geen volle paarse banden meer; die zijn lichtlila.
+- **Homepagina**: een hero met de keuze "Ik zoek hulp / Ik wil helpen" en een fotokaart die elke 6 seconden wisselt (met pauzeknop), een doorlopende kaartenrij voor de soorten hulp, en stappen die na elkaar oplichten. Alles staat stil bij "minder beweging".
+- **Lettertype**: Figtree voor alle tekst; Lexend Exa alleen voor het woordmerk "norra". Beide zelf gehost via `next/font`.
+- **Foto's**: de soorten hulp en de fotokaart gebruiken de foto's `public/images/hulp-*.jpg`; de voorbeeldverhalen houden de foto's die bij hun tekst passen.
 
 ## Publiceren
 
