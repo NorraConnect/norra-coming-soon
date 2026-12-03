@@ -19,7 +19,7 @@ export async function MissionVision({ surface = "band" }: { surface?: "band" | "
       </div>
       <div className={cardClass}>
         <h3 className="text-h3">{t("vision")}</h3>
-        <p>{t("visionText")}</p>
+        <p className="whitespace-pre-line">{t("visionText")}</p>
       </div>
     </CardGrid>
   );

@@ -27,6 +27,7 @@ export const BAND_TONE = {
   ice: "[--band-bg:var(--band)]",
   page: "[--band-bg:var(--band-blue)]",
   navy: `[--band-bg:var(--violet)] ${ON_DARK}`,
+  blue: `[--band-bg:var(--blue)] ${ON_DARK}`,
   deep: `[--band-bg:var(--violet-deep)] ${ON_DARK}`,
   green: `[--band-bg:var(--green)] ${ON_DARK}`,
   sky: "[--band-bg:var(--sky)]",
@@ -245,6 +246,7 @@ export function SiteHero({
   breadcrumb,
   tone = "page",
   badges,
+  photoCaption,
 }: {
   eyebrow?: ReactNode;
   title: string;
@@ -258,6 +260,8 @@ export function SiteHero({
   breadcrumb?: ReactNode;
   tone?: BandTone;
   badges?: ReactNode;
+  /** A line under the photo, e.g. what happened in the picture. */
+  photoCaption?: ReactNode;
 }) {
   return (
     <div data-tone={tone} className={cn("bg-[var(--band-bg)]", BAND_TONE[tone])}>
@@ -278,16 +282,21 @@ export function SiteHero({
           {note ? <p>{note}</p> : null}
         </div>
         {photo ? (
-          <div className="relative">
-            <PhotoFrame
-              photo={photo}
-              alt={photoAlt ?? ""}
-              sizes="(min-width: 1024px) 560px, 100vw"
-              priority
-              {...(dienst ? { dienst } : {})}
-            />
-            {badges}
-          </div>
+          <figure>
+            <div className="relative">
+              <PhotoFrame
+                photo={photo}
+                alt={photoAlt ?? ""}
+                sizes="(min-width: 1024px) 560px, 100vw"
+                priority
+                {...(dienst ? { dienst } : {})}
+              />
+              {badges}
+            </div>
+            {photoCaption ? (
+              <figcaption className="mt-4 ml-4 max-w-text text-sm lg:mt-10">{photoCaption}</figcaption>
+            ) : null}
+          </figure>
         ) : null}
       </div>
     </div>

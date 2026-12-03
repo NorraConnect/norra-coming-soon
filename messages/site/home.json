@@ -4,20 +4,19 @@
   "hero": {
     "title": "Hulp dichtbij, eerlijk en veilig geregeld",
     "intro": "Norra brengt mensen die wat hulp kunnen gebruiken in contact met gecontroleerde hulpaanbieders uit de buurt.",
-    "forOther": "Regelt u hulp voor iemand anders?",
-    "forOtherLink": "Dat kan ook.",
-    "photoAlt": "Een oudere vrouw met een rollator en een jonge man lopen samen over de markt.",
+    "photoAlt": "Een jongen laat een oudere man zien hoe zijn tablet werkt.",
     "earn": "Wilt u helpen? Gebruikelijk is € {min} tot € {max} per uur.",
     "badgesLabel": "Voorbeeld bij de foto",
     "badges": {
-      "providerName": "Sjors",
+      "providerName": "Daan (17)",
       "providerRole": "Gescreende hulpaanbieder",
       "providerRating": "4,6 van 5 sterren",
       "providerRatingShort": "4,6/5",
-      "requesterName": "Truus",
-      "requesterDone": "4 hulpvragen afgerond deze maand",
-      "price": "€ 20 voor 1 uur samen boodschappen doen"
-    }
+      "requesterName": "Meneer Peters",
+      "requesterDone": "4 hulpvragen geplaatst"
+    },
+    "forOtherButton": "Ik regel hulp voor een ander",
+    "caption": "Daan (17) komt een uur langs. Daarna belt meneer Peters zijn kleindochter in Canada en heeft Daan € 20 verdiend."
   },
   "trust": {
     "label": "Waarom u Norra kunt vertrouwen",
@@ -41,9 +40,9 @@
     "title": "Over ons",
     "intro": "Wie zit er achter Norra, en waarom doen we dit?",
     "mission": "Onze missie",
-    "missionText": "Wij brengen mensen die wat hulp kunnen gebruiken in contact met mensen uit de buurt. Het gaat om lichte hulp: samen boodschappen doen, de tuin, of hulp met de tablet. Zo kunt u langer prettig thuis wonen, en krijgt een mantelzorger wat lucht. De hulpaanbieder verdient er eerlijk iets bij. U kiest zelf wie u helpt en wat u betaalt.",
+    "missionText": "Norra brengt mensen die hulp kunnen gebruiken samen met mensen uit de buurt die willen helpen. Zo maken we alledaagse ondersteuning toegankelijk, betrouwbaar en persoonlijk, zodat mensen langer zelfstandig kunnen blijven en mantelzorgers er niet alleen voor staan.",
     "vision": "Onze visie",
-    "visionText": "Wij vinden dat hulp vragen net zo gewoon moet zijn als hulp aanbieden. In elke buurt wonen mensen die graag iets voor een ander doen. Met een veilige en eenvoudige plek vinden zij elkaar makkelijk. Norra begint in regio Oss. Werkt het daar goed, dan willen we Norra naar meer plaatsen brengen.",
+    "visionText": "Onze visie is een samenleving waarin ouderen zich gezien en ondersteund voelen, mantelzorgers niet overbelast raken en informele hulp op een veilige en betrouwbare manier wordt georganiseerd door niet alleen directe kringen maar door de gehele maatschappij. We streven naar een maatschappij waar de verantwoordelijkheid van informele zorg door iedereen wordt gedragen. En waar de technologie niet de mens vervangt, maar mensen met elkaar verbindt.\n\nWij willen bijdragen aan een zorgsysteem waarin ouderen langer en comfortabel thuis kunnen blijven wonen op een toekomstbestendige manier: Voor, Door en Met onze Hulpbehoevende.",
     "more": "Meer over Norra"
   },
   "kinds": {

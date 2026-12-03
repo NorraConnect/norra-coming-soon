@@ -36,6 +36,8 @@
   --violet-hover: #3c02cc;
   --lavender: #9973f9;
   --sky: #5c92ff;
+  /* The blue of "Ondersteuning buitenshuis": the home hero (feedback Luuk, 3 December). */
+  --blue: #2f64e0;
   --green: #0f7d5f;
   --green-hover: #0b6a50;
   /* Light lavender: small accents (photo block, footer titles). */
@@ -140,6 +142,7 @@
   --color-band: var(--band);
   --color-band-blue: var(--band-blue);
   --color-violet: var(--violet);
+  --color-blue: var(--blue);
   --color-violet-deep: var(--violet-deep);
   --color-lavender: var(--lavender);
   --color-green: var(--green);
@@ -343,7 +346,8 @@
 [data-tone="navy"] + [data-tone="navy"] > .band-edge,
 [data-tone="deep"] + [data-tone="deep"] > .band-edge,
 [data-tone="green"] + [data-tone="green"] > .band-edge,
-[data-tone="sky"] + [data-tone="sky"] > .band-edge {
+[data-tone="sky"] + [data-tone="sky"] > .band-edge,
+[data-tone="blue"] + [data-tone="blue"] > .band-edge {
   display: none;
 }
 [data-tone="white"] + [data-tone="white"] > .band-inner,
@@ -352,7 +356,8 @@
 [data-tone="navy"] + [data-tone="navy"] > .band-inner,
 [data-tone="deep"] + [data-tone="deep"] > .band-inner,
 [data-tone="green"] + [data-tone="green"] > .band-inner,
-[data-tone="sky"] + [data-tone="sky"] > .band-inner {
+[data-tone="sky"] + [data-tone="sky"] > .band-inner,
+[data-tone="blue"] + [data-tone="blue"] > .band-inner {
   padding-top: 0;
 }
 

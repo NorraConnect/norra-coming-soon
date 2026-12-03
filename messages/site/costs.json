@@ -9,7 +9,7 @@
   },
   "example": {
     "title": "Een voorbeeld",
-    "intro": "1,5 uur gezelschap, voor de prijs die de hulpvrager kiest: {price}.",
+    "intro": "Huishoudelijke hulp, ongeveer 1,5 uur, voor de prijs die de hulpvrager kiest: {price}.",
     "requester": {
       "title": "U vraagt hulp",
       "price": "De prijs die u kiest",

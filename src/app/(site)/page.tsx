@@ -165,7 +165,7 @@ export default async function HomePage() {
   return (
     <main id="main-content" className="flex flex-1 flex-col">
       <SiteHero
-        tone="navy"
+        tone="blue"
         title={t("hero.title")}
         intro={t("hero.intro")}
         actions={
@@ -181,32 +181,35 @@ export default async function HomePage() {
             >
               {shared("cta.offerHelp")}
             </ButtonLink>
+            {/* Feedback Luuk (3 December): arranging help for someone else is a way in of
+                its own, expected to be used more than "Ik zoek hulp". */}
+            <ButtonLink
+              href="/hulp-vragen#mantelzorger"
+              variant="outline"
+              size="large"
+              className="border-white bg-transparent text-white hover:bg-white/10"
+            >
+              {t("hero.forOtherButton")}
+            </ButtonLink>
           </>
         }
         note={
-          <>
-            <span className="block">
-              {t("hero.forOther")}{" "}
-              <Link
-                href="/hulp-vragen#mantelzorger"
-                prefetch={false}
-                className="font-semibold underline"
-              >
-                {t("hero.forOtherLink")}
-              </Link>
-            </span>
-            {/* Feedback 28 November: the home page also speaks to would-be providers. */}
-            <span className="mt-2 block">{t("hero.earn", { min: band.min, max: band.max })}</span>
-          </>
+          // Feedback 28 November: the home page also speaks to would-be providers.
+          t("hero.earn", { min: band.min, max: band.max })
         }
-        photo="outside_support"
+        photo="digital_help"
         photoAlt={t("hero.photoAlt")}
+        photoCaption={t("hero.caption")}
         badges={
-          // Fictitious people, like Emma's example card on /hulp-vragen. € 20 an hour lies
-          // inside the usual band; deliberately no "Truus pays Sjors", as service fees apply.
+          // Fictitious people, the same as the "Eindelijk videobellen" story below.
+          // Meneer Peters sits on the right of the photo, Daan on the left.
           <PhotoBadges
             label={t("hero.badgesLabel")}
             badges={[
+              {
+                title: t("hero.badges.requesterName"),
+                lines: [t("hero.badges.requesterDone")],
+              },
               {
                 title: t("hero.badges.providerName"),
                 lines: [
@@ -219,11 +222,6 @@ export default async function HomePage() {
                   />,
                 ],
               },
-              {
-                title: t("hero.badges.requesterName"),
-                lines: [t("hero.badges.requesterDone")],
-              },
-              { title: t("hero.badges.price") },
             ]}
           />
         }
