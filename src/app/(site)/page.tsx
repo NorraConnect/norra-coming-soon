@@ -162,7 +162,6 @@ export default async function HomePage() {
         }}
         slides={slides}
         phone={{ href: call.href, number: call.number }}
-        fee={fee.provider}
       />
 
       <section aria-label={t("trust.label")} data-tone="white" className="relative bg-[var(--band-bg)] [--band-bg:var(--card)]">

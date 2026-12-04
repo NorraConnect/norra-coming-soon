@@ -46,8 +46,6 @@ export interface HeroTexts {
     readonly intro: string;
     readonly cta1: string;
     readonly cta2: string;
-    readonly noteId: string;
-    readonly noteFee: string;
   };
   readonly card: {
     readonly label: string;
@@ -59,13 +57,19 @@ export interface HeroTexts {
     readonly photo: string;
     readonly pause: string;
     readonly play: string;
+    readonly prev: string;
+    readonly next: string;
   };
 }
 
-/** Where the buttons go, per side. */
+/**
+ * Where the buttons go, per side (feedback Luuk, 4 December): both "Ik zoek
+ * hulp" buttons open the page about asking for help, "Meld u aan" opens the
+ * page about helping.
+ */
 const LINKS = {
-  seek: { cta1: "/registreren/hulp-zoeken?via=website_home", cta2: "/hulp-vragen#mantelzorger" },
-  offer: { cta1: "/registreren/helpen?via=website_home", cta2: "/zo-werkt-het" },
+  seek: { cta1: "/hulp-vragen", cta2: "/hulp-vragen#mantelzorger" },
+  offer: { cta1: "/helpen", cta2: "/zo-werkt-het" },
 } as const;
 
 /** How long one photo stays (ms). */
@@ -106,19 +110,18 @@ function useCountUp(to: number, run: boolean): number {
  * hulp" and "Ik wil helpen" that changes the title, intro and buttons, and a
  * photo card in the colour of the kind of help that changes every 6 seconds.
  * WCAG 2.2.2: the card has a pause button, and it stops on hover, when the tab
- * is hidden and with "prefers-reduced-motion". `#helpen` in the address opens
- * the helper side.
+ * is hidden and with "prefers-reduced-motion". A tap on the right half of the
+ * card shows the next example, on the left half the previous one (for phones,
+ * where there is no hover). `#helpen` in the address opens the helper side.
  */
 export function HomeHero({
   texts,
   slides,
   phone,
-  fee,
 }: {
   texts: HeroTexts;
   slides: readonly HeroSlide[];
   phone: { readonly href: string; readonly number: string };
-  fee: number;
 }) {
   const [mode, setMode] = useState<Mode>("seek");
   const [current, setCurrent] = useState(0);
@@ -237,22 +240,28 @@ export function HomeHero({
               {side.title}
             </h1>
             <p className="max-w-[34rem] text-[1.1rem] text-ink-soft">{side.intro}</p>
-            <div className="flex flex-col gap-3 tablet:flex-row tablet:flex-wrap">
+            {/* The two "Ik zoek hulp" buttons side by side from tablet width (feedback Luuk). */}
+            <div
+              className={cn(
+                "flex flex-col gap-3",
+                mode === "seek" ? "tablet:grid tablet:grid-cols-2" : "tablet:flex-row tablet:flex-wrap",
+              )}
+            >
               <Link
                 href={LINKS[mode].cta1}
                 prefetch={false}
-                className="group inline-flex min-h-14 items-center justify-center gap-2 rounded-control border-2 border-ink bg-ink px-5 font-bold text-white no-underline transition-colors hover:border-ink-hover hover:bg-ink-hover"
+                className="group inline-flex min-h-14 items-center justify-center gap-2 rounded-control border-2 border-ink bg-ink px-5 py-2 text-center leading-snug font-bold text-white no-underline transition-colors hover:border-ink-hover hover:bg-ink-hover"
               >
                 {side.cta1}
-                <ArrowRightIcon size={18} className="transition-transform group-hover:translate-x-1" />
+                <ArrowRightIcon size={18} className="shrink-0 transition-transform group-hover:translate-x-1" />
               </Link>
               <Link
                 href={LINKS[mode].cta2}
                 prefetch={false}
-                className="group inline-flex min-h-14 items-center justify-center gap-2 rounded-control border-2 border-lilac bg-card px-5 font-bold text-ink no-underline transition-colors hover:border-ink hover:bg-soft-top"
+                className="group inline-flex min-h-14 items-center justify-center gap-2 rounded-control border-2 border-lilac bg-card px-5 py-2 text-center leading-snug font-bold text-ink no-underline transition-colors hover:border-ink hover:bg-soft-top"
               >
                 {side.cta2}
-                <ArrowRightIcon size={18} className="transition-transform group-hover:translate-x-1" />
+                <ArrowRightIcon size={18} className="shrink-0 transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
             {mode === "seek" ? (
@@ -266,12 +275,7 @@ export function HomeHero({
                   : <span className="whitespace-nowrap">{phone.number}</span>
                 </span>
               </p>
-            ) : (
-              <div className="flex flex-col gap-2 text-ink-soft">
-                <p>{texts.offer.noteId}</p>
-                <p>{fill(texts.offer.noteFee, { fee })}</p>
-              </div>
-            )}
+            ) : null}
           </div>
         </div>
 
@@ -287,7 +291,7 @@ export function HomeHero({
           <article
             aria-label={texts.card.label}
             data-dienst={slide.kind}
-            className="flex flex-col overflow-hidden rounded-card bg-dienst-solid text-white shadow-[0_30px_60px_-34px_rgba(38,29,79,0.55)] transition-colors duration-700"
+            className="relative flex flex-col overflow-hidden rounded-card bg-dienst-solid text-white shadow-[0_30px_60px_-34px_rgba(38,29,79,0.55)] transition-colors duration-700"
           >
             <div className="relative m-3 mb-0 aspect-[16/10] overflow-hidden rounded-card bg-black/20">
               {slides.map((item, index) => (
@@ -342,6 +346,22 @@ export function HomeHero({
                 </span>
                 <span>{slide.result}</span>
               </p>
+            </div>
+            {/* Tap left for the previous example, right for the next one. */}
+            <div className="absolute inset-0 z-20 grid grid-cols-2">
+              {(["prev", "next"] as const).map((way) => (
+                <button
+                  key={way}
+                  type="button"
+                  aria-label={texts.card[way]}
+                  onClick={() => {
+                    setCurrent((index) =>
+                      way === "next" ? (index + 1) % slides.length : (index - 1 + slides.length) % slides.length,
+                    );
+                  }}
+                  className="cursor-pointer rounded-card bg-transparent focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-white"
+                />
+              ))}
             </div>
           </article>
           <div className={cn("mt-5 flex flex-wrap items-center gap-4", (paused || held) && "hero-paused")}>

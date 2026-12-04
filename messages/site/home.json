@@ -19,9 +19,7 @@
       "title": "Help iemand in uw buurt en verdien er wat bij",
       "intro": "Kies een hulpvraag bij u in de buurt en help wanneer het u uitkomt. Naast school, werk of pensioen, vanaf 16 jaar.",
       "cta1": "Meld u aan",
-      "cta2": "Zo werkt helpen",
-      "noteId": "Norra controleert eerst uw identiteit, zodat iedereen weet wie er aan de deur komt.",
-      "noteFee": "Norra houdt {fee}% servicekosten in."
+      "cta2": "Zo werkt helpen"
     },
     "card": {
       "label": "Voorbeeld bij de foto",
@@ -32,7 +30,9 @@
       "photos": "Kies een foto",
       "photo": "Foto {n}: {kind}",
       "pause": "Pauze",
-      "play": "Afspelen"
+      "play": "Afspelen",
+      "prev": "Vorig voorbeeld",
+      "next": "Volgend voorbeeld"
     },
     "slides": [
       {

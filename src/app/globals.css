@@ -360,6 +360,9 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  /* clip, not just hidden: the glows stick out, and a hidden box can still be
+     scrolled sideways by focus or a jump to an element inside it. */
+  overflow: clip;
   background: linear-gradient(165deg, var(--soft-top) 0%, var(--soft-mid) 55%, var(--soft-warm) 100%);
   color: var(--ink);
 }

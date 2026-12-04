@@ -98,6 +98,19 @@
     "provider": "Annuleert de hulpaanbieder, of komt die niet? Dan krijgt u altijd alles terug. U kunt ook meteen iemand anders kiezen.",
     "terms": "Lees de voorwaarden"
   },
+  "tax": {
+    "title": "Verdient u bij als hulpaanbieder?",
+    "intro": "Als particulier kunt u via Norra wat bijverdienen. Dat geeft u zelf op bij de Belastingdienst.",
+    "declare": "Wat u verdient, geeft u op in uw aangifte inkomstenbelasting als ‘inkomsten uit overig werk’.",
+    "link": "Lees meer bij de Belastingdienst",
+    "newTab": "(opent in een nieuw tabblad)",
+    "own": "Dit is uw eigen verantwoordelijkheid.",
+    "ownText": "Norra doet de aangifte niet voor u.",
+    "dac7Title": "Wanneer geeft Norra uw gegevens door?",
+    "dac7Text": "Verdient u in een jaar € 2.000 of meer via Norra, of helpt u 30 keer of vaker? Dan moet Norra uw gegevens doorgeven aan de Belastingdienst. Dat staat in de Europese regels DAC7. Is dat bij u zo, dan laat Norra u dat weten.",
+    "zzpTitle": "Helpen als zzp’er?",
+    "zzpText": "Dat kan pas na de pilotfase. Hierover later meer."
+  },
   "providers": {
     "title": "Helpt u via Norra?",
     "text": "U ontvangt de prijs min {pct}% servicekosten, automatisch na de afronding. Vóór de eerste uitbetaling vragen we uw belastinggegevens.",

@@ -8,6 +8,7 @@ import {
   CloseIcon,
   EuroIcon,
   GridIcon,
+  InfoIcon,
   LockIcon,
   PersonIcon,
 } from "@/components/icons";
@@ -293,6 +294,32 @@ export default async function CostsPage() {
             {t("cancel.terms")}
           </Link>
         </p>
+      </Band>
+
+      {/* Feedback Luuk, 4 December: income tax, DAC7 and zzp, for helpers. */}
+      <Band tone="ice" labelledBy="tax-title">
+        <BandHeading id="tax-title" title={t("tax.title")} intro={t("tax.intro")} />
+        <div className="flex flex-col gap-4 rounded-card bg-card p-5 text-foreground tablet:p-8">
+          <p>{t("tax.declare")}</p>
+          <p>
+            <a
+              href="https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/inkomsten_uit_overig_werk"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={TEXT_LINK}
+            >
+              {t("tax.link")}
+              <span className="sr-only"> {t("tax.newTab")}</span>
+            </a>
+          </p>
+          <p>
+            <strong>{t("tax.own")}</strong> {t("tax.ownText")}
+          </p>
+        </div>
+        <div className="grid grid-cols-1 gap-4 tablet:grid-cols-2">
+          <IconCard icon={<InfoIcon />} title={t("tax.dac7Title")} text={t("tax.dac7Text")} />
+          <IconCard icon={<PersonIcon />} title={t("tax.zzpTitle")} text={t("tax.zzpText")} />
+        </div>
         <CtaStrip
           title={t("providers.title")}
           text={t("providers.text", { pct: providerPct })}
