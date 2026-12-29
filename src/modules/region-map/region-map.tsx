@@ -37,7 +37,7 @@ export function RegionMap({
         viewBox={`${String(MAP_VIEW.x)} ${String(MAP_VIEW.y)} ${String(MAP_VIEW.width)} ${String(MAP_VIEW.height)}`}
         aria-hidden="true"
         focusable="false"
-        className="h-auto w-full border border-border bg-card"
+        className="h-auto w-full rounded-[22px] bg-accent-light"
       >
         {mapTiles().map((tile) => (
           <image key={tile.href} href={tile.href} x={tile.x} y={tile.y} width={256} height={256} />
@@ -51,7 +51,7 @@ export function RegionMap({
                 cx={point.x}
                 cy={point.y}
                 r={9}
-                className="fill-secondary stroke-card"
+                className="fill-primary stroke-card"
                 strokeWidth={3}
               />
               {/* A white halo behind the name keeps it readable on top of the tiles. */}
@@ -61,7 +61,7 @@ export function RegionMap({
                 textAnchor={label.anchor}
                 dy="0.35em"
                 fontSize={place.name === "Oss" ? 30 : 24}
-                fontWeight={700}
+                fontWeight={600}
                 paintOrder="stroke"
                 strokeWidth={6}
                 strokeLinejoin="round"
@@ -74,7 +74,7 @@ export function RegionMap({
         })}
       </svg>
       {/* Feedback 29 November: a small credit on the map itself; the link opens in a new tab so the site stays open. */}
-      <figcaption className="absolute right-px bottom-px bg-card/85 px-1.5 py-0.5 text-[0.778rem] leading-snug text-foreground rounded-card">
+      <figcaption className="absolute right-0 bottom-0 rounded-tl-lg rounded-br-[22px] bg-card/85 pr-4 pl-2 py-0.5 text-[14px] leading-snug text-foreground">
         {attribution.text}{" "}
         <a
           href="https://www.openstreetmap.org/copyright"

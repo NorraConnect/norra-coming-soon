@@ -2,8 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
-import { ButtonLink, Eyebrow } from "@/components/site/blocks";
-import { SoftGround } from "@/components/site/soft-ground";
+import { ChevronRightIcon } from "@/components/icons";
+import {
+  ButtonLink,
+  PageHead,
+  PanelSection,
+  SectionHead,
+  emphasis,
+} from "@/components/site/blocks";
 
 import { websiteRobots } from "../../_chrome/website-index";
 
@@ -31,50 +37,28 @@ const INFO_LINKS = [
 export async function ComingSoonPage({ part }: { part: ComingSoonPart }) {
   const t = await getTranslations("Site.comingSoon");
   return (
-    <main id="main-content" className="flex flex-1 flex-col">
-      <div className="soft-ground">
-        <SoftGround />
-        <div className="mx-auto flex w-full max-w-page flex-col gap-6 page-gutter pt-10 pb-28 lg:px-10 lg:pt-16 lg:pb-36">
-          <Eyebrow>{t("eyebrow")}</Eyebrow>
-          <h1 className="max-w-text text-h1">{t(`pages.${part}.title`)}</h1>
-          <p className="max-w-text text-intro text-ink-soft">{t("intro")}</p>
-          <p className="max-w-text">{t(`pages.${part}.text`)}</p>
+    <main id="main-content" className="flex-1">
+      <PageHead title={t.rich(`pages.${part}.title`, emphasis)} intro={t("intro")}>
+        <p>{t(`pages.${part}.text`)}</p>
+        <div className="button-row pt-2">
+          <ButtonLink href="/">{t("backHome")}</ButtonLink>
         </div>
-      </div>
-      <div data-tone="ice" className="bg-band">
-        <div className="mx-auto flex w-full max-w-page flex-col gap-6 page-gutter py-16 lg:px-10 lg:py-[104px]">
-          <h2 className="text-h2">{t("meanwhile")}</h2>
-          <p className="max-w-text">{t("meanwhileText")}</p>
-          <ul className="grid grid-cols-1 gap-3 tablet:grid-cols-2 lg:grid-cols-4">
-            {INFO_LINKS.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className="flex min-h-14 items-center bg-card px-5 font-semibold underline underline-offset-4 rounded-card"
-                >
-                  {t(`links.${link.key}`)}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <p>
-            <ButtonLink href="/" variant="secondary">
-              {t("backHome")}
-            </ButtonLink>
-          </p>
+      </PageHead>
+      <PanelSection labelledBy="meanwhile-title" className="pt-[clamp(48px,5vw,72px)] pb-[clamp(72px,7vw,98px)]">
+        <SectionHead
+          id="meanwhile-title"
+          title={t.rich("meanwhile", emphasis)}
+          intro={t("meanwhileText")}
+        />
+        <div className="cards cards-4">
+          {INFO_LINKS.map((link) => (
+            <Link key={link.href} href={link.href} className="card card-arrow">
+              <h3>{t(`links.${link.key}`)}</h3>
+              <ChevronRightIcon />
+            </Link>
+          ))}
         </div>
-      </div>
+      </PanelSection>
     </main>
-  );
-}
-
-/** A "binnenkort" block in place of a form that needs the platform (contact, region interest). */
-export async function ComingSoonNotice({ part }: { part: "contactForm" | "regionForm" }) {
-  const t = await getTranslations("Site.comingSoon");
-  return (
-    <div className="flex max-w-text flex-col gap-2 bg-surface-subtle p-6 rounded-card">
-      <p className="text-h3">{t(`${part}.title`)}</p>
-      <p>{t(`${part}.text`)}</p>
-    </div>
   );
 }

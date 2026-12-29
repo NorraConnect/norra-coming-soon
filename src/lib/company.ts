@@ -22,8 +22,6 @@ export interface CompanyDetails {
     readonly postcodeCity: string;
   };
   readonly printLine: string;
-  /** Texts of the payment method logos on /kosten until the logos themselves arrive. */
-  readonly paymentLogos: readonly string[];
 }
 
 /** Norra's company details. */
@@ -39,6 +37,5 @@ export function companyDetails(): CompanyDetails {
     vat: company.vat,
     postalAddress: company.postalAddress,
     printLine: company.printLine,
-    paymentLogos: company.paymentLogos,
   };
 }

@@ -11,7 +11,6 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /** COMPLIANCE: draft placeholder until the legal text is approved (docs/spec/04-privacy.md). */
-export default async function PrivacyPage() {
-  const t = await getTranslations("Auth.documents");
-  return <LegalPage document="privacy" title={t("privacy")} />;
+export default function PrivacyPage() {
+  return <LegalPage document="privacy" />;
 }

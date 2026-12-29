@@ -1,16 +1,13 @@
 {
   "metaTitle": "Veelgestelde vragen",
-  "eyebrow": "Veelgestelde vragen",
-  "title": "Waar kunnen we mee helpen?",
+  "title": "Waar kunnen we <em>mee helpen?</em>",
   "searchLabel": "Zoek een vraag",
-  "searchButton": "Zoeken",
   "searchHint": "Typ een woord, bijvoorbeeld: annuleren",
   "searchPlaceholder": "Bijvoorbeeld: annuleren",
-  "noResults": "Geen vraag gevonden met dit woord. Bel Norra of stuur ons een bericht.",
+  "noResults": "Geen vraag gevonden. Probeer een ander woord, of bel ons.",
   "results": "{count, plural, one {# vraag} other {# vragen}} gevonden met “{query}”.",
-  "showAll": "Toon alle vragen",
   "topicsLabel": "Onderwerpen",
-  "notListed": "Staat uw vraag er niet bij?",
+  "notListed": "Staat uw vraag <em>er niet bij?</em>",
   "message": "Of stuur ons een bericht",
   "topics": {
     "about": "Over Norra",
@@ -109,5 +106,7 @@
       "q": "Wat als de hulpaanbieder zich niet aan de afspraken houdt?",
       "a": "Meld het in de app of bel Norra. Een medewerker neemt contact op met u en met de hulpaanbieder. Bij ernstige zaken kan Norra een account blokkeren."
     }
-  }
+  },
+  "intro": "Zoek op een woord, of kies een onderwerp.",
+  "callText": "Bel ons. Maandag t/m vrijdag, 9:00–17:00."
 }

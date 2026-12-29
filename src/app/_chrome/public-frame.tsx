@@ -1,10 +1,10 @@
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
-import { SiteHeader } from "@/components/layout/site-header";
-import { AnnouncementBar } from "@/components/site/announcement-bar";
-import { SiteFooterLarge } from "@/components/site/site-footer-large";
 import type { NavItem } from "@/components/layout/nav-items";
+import { NoticeBar } from "@/components/layout/notice-bar";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
 import { companyDetails } from "@/lib/company";
 
 import { callNorra } from "./call-norra";
@@ -17,31 +17,35 @@ export async function PublicFrame({ children }: { children: ReactNode }) {
   const t = await getTranslations("Common.site");
   const site = await getTranslations("Site.shared");
   const docs = await getTranslations("Common.footer");
-  const call = await callNorra("/contact");
-  const items: NavItem[] = [
-    // V2: six items so the menu fits on one line; caregivers are reached from "Hulp vragen".
-    { href: "/hulp-vragen", label: t("helpAsk"), icon: "chat" },
-    { href: "/helpen", label: t("help"), icon: "person" },
-    { href: "/zo-werkt-het", label: t("howItWorks"), icon: "list" },
-    { href: "/veiligheid", label: t("safety"), icon: "home" },
-    { href: "/kosten", label: t("costs"), icon: "euro" },
-    { href: "/over-norra", label: t("about"), icon: "phone" },
+  const call = callNorra("/contact");
+  const about: NavItem = { href: "/over-norra", label: t("about") };
+  const main: NavItem[] = [
+    { href: "/soorten-hulp", label: t("kinds") },
+    { href: "/zo-werkt-het", label: t("howItWorks") },
+    { href: "/veiligheid", label: t("safety") },
+    { href: "/kosten", label: t("costs") },
   ];
   return (
     <>
-      <AnnouncementBar />
+      <NoticeBar />
       <SiteHeader
-        items={items}
-        menuLabel={t("menu")}
-        call={call}
-        signedIn={null}
-        signInLabel={t("signIn")}
-        openMenuLabel={t("openMenu")}
-        closeMenuLabel={t("closeMenu")}
-        homeLabel={t("homeLink")}
+        items={[...main, about]}
+        menuItems={[...main, { href: "/helpen", label: t("help") }, about]}
+        action={{ href: "/hulp-vragen", label: t("helpAsk") }}
+        signIn={{ href: "/inloggen", label: t("signIn") }}
+        phoneNumber={call.number}
+        labels={{
+          home: t("homeLink"),
+          mainMenu: t("mainMenu"),
+          menu: t("menu"),
+          openMenu: t("openMenu"),
+          closeMenu: t("closeMenu"),
+          callShort: t("callShort"),
+          call: t("call", { number: call.number }),
+        }}
       />
       {children}
-      <SiteFooterLarge
+      <SiteFooter
         tagline={site("tagline")}
         call={call}
         email={companyDetails().email}

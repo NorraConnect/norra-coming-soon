@@ -2,146 +2,164 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useId, useRef, useState } from "react";
 
-import { CloseIcon, MenuIcon, PersonIcon, PhoneIcon } from "@/components/icons";
-import { cn } from "@/lib/utils";
+import { ChevronRightIcon, CloseIcon, MenuIcon, PhoneIcon } from "@/components/icons";
 
-import { isActive, type CallNorra, type NavItem } from "./nav-items";
-import { Wordmark } from "./wordmark";
+import { isActive, type NavItem } from "./nav-items";
+
+/** From this width the whole menu fits in the bar (`--breakpoint-laptop`). */
+const FULL_MENU_QUERY = "(min-width: 1080px)";
+
+/**
+ * "Bel Norra" in the header goes to the contact page with the number, so a
+ * click on a laptop does not open a calling app.
+ */
+const CALL_HREF = "/contact#bellen";
 
 export interface SiteHeaderProps {
+  /** The links in the bar on a laptop. */
   readonly items: readonly NavItem[];
-  readonly menuLabel: string;
-  readonly call: CallNorra;
-  /** Signed in: "Ingelogd als Eva" and a link to the own overview instead of Inloggen. */
-  readonly signedIn: {
-    readonly name: string;
-    readonly label: string;
+  /** The links in the fold-out menu on a phone or tablet. */
+  readonly menuItems: readonly NavItem[];
+  /** The main button. */
+  readonly action: NavItem;
+  readonly signIn: NavItem;
+  readonly phoneNumber: string;
+  readonly labels: {
     readonly home: string;
-    readonly homeLabel: string;
-  } | null;
-  readonly signInLabel: string;
-  readonly openMenuLabel: string;
-  readonly closeMenuLabel: string;
-  readonly homeLabel: string;
+    readonly mainMenu: string;
+    readonly menu: string;
+    readonly openMenu: string;
+    readonly closeMenu: string;
+    /** "Bel", next to the phone icon on a phone. */
+    readonly callShort: string;
+    /** "Bel Norra op 06-…", for screen readers. */
+    readonly call: string;
+  };
 }
 
 /**
- * Header of the public website (V2): the wordmark, six menu items, "Bel Norra"
- * (to the contact page with the number, so a desktop click does not open a
- * calling app) and "Inloggen" as plain links, all on one line from 1280 px. Below that,
- * "Bel" and "Menu"; the menu opens as a full screen (a `<details>` element,
- * no modal, works without JavaScript).
+ * The header of every page. On a laptop all links stand in the bar; on a
+ * tablet or phone there are two buttons, call and "Menu". The menu closes with
+ * the same button, a link, a tap beside it, Escape (focus goes back to the
+ * button) or when the screen becomes wide enough for the full bar.
  */
-export function SiteHeader(props: SiteHeaderProps) {
+export function SiteHeader({
+  items,
+  menuItems,
+  action,
+  signIn,
+  phoneNumber,
+  labels,
+}: SiteHeaderProps) {
   const pathname = usePathname();
-  const account = props.signedIn ? (
-    <Link
-      href={props.signedIn.home}
-      className="inline-flex min-h-12 items-center gap-2 font-semibold underline underline-offset-4"
-    >
-      <PersonIcon size={20} />
-      {props.signedIn.homeLabel}
-    </Link>
-  ) : (
-    <Link
-      href="/inloggen"
-      className="inline-flex min-h-12 items-center gap-2 font-semibold whitespace-nowrap no-underline hover:underline"
-    >
-      <PersonIcon size={20} />
-      {props.signInLabel}
-    </Link>
-  );
+  const [open, setOpen] = useState(false);
+  const menuId = useId();
+  const headerRef = useRef<HTMLElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const close = () => {
+    setOpen(false);
+  };
 
-  const menu = (orientation: "row" | "column") => (
-    <ul
-      className={cn(
-        orientation === "row" && "flex items-stretch gap-1",
-        orientation === "column" && "flex flex-col",
-      )}
-    >
-      {props.items.map((item) => {
-        const active = isActive(item, pathname);
-        return (
-          <li key={item.href} className="flex">
-            <Link
-              href={item.href}
-              // The information pages are rarely the next click; no prefetch on every page view.
-              prefetch={false}
-              aria-current={active ? "page" : undefined}
-              className={cn(
-                "flex w-full items-center [hyphens:none] whitespace-nowrap no-underline",
-                orientation === "row" &&
-                  "my-3 rounded-full px-3.5 font-semibold hover:bg-band",
-                orientation === "column" &&
-                  "min-h-[3.556rem] border-l-4 px-5 text-[1.167rem] font-semibold",
-                active && orientation === "row" && "bg-band text-violet",
-                active && orientation === "column" && "border-violet bg-band",
-                !active && orientation === "column" && "border-transparent",
-              )}
-            >
-              {item.label}
-            </Link>
-          </li>
-        );
-      })}
-    </ul>
-  );
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      buttonRef.current?.focus();
+    };
+    const onClick = (event: MouseEvent) => {
+      if (event.target instanceof Node && !headerRef.current?.contains(event.target)) setOpen(false);
+    };
+    const wide = window.matchMedia(FULL_MENU_QUERY);
+    const onWide = (event: MediaQueryListEvent) => {
+      if (event.matches) setOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("click", onClick);
+    wide.addEventListener("change", onWide);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("click", onClick);
+      wide.removeEventListener("change", onWide);
+    };
+  }, [open]);
+
+  const current = (item: NavItem) => (isActive(item, pathname) ? "page" : undefined);
 
   return (
-    <header className="relative z-30 bg-soft-top">
-      <div className="mx-auto flex max-w-[90rem] items-stretch justify-between">
-        <div className="flex items-stretch">
-          <Wordmark href="/" label={props.homeLabel} />
-          <nav aria-label={props.menuLabel} className="hidden xl:flex">
-            {menu("row")}
-          </nav>
-        </div>
-        <div className="hidden items-center gap-5 px-6 whitespace-nowrap xl:flex">
-          <Link
-            href="/contact#bellen"
-            prefetch={false}
-            className="inline-flex min-h-12 items-center gap-2 rounded-control border-2 border-violet px-4 font-bold text-violet no-underline transition-colors hover:bg-violet/10"
-          >
-            <PhoneIcon size={18} />
-            {props.call.label}
+    <header ref={headerRef} className="site-header" data-print="hide">
+      <div className="wrap site-bar">
+        <Link href="/" aria-label={labels.home} className="wordmark" onClick={close}>
+          norra
+        </Link>
+        <nav aria-label={labels.mainMenu} className="main-nav">
+          {items.map((item) => (
+            // The information pages are rarely the next click; no prefetch on every page view.
+            <Link key={item.href} href={item.href} prefetch={false} aria-current={current(item)}>
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+        <Link href={CALL_HREF} prefetch={false} aria-label={labels.call} className="phone-wide">
+          <PhoneIcon />
+          {phoneNumber}
+        </Link>
+        <Link href={action.href} prefetch={false} aria-current={current(action)} className="button">
+          {action.label}
+        </Link>
+        <div className="quick">
+          <Link href={CALL_HREF} prefetch={false} aria-label={labels.call} onClick={close}>
+            <PhoneIcon />
+            <span className="quick-number">{phoneNumber}</span>
+            <span className="quick-word">{labels.callShort}</span>
           </Link>
-          {account}
-        </div>
-        {/* Below 1280 px: call and the full-screen menu. */}
-        <div className="flex items-center gap-1 pr-2 xl:hidden">
-          <Link
-            href="/contact#bellen"
-            prefetch={false}
-            className="inline-flex min-h-12 min-w-12 flex-col items-center justify-center gap-0.5 px-2 text-sm font-semibold no-underline"
+          <button
+            ref={buttonRef}
+            type="button"
+            aria-expanded={open}
+            aria-controls={menuId}
+            onClick={() => {
+              setOpen(!open);
+            }}
           >
-            <PhoneIcon size={22} />
-            {props.call.shortLabel}
-          </Link>
-          <details className="group">
-            <summary className="inline-flex min-h-12 min-w-12 cursor-pointer list-none flex-col items-center justify-center gap-0.5 px-2 text-sm font-semibold [&::-webkit-details-marker]:hidden">
-              <span className="group-open:hidden">
-                <MenuIcon size={22} />
-              </span>
-              <span className="hidden group-open:inline">
-                <CloseIcon size={22} />
-              </span>
-              <span className="group-open:hidden">{props.openMenuLabel}</span>
-              <span className="hidden group-open:inline">{props.closeMenuLabel}</span>
-            </summary>
-            <div className="absolute inset-x-0 top-full z-40 flex min-h-[calc(100dvh-4rem)] flex-col gap-6 border-t border-border bg-card pb-8">
-              <nav aria-label={props.menuLabel}>{menu("column")}</nav>
-              <div className="flex flex-col gap-4 px-5">
-                {account}
-                {props.signedIn ? null : (
-                  <p className="text-muted-foreground">
-                    {props.call.label}: {props.call.number}
-                  </p>
-                )}
-              </div>
-            </div>
-          </details>
+            {open ? <CloseIcon /> : <MenuIcon />}
+            {open ? labels.closeMenu : labels.openMenu}
+          </button>
         </div>
+      </div>
+      <div id={menuId} className="site-menu" hidden={!open}>
+        <nav aria-label={labels.menu} className="wrap">
+          <ul>
+            {menuItems.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  prefetch={false}
+                  aria-current={current(item)}
+                  onClick={close}
+                >
+                  {item.label}
+                  <ChevronRightIcon />
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="menu-actions">
+            <Link href={action.href} prefetch={false} className="button" onClick={close}>
+              {action.label}
+            </Link>
+            <Link
+              href={signIn.href}
+              prefetch={false}
+              className="button button-outline"
+              onClick={close}
+            >
+              {signIn.label}
+            </Link>
+          </div>
+        </nav>
       </div>
     </header>
   );

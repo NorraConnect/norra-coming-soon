@@ -2,26 +2,21 @@
   "metaTitle": "Hulp vragen",
   "metaDescription": "Hulp bij de gewone dingen, voor uzelf of voor een ander. Door mensen uit de buurt, gecontroleerd door Norra.",
   "hero": {
-    "eyebrow": "Hulp vragen",
-    "title": "Hulp bij de gewone dingen",
+    "title": "Hulp bij de <em>gewone dingen</em>",
     "intro": "Een wandeling, hulp met de tablet, iemand die meegaat naar de huisarts. Door mensen uit de buurt, gecontroleerd door Norra.",
     "orCall": "Of bel Norra: {number}",
     "photoAlt": "Een jonge vrouw en een oudere vrouw spelen samen een potje kaart aan de eettafel."
   },
   "example": {
-    "title": "Zo ziet het eruit op Norra",
-    "intro": "Een kijkje in de app, ook zonder account.",
-    "requests": "Zo ziet uw hulpvraag eruit",
-    "requestsText": "Dit zijn hulpvragen die nu openstaan in regio Oss. Hulpaanbieders zien ze zo in hun overzicht, met uw korte omschrijving erbij. Een naam, adres of telefoonnummer ziet niemand.",
-    "provider": "Zo reageert een hulpaanbieder",
-    "providerText": "Wil iemand u helpen? Dan ziet u een kaart zoals deze. U vergelijkt en kiest zelf.",
-    "age": "18+",
+    "title": "Zo reageert een hulpaanbieder",
+    "text": "Wil iemand u helpen? Dan ziet u een kaart zoals deze. U vergelijkt en kiest zelf.",
+    "tag": "Voorbeeld",
     "distance": "Afstand",
     "distanceValue": "ongeveer 4 km",
     "price": "Prijs"
   },
   "forWhom": {
-    "title": "Voor wie zoekt u hulp?",
+    "title": "Voor wie <em>zoekt u hulp?</em>",
     "self": "Voor mezelf",
     "selfText": "U woont zelfstandig en kunt wel wat hulp gebruiken bij de gewone dingen.",
     "selfLink": "Zo werkt het voor u",
@@ -30,13 +25,13 @@
     "otherLink": "Hulp regelen voor een ander"
   },
   "kinds": {
-    "title": "Waar kunt u hulp bij krijgen?",
+    "title": "Waar kunt u <em>hulp bij krijgen?</em>",
     "intro": "Lichte hulp bij de gewone dingen. U beschrijft zelf wat u nodig heeft.",
     "notLabel": "Wat Norra niet doet:",
     "notText": "zorg, medicijnen of persoonlijke verzorging, bankzaken, klussen voor een vakman en noodhulp."
   },
   "whoComes": {
-    "title": "Wie komt er bij u?",
+    "title": "Wie komt er <em>bij u?</em>",
     "intro": "U kiest zelf wie u helpt. Voordat u kiest, ziet u:",
     "photo": "Foto, naam en een korte tekst",
     "photoRest": "zodat u weet wie er aanbelt.",
@@ -49,7 +44,7 @@
     "more": "Hoe Norra hulpaanbieders controleert"
   },
   "profile": {
-    "name": "Emma",
+    "name": "Emma, 18+",
     "photoAlt": "Profielfoto van Emma",
     "checked": "ID gecontroleerd",
     "rating": "4,8 · 12 beoordelingen",
@@ -57,7 +52,7 @@
     "video": "Filmpje van 30 seconden"
   },
   "steps": {
-    "title": "Zo gaat het",
+    "title": "Zo <em>gaat het</em>",
     "step1": "Vertel wat u nodig heeft",
     "step1Text": "Wat, wanneer en wat u wilt betalen. Norra kijkt mee of het past.",
     "step2": "Kies wie u helpt",
@@ -83,8 +78,7 @@
     "airText": "U doet al veel. Iemand uit de buurt neemt een stukje over."
   },
   "caregivers": {
-    "eyebrow": "Voor mantelzorgers",
-    "title": "Regelt u hulp voor uw vader of moeder?",
+    "title": "Regelt u hulp voor <em>uw vader of moeder?</em>",
     "intro": "Zo regelt u de hulp vanuit uw eigen account.",
     "account": "Eén account, meerdere personen",
     "accountText": "U regelt hulp voor uw vader én uw moeder vanuit hetzelfde account.",
@@ -99,15 +93,11 @@
     "cardTitle": "Informatie over Norra",
     "cardCodeLabel": "Startcode",
     "cardContents": "Startcode · Wie komt er · Norra bellen",
-    "cardExample": "Voorbeeld bekijken (A4)",
     "action": "Hulp regelen voor een ander",
     "photoAlt": "Een vrouw regelt aan haar bureau, met laptop en telefoon, hulp voor haar moeder."
   },
-  "faq": {
-    "title": "Vragen"
-  },
   "call": {
-    "title": "Klaar om te beginnen?",
+    "title": "Klaar <em>om te beginnen?</em>",
     "text": "Een account maken duurt ongeveer vijf minuten."
   }
 }

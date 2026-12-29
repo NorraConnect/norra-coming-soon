@@ -10,10 +10,5 @@
     "street": "Straatnaam 00",
     "postcodeCity": "0000 AA Oss"
   },
-  "printLine": "[Gegevens van Norra: KvK-nummer, adres.]",
-  "paymentLogos": [
-    "[logo iDEAL | Wero]",
-    "[logo Stripe]",
-    "[logo betaalkaart]"
-  ]
+  "printLine": "[Gegevens van Norra: KvK-nummer, adres.]"
 }

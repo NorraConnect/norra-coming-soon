@@ -2,17 +2,13 @@
   "metaTitle": "Zo werkt het",
   "metaDescription": "Alle stappen van hulpvraag tot hulp aan de deur, voor wie hulp zoekt en voor wie wil helpen.",
   "hero": {
-    "eyebrow": "Zo werkt het",
-    "title": "Van hulpvraag tot hulp aan de deur",
-    "intro": "Stap voor stap, zonder verrassingen. U ziet altijd wat er nu gebeurt en wat de volgende stap is."
+    "title": "Van hulpvraag tot <em>hulp aan de deur</em>",
+    "intro": "Stap voor stap, zonder verrassingen. U ziet altijd wat er nu gebeurt en wat de volgende stap is.",
+    "photoAlt": "Een jonge vrouw en een oudere man spelen samen mens-erger-je-niet aan de eettafel."
   },
   "steps": {
-    "title": "De stappen",
-    "switchLabel": "Kies uw kant",
-    "seek": "Ik zoek hulp",
-    "offer": "Ik wil helpen",
-    "seekList": "De stappen als u hulp zoekt",
-    "offerList": "De stappen als u wilt helpen",
+    "seek": "Ik <em>zoek hulp</em>",
+    "offer": "Ik <em>wil helpen</em>",
     "seek1": "Maak een account",
     "seek1Text": "Voor uzelf of voor iemand anders. Norra kijkt uw aanmelding na; meestal binnen één werkdag.",
     "seek2": "Plaats uw hulpvraag",
@@ -40,14 +36,9 @@
     "offer5": "Help",
     "offer5Text": "Ga op het afgesproken moment. Vraag de startcode en vul die in.",
     "offer6": "Ontvang uw geld",
-    "offer6Text": "Na de afronding betaalt onze betaalpartner u uit, min {fee}% servicekosten."
-  },
-  "side": {
-    "label": "Beginnen of bellen",
-    "title": "Klaar om te beginnen?",
-    "text": "Een account maken duurt ongeveer vijf minuten.",
-    "questions": "Vragen?",
-    "faq": "Veelgestelde vragen"
+    "offer6Text": "Na de afronding betaalt onze betaalpartner u uit, min {fee}% servicekosten.",
+    "seekIntro": "In acht stappen.",
+    "offerIntro": "In zes stappen."
   },
   "safety": {
     "title": "Elke stap is gemaakt om veilig te zijn",
@@ -55,7 +46,7 @@
     "action": "Veiligheid en vertrouwen"
   },
   "scope": {
-    "title": "Wat Norra wel en niet doet",
+    "title": "Wat Norra <em>wel en niet doet</em>",
     "does": "Norra doet wel",
     "does1": "Brengt u in contact met gecontroleerde mensen uit de buurt",
     "does2": "Regelt de betaling via onze betaalpartner",
@@ -66,5 +57,10 @@
     "doesNot2": "Geen bankzaken, pincodes of wachtwoorden",
     "doesNot3": "Geen klussen voor een vakman",
     "doesNot4": "Geen noodhulp"
+  },
+  "closing": {
+    "title": "Klaar <em>om te beginnen?</em>",
+    "text": "Een account maken duurt ongeveer vijf minuten. Vragen? Bel {number}.",
+    "faq": "Veelgestelde vragen"
   }
 }

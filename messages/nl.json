@@ -29,10 +29,6 @@
     },
     "tagline": "Hulp dichtbij, in regio Oss",
     "homeLink": "Norra, naar uw overzicht",
-    "call": {
-      "label": "Bel Norra",
-      "short": "Bel"
-    },
     "nav": {
       "label": "Menu",
       "overview": "Overzicht",
@@ -55,20 +51,21 @@
       "turnCount": "{count, plural, one {hulpvraag wacht op u} other {hulpvragen wachten op u}}"
     },
     "site": {
+      "mainMenu": "Hoofdmenu",
       "menu": "Menu",
       "openMenu": "Menu",
-      "closeMenu": "Sluiten",
+      "closeMenu": "Sluit",
       "signIn": "Inloggen",
-      "signedInAs": "Ingelogd als {name}",
-      "myOverview": "Mijn overzicht",
       "homeLink": "Norra, naar de startpagina",
+      "kinds": "Soorten hulp",
       "helpAsk": "Hulp vragen",
-      "caregivers": "Mantelzorgers",
-      "help": "Helpen",
+      "help": "Zelf helpen",
       "howItWorks": "Zo werkt het",
       "safety": "Veiligheid",
       "costs": "Kosten",
-      "about": "Over ons"
+      "about": "Over ons",
+      "callShort": "Bel",
+      "call": "Bel Norra op {number}"
     }
   },
   "Home": {

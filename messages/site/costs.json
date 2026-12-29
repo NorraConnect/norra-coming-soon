@@ -2,13 +2,12 @@
   "metaTitle": "Kosten en betalen",
   "metaDescription": "U kiest zelf de prijs. U betaalt vooraf, en het geld staat veilig tot de hulp klaar is.",
   "hero": {
-    "eyebrow": "Kosten en betalen",
-    "title": "Wat kost hulp via Norra?",
+    "title": "Wat kost hulp <em>via Norra?</em>",
     "intro": "U kiest zelf de prijs. Norra rekent {pct}% servicekosten. U betaalt vooraf, en het geld staat veilig tot de hulp klaar is.",
     "photoAlt": "Een jonge vrouw en een oudere man nemen samen papieren en een ordner door aan de eettafel."
   },
   "example": {
-    "title": "Een voorbeeld",
+    "title": "Een <em>voorbeeld</em>",
     "intro": "Huishoudelijke hulp, ongeveer 1,5 uur, voor de prijs die de hulpvrager kiest: {price}.",
     "requester": {
       "title": "U vraagt hulp",
@@ -19,16 +18,12 @@
     },
     "provider": {
       "title": "De hulpaanbieder",
-      "summary": "Wat ontvangt de hulpaanbieder?",
-      "summaryAmount": "{payout} van de {price}",
       "price": "Prijs van de hulp",
       "fee": "Servicekosten Norra ({pct}%)",
       "vat": "Btw over de servicekosten",
       "total": "Ontvangt"
     },
     "minus": "– {amount}",
-    "open": "Bekijk",
-    "close": "Sluiten",
     "split": {
       "title": "Waar gaat de {total} naartoe?",
       "text": "Norra rekent {pct}% aan beide kanten: bij de hulpvrager en bij de hulpaanbieder.",
@@ -36,7 +31,7 @@
     }
   },
   "price": {
-    "title": "U kiest zelf de prijs",
+    "title": "U kiest <em>zelf de prijs</em>",
     "intro": "Bij het plaatsen van uw hulpvraag ziet u wat gebruikelijk is. Een hogere prijs mag; een lagere ook. Hulpaanbieders kunnen een ander bedrag voorstellen.",
     "point1": "Geen abonnement en geen inschrijfkosten.",
     "point2": "Een hulpvraag plaatsen en kennismaken is gratis.",
@@ -44,12 +39,12 @@
     "tableCaption": "Gebruikelijke prijs per duur van de hulp",
     "duration": "Hoe lang",
     "usual": "Gebruikelijke prijs",
-    "hours": "{hours} uur",
+    "hours": "{hours, number} uur",
     "range": "{min} – {max}",
     "note": "Indicatie: € {min} tot € {max} per uur, exclusief servicekosten."
   },
   "when": {
-    "title": "Wanneer betaalt u?",
+    "title": "Wanneer <em>betaalt u?</em>",
     "intro": "Pas als de hulpaanbieder de afspraak heeft bevestigd.",
     "post": "Hulpvraag plaatsen",
     "applications": "Inschrijvingen bekijken",
@@ -63,17 +58,16 @@
     "finishText": "Geld naar de hulpaanbieder"
   },
   "how": {
-    "title": "Hoe betaalt u?",
+    "title": "Hoe <em>betaalt u?</em>",
     "methods": "iDEAL | Wero of betaalkaart",
     "methodsText": "U betaalt op de beveiligde pagina van onze betaalpartner.",
     "noCash": "Nooit contant of via een betaalverzoek",
     "noCashText": "Vraagt iemand dat toch? Betaal niet en meld het bij Norra.",
     "noLinks": "Klik niet op betaallinks in berichten",
-    "noLinksText": "Norra vraagt nooit via een link om geld of om uw gegevens.",
-    "logosLabel": "Betaalmiddelen"
+    "noLinksText": "Norra vraagt nooit via een link om geld of om uw gegevens."
   },
   "who": {
-    "title": "Wie betaalt?",
+    "title": "Wie <em>betaalt?</em>",
     "self": "U betaalt zelf",
     "selfText": "Vanuit uw eigen account, met iDEAL | Wero of een betaalkaart.",
     "family": "Of een familielid betaalt",
@@ -84,7 +78,7 @@
     "refundText": "Norra rekent daar niet rechtstreeks mee af. U betaalt via Norra; vraag bij uw gemeente of zorgverzekeraar na of u iets kunt terugkrijgen."
   },
   "cancel": {
-    "title": "Als u moet annuleren",
+    "title": "Als u <em>moet annuleren</em>",
     "intro": "Hoe eerder u annuleert, hoe meer u terugkrijgt.",
     "tableCaption": "Wat u terugkrijgt als u annuleert",
     "when": "U annuleert",
@@ -99,7 +93,7 @@
     "terms": "Lees de voorwaarden"
   },
   "tax": {
-    "title": "Verdient u bij als hulpaanbieder?",
+    "title": "Verdient u bij <em>als hulpaanbieder?</em>",
     "intro": "Als particulier kunt u via Norra wat bijverdienen. Dat geeft u zelf op bij de Belastingdienst.",
     "declare": "Wat u verdient, geeft u op in uw aangifte inkomstenbelasting als ‘inkomsten uit overig werk’.",
     "link": "Lees meer bij de Belastingdienst",
@@ -117,7 +111,7 @@
     "action": "Meer over helpen"
   },
   "closing": {
-    "title": "Klaar om te beginnen?",
+    "title": "Klaar <em>om te beginnen?</em>",
     "text": "Een hulpvraag plaatsen is gratis."
   }
 }

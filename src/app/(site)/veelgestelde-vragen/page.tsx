@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
-import { PhoneIcon } from "@/components/icons";
-import { Band, Eyebrow } from "@/components/site/blocks";
-import { SoftGround } from "@/components/site/soft-ground";
+import { ButtonLink, ClosingPanel, PageHead, emphasis } from "@/components/site/blocks";
 
 import { callNorra } from "../../_chrome/call-norra";
 import { siteQuestions, type FaqKey } from "../_site/questions";
@@ -47,10 +44,8 @@ const TOPICS: readonly { key: TopicKey; anchor: string; questions: readonly FaqK
  */
 export default async function FaqPage() {
   const t = await getTranslations("Site.faq");
-  const [call, ...answered] = await Promise.all([
-    callNorra("/contact"),
-    ...TOPICS.map((topic) => siteQuestions(topic.questions)),
-  ]);
+  const call = callNorra("/contact");
+  const answered = await Promise.all(TOPICS.map((topic) => siteQuestions(topic.questions)));
   const topics = TOPICS.map((topic, index) => ({
     key: topic.key,
     anchor: topic.anchor,
@@ -59,40 +54,19 @@ export default async function FaqPage() {
   }));
 
   return (
-    <main id="main-content" className="flex flex-1 flex-col">
-      <div className="soft-ground">
-        <SoftGround />
-        <div className="mx-auto flex w-full max-w-page flex-col gap-6 page-gutter pt-10 pb-28 lg:px-10 lg:pt-16 lg:pb-36">
-          <Eyebrow>{t("eyebrow")}</Eyebrow>
-          <h1 className="text-h1">{t("title")}</h1>
-        </div>
-      </div>
-
-      <Band tone="page">
-        <FaqSearch topics={topics} />
-        <section
-          aria-labelledby="not-listed-title"
-          className="flex max-w-text flex-col gap-2 bg-band p-5 text-ink rounded-card"
-        >
-          <h2 id="not-listed-title" className="text-h3">
-            {t("notListed")}
-          </h2>
-          <a
-            href={call.href}
-            className="inline-flex min-h-12 items-center gap-2 font-semibold underline underline-offset-4"
-          >
-            <PhoneIcon size={20} />
-            {call.number}
-          </a>
-          <Link
-            href="/contact"
-            prefetch={false}
-            className="inline-flex min-h-12 items-center underline underline-offset-4"
-          >
-            {t("message")}
-          </Link>
-        </section>
-      </Band>
+    <main id="main-content" className="flex-1">
+      <PageHead title={t.rich("title", emphasis)} intro={t("intro")} />
+      <FaqSearch topics={topics} />
+      <ClosingPanel
+        id="not-listed-title"
+        title={t.rich("notListed", emphasis)}
+        text={t("callText")}
+      >
+        <ButtonLink href={call.href}>{call.number}</ButtonLink>
+        <ButtonLink href="/contact" variant="outline">
+          {t("message")}
+        </ButtonLink>
+      </ClosingPanel>
     </main>
   );
 }

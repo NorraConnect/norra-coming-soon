@@ -1,11 +1,8 @@
 {
-  "tagline": "Hulp dichtbij, eerlijk en veilig geregeld",
+  "tagline": "Hulp dichtbij, eerlijk en veilig geregeld.",
   "pilot": "Norra is een pilot in regio Oss.",
   "documents": "Documenten",
   "breadcrumb": "Kruimelpad",
-  "draft": {
-    "proposal": "tekstvoorstel"
-  },
   "footer": {
     "help": "Hulp",
     "helpAsk": "Hulp vragen",
@@ -26,7 +23,7 @@
     "offerHelp": "Ik wil helpen",
     "orCall": "Of bel {number}",
     "allQuestions": "Alle veelgestelde vragen",
-    "questions": "Vragen"
+    "questions": "Veelgestelde <em>vragen</em>"
   },
   "kinds": {
     "home_help": {
@@ -93,15 +90,6 @@
   "kindsMeta": {
     "fromAge": "Vanaf {age} jaar",
     "reviewFirst": "Norra keurt eerst goed",
-    "view": "Bekijk",
-    "viewKind": "Bekijk {kind}"
-  },
-  "nearby": {
-    "title": "Hulpvragen in de buurt",
-    "intro": "Dit zoeken mensen in regio Oss op dit moment. U ziet nooit een naam, adres of telefoonnummer.",
-    "all": "Alle hulpvragen bekijken",
-    "empty": "Er staan nu geen hulpvragen open. Kijk later nog eens.",
-    "inviteTitle": "Wilt u helpen?",
-    "inviteText": "Kies een hulpvraag in uw buurt en verdien er iets bij. Gebruikelijk is € {min} tot € {max} per uur; Norra houdt {fee}% servicekosten in. U bepaalt zelf wanneer u helpt."
+    "view": "Bekijk"
   }
 }

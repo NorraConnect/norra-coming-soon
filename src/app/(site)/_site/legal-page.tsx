@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 
+import { emphasis } from "@/components/site/blocks";
 import { LegalDocument } from "@/components/site/legal-document";
 import { PrintButton } from "@/components/site/print-button";
 
@@ -28,22 +29,15 @@ const VERSION_OF = {
  * volgt.]") until the lawyer approves them (04-privacy); the version shown is
  * the version people will consent to in the platform.
  */
-export async function LegalPage({
-  document,
-  title,
-}: {
-  document: keyof typeof CHAPTERS;
-  title: string;
-}) {
+export async function LegalPage({ document }: { document: keyof typeof CHAPTERS }) {
   const t = await getTranslations("Site.legal");
   const common = await getTranslations("Common");
   return (
     <LegalDocument
-      title={title}
+      title={t.rich(`titles.${document}`, emphasis)}
       version={t("version", { version: VERSION_OF[document] })}
       draftNotice={common("draftNotice")}
       tocLabel={t("toc")}
-      summaryLabel={t("summary")}
       printAction={<PrintButton label={t("print")} />}
       chapters={CHAPTERS[document].map((key) => ({
         id: `${document}-${key}`,

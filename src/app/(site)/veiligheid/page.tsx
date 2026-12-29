@@ -1,36 +1,26 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import type { ReactNode } from "react";
 
 import {
-  ArrowRightIcon,
-  ChatIcon,
-  CheckIcon,
-  ChevronDownIcon,
-  EuroIcon,
-  LockIcon,
-  PersonIcon,
-  PhoneIcon,
-  ShieldIcon,
-  StarIcon,
-} from "@/components/icons";
-import {
-  Band,
-  BandHeading,
-  CardGrid,
-  ClosingCta,
-  Eyebrow,
-  IconCard,
-  PhotoFrame,
-  QuestionsBlock,
+  ButtonLink,
+  CheckList,
+  ClosingPanel,
+  PanelSection,
+  QuestionsSection,
+  Section,
+  SectionHead,
   SiteHero,
+  Steps,
+  TextGrid,
+  TextLink,
+  emphasis,
 } from "@/components/site/blocks";
+import { Photo } from "@/components/site/photo";
 import { kindsOfHelp } from "@/modules/site";
 
-import { callNorra } from "../../_chrome/call-norra";
-import { siteQuestions } from "../_site/questions";
+import { callNorra, phoneInText } from "../../_chrome/call-norra";
 import { websiteRobots } from "../../_chrome/website-index";
+import { siteQuestions } from "../_site/questions";
 
 /** Page title and description (`Site.safety`). */
 export async function generateMetadata(): Promise<Metadata> {
@@ -38,273 +28,148 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("metaTitle"), description: t("metaDescription"), robots: websiteRobots() };
 }
 
-/** Link style of the website: underlined, at least 48 px high. */
-const TEXT_LINK = "inline-flex min-h-12 items-center font-semibold underline underline-offset-4";
-
-/** One of the three groups of checks ("Hulpaanbieders", "Hulpvragers", "Hulpvragen"). */
-interface CheckGroup {
-  readonly title: string;
-  readonly items: readonly string[];
-}
-
-/**
- * "Wat Norra controleert": three cards side by side from tablet width; on
- * phones the design folds them into disclosures (the first one open). Only
- * one of the two renders at a time (display: none hides the other from
- * assistive technology too).
- */
-async function Checks({ groups }: { groups: readonly CheckGroup[] }) {
+/** "Wat Norra controleert": the checks of helpers, of people who ask for help and of the requests. */
+async function Checks() {
   const t = await getTranslations("Site.safety.checks");
-  const list = (items: readonly string[]) => (
-    <ul className="flex flex-col">
-      {items.map((item) => (
-        <li key={item} className="flex gap-3 border-b border-border py-2 last:border-b-0">
-          <CheckIcon size={18} className="mt-1" />
-          <span>{item}</span>
-        </li>
-      ))}
-    </ul>
-  );
+  const kinds = await kindsOfHelp();
+  // BUSINESS RULE: the ages follow services.min_provider_age (16, or 18 for administrative help).
+  const ages = kinds.map((kind) => kind.minProviderAge);
+  const values = { minAge: Math.min(...ages), adminAge: Math.max(...ages) };
+  const groups = [
+    {
+      title: t("providers.title"),
+      items: (["a", "b", "c", "d", "e"] as const).map((key) => ({
+        key,
+        text: t(`providers.${key}`, values),
+      })),
+    },
+    {
+      title: t("requesters.title"),
+      items: (["a", "b", "c"] as const).map((key) => ({ key, text: t(`requesters.${key}`) })),
+    },
+    {
+      title: t("requests.title"),
+      items: (["a", "b", "c"] as const).map((key) => ({ key, text: t(`requests.${key}`) })),
+    },
+  ];
   return (
-    <>
-      <div className="flex flex-col gap-3 tablet:hidden">
-        {groups.map((group, index) => (
-          <details key={group.title} open={index === 0} className="group bg-card">
-            <summary className="grid min-h-14 cursor-pointer list-none grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 px-5 py-3 [&::-webkit-details-marker]:hidden">
-              <h3 className="font-semibold">{group.title}</h3>
-              <span className="col-start-1 text-sm text-muted-foreground">
-                {t("count", { count: group.items.length })}
-              </span>
-              <span
-                aria-hidden="true"
-                className="col-start-2 row-span-2 row-start-1 flex items-center gap-2 text-sm font-semibold"
-              >
-                <span className="group-open:hidden">{t("open")}</span>
-                <span className="hidden group-open:inline">{t("close")}</span>
-                <ChevronDownIcon size={20} className="transition-transform group-open:rotate-180" />
-              </span>
-            </summary>
-            <div className="border-t border-border px-5 pb-4">{list(group.items)}</div>
-          </details>
-        ))}
-      </div>
-      <div className="hidden grid-cols-2 items-start gap-4 tablet:grid lg:grid-cols-3">
+    <PanelSection labelledBy="checks-title">
+      <SectionHead id="checks-title" title={t.rich("title", emphasis)} intro={t("intro")} />
+      <div className="phases phases-checks">
         {groups.map((group) => (
-          <div
-            key={group.title}
-            className="flex flex-col gap-3 rounded-card bg-card p-6"
-          >
-            <h3 className="text-h3">{group.title}</h3>
-            {list(group.items)}
+          <div key={group.title} className="white-panel flow">
+            <h3>{group.title}</h3>
+            <CheckList items={group.items} />
           </div>
         ))}
       </div>
-    </>
+    </PanelSection>
   );
 }
 
-/** "Zo blijft elke afspraak veilig": five moments on a vertical line, a photo beside it on desktop. */
+/** "Zo blijft elke afspraak veilig": five moments, with a photo beside them. */
 async function Moments() {
   const t = await getTranslations("Site.safety.moments");
-  const moments: readonly { icon: ReactNode; title: string; text: string }[] = [
-    { icon: <LockIcon />, title: t("address"), text: t("addressText") },
-    { icon: <ChatIcon />, title: t("chat"), text: t("chatText") },
-    { icon: <PhoneIcon />, title: t("call"), text: t("callText") },
-    { icon: <CheckIcon />, title: t("code"), text: t("codeText") },
-    { icon: <StarIcon />, title: t("finish"), text: t("finishText") },
-  ];
   return (
-    <Band tone="page" labelledBy="moments-title">
-      <BandHeading id="moments-title" title={t("title")} intro={t("intro")} />
-      <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        <ol className="flex flex-col gap-4">
-          {moments.map((moment) => (
-            <li
-              key={moment.title}
-              className="relative flex gap-4 before:absolute before:top-11 before:-bottom-4 before:left-[1.3rem] before:w-0.5 before:bg-sky last:before:hidden"
-            >
-              <span
-                aria-hidden="true"
-                className="on-dark relative flex size-11 shrink-0 items-center justify-center rounded-full bg-secondary text-secondary-foreground"
-              >
-                {moment.icon}
-              </span>
-              <div className="flex flex-1 flex-col gap-1 bg-card p-5 rounded-card">
-                <h3 className="font-semibold">{moment.title}</h3>
-                <p>{moment.text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-        <PhotoFrame
-          photo="companionship"
+    <section aria-labelledby="moments-title" className="section">
+      <div className="wrap stack pair">
+        <div className="flow gap-9">
+          <SectionHead id="moments-title" title={t.rich("title", emphasis)} intro={t("intro")} />
+          <Steps
+            steps={(["address", "chat", "call", "code", "finish"] as const).map((key) => ({
+              title: t(key),
+              text: t(`${key}Text`),
+            }))}
+          />
+        </div>
+        <Photo
+          name="companionship"
           alt={t("photoAlt")}
-          sizes="(min-width: 1024px) 440px, 100vw"
-          className="hidden lg:block"
+          className="photo-rounded h-[clamp(280px,48vw,680px)] object-[58%_40%]"
         />
       </div>
-    </Band>
-  );
-}
-
-/** "Uw geld is veilig": the four steps of the money, numbered on phones, with icons and arrows on desktop. */
-async function Money() {
-  const t = await getTranslations("Site.safety.money");
-  const steps: readonly { icon: ReactNode; title: string; text: string }[] = [
-    { icon: <PersonIcon />, title: t("pay"), text: t("payText") },
-    { icon: <LockIcon />, title: t("held"), text: t("heldText") },
-    { icon: <CheckIcon />, title: t("done"), text: t("doneText") },
-    { icon: <EuroIcon />, title: t("paidOut"), text: t("paidOutText") },
-  ];
-  return (
-    <Band tone="navy" labelledBy="money-title" className="">
-      <BandHeading id="money-title" title={t("title")} intro={t("intro")} />
-      <ol className="grid grid-cols-1 gap-3 tablet:grid-cols-2 lg:grid-cols-4 lg:gap-10">
-        {steps.map((step, index) => (
-          <li
-            key={step.title}
-            className="relative flex gap-4 rounded-card bg-card p-5 lg:flex-col lg:gap-3"
-          >
-            <span
-              aria-hidden="true"
-              className="flex size-8 shrink-0 items-center justify-center rounded-full bg-secondary font-bold text-white lg:hidden"
-            >
-              {index + 1}
-            </span>
-            <span aria-hidden="true" className="hidden text-violet lg:block">
-              {step.icon}
-            </span>
-            <span className="flex flex-col gap-1">
-              <span className="font-semibold">{step.title}</span>
-              <span>{step.text}</span>
-            </span>
-            {index < steps.length - 1 ? (
-              <ArrowRightIcon
-                aria-hidden="true"
-                className="absolute top-1/2 -right-8 hidden -translate-y-1/2 lg:block"
-              />
-            ) : null}
-          </li>
-        ))}
-      </ol>
-      <p>
-        <Link href="/kosten" prefetch={false} className={TEXT_LINK}>
-          {t("more")}
-        </Link>
-      </p>
-    </Band>
-  );
-}
-
-/** "Uw gegevens": three cards; the design leaves this block out on phones (privacy is in the footer). */
-async function PersonalData() {
-  const t = await getTranslations("Site.safety.data");
-  return (
-    <Band tone="ice" labelledBy="data-title" className="hidden tablet:block">
-      <h2 id="data-title" className="text-h2">
-        {t("title")}
-      </h2>
-      <CardGrid>
-        <IconCard icon={<LockIcon />} title={t("minimal")} text={t("minimalText")} />
-        <IconCard icon={<ShieldIcon />} title={t("noCopy")} text={t("noCopyText")} />
-        <IconCard icon={<LockIcon />} title={t("encrypted")} text={t("encryptedText")} />
-      </CardGrid>
-      <p>
-        <Link href="/privacy" className={TEXT_LINK}>
-          {t("privacy")}
-        </Link>
-      </p>
-    </Band>
-  );
-}
-
-/** "Als er iets niet goed gaat": the ways to get help. 112 is shown in the app (urgent report), not on the website. */
-async function Trouble({ number }: { number: string }) {
-  const t = await getTranslations("Site.safety.trouble");
-  return (
-    <Band tone="page" labelledBy="trouble-title">
-      <h2 id="trouble-title" className="text-h2">
-        {t("title")}
-      </h2>
-      <CardGrid>
-        <IconCard icon={<PhoneIcon />} title={t("call")} text={t("callText", { number })} />
-        <IconCard icon={<ChatIcon />} title={t("report")} text={t("reportText")} />
-        <IconCard icon={<LockIcon />} title={t("held")} text={t("heldText")} />
-      </CardGrid>
-      <p>
-        <Link href="/contact#klachten" prefetch={false} className={TEXT_LINK}>
-          {t("complaints")}
-        </Link>
-      </p>
-    </Band>
+    </section>
   );
 }
 
 /** `/veiligheid` (W5, INT-01): checks, safety moments, money, data and what to do when something goes wrong; public. */
 export default async function SafetyPage() {
   const t = await getTranslations("Site.safety");
-  const shared = await getTranslations("Site.shared");
-  const [call, kinds, questions] = await Promise.all([
-    callNorra("/contact"),
-    kindsOfHelp(),
-    siteQuestions(["breaksAgreements", "goesWrong", "noShow", "insured"]),
-  ]);
-  // BUSINESS RULE: the ages follow services.min_provider_age (16, or 18 for administrative help).
-  const ages = kinds.map((kind) => kind.minProviderAge);
-  const minAge = Math.min(...ages);
-  const adminAge =
-    kinds.find((kind) => kind.code === "admin_help")?.minProviderAge ?? Math.max(...ages);
-
-  const checks = (group: "providers" | "requesters" | "requests", keys: readonly string[]) => ({
-    title: t(`checks.${group}.title`),
-    items: keys.map((key) =>
-      t(`checks.${group}.${key}` as "checks.providers.e", { minAge, adminAge }),
-    ),
-  });
-
+  const shared = await getTranslations("Site.shared.cta");
+  const call = callNorra("/contact");
+  const questions = await siteQuestions(["breaksAgreements", "goesWrong", "noShow", "insured"]);
   return (
-    <main id="main-content" className="flex flex-1 flex-col">
+    <main id="main-content" className="flex-1">
       <SiteHero
-        eyebrow={<Eyebrow>{t("hero.eyebrow")}</Eyebrow>}
-        title={t("hero.title")}
+        title={t.rich("hero.title", emphasis)}
         intro={t("hero.intro")}
         photo="doorstep"
         photoAlt={t("hero.photoAlt")}
+        // On a tablet the photo is narrow: keep the older woman in the doorway in view.
+        photoClassName="object-[55%_40%] tablet:object-[20%_40%] laptop:object-[55%_40%]"
       />
-
-      <Band tone="ice" labelledBy="checks-title">
-        <BandHeading id="checks-title" title={t("checks.title")} intro={t("checks.intro")} />
-        <Checks
-          groups={[
-            checks("providers", ["a", "b", "c", "d", "e"]),
-            checks("requesters", ["a", "b", "c"]),
-            checks("requests", ["a", "b", "c"]),
+      <div className="space-small" />
+      <Checks />
+      <Moments />
+      <PanelSection labelledBy="money-title">
+        <SectionHead
+          id="money-title"
+          title={t.rich("money.title", emphasis)}
+          intro={t("money.intro")}
+        />
+        <Steps
+          columns={2}
+          steps={(["pay", "held", "done", "paidOut"] as const).map((key) => ({
+            title: t(`money.${key}`),
+            text: t(`money.${key}Text`),
+          }))}
+        />
+        <TextLink href="/kosten">{t("money.more")}</TextLink>
+      </PanelSection>
+      <Section labelledBy="data-title">
+        <SectionHead id="data-title" title={t.rich("data.title", emphasis)} />
+        <TextGrid
+          columns={3}
+          items={(["minimal", "noCopy", "encrypted"] as const).map((key) => ({
+            title: t(`data.${key}`),
+            text: t(`data.${key}Text`),
+          }))}
+        />
+        <TextLink href="/privacy">{t("data.privacy")}</TextLink>
+      </Section>
+      {/* 112 is shown in the app (urgent report), not on the website. */}
+      <PanelSection labelledBy="trouble-title" tone="navy">
+        <SectionHead id="trouble-title" title={t.rich("trouble.title", emphasis)} />
+        <TextGrid
+          columns={3}
+          items={[
+            { title: t("trouble.call"), text: t("trouble.callText", { number: phoneInText() }) },
+            { title: t("trouble.report"), text: t("trouble.reportText") },
+            { title: t("trouble.held"), text: t("trouble.heldText") },
           ]}
         />
-      </Band>
-
-      <Moments />
-      <Money />
-      <PersonalData />
-      <Trouble number={call.number} />
-
-      <Band tone="white" labelledBy="faq-title">
-        <QuestionsBlock
-          id="faq-title"
-          title={shared("cta.questions")}
-          questions={questions}
-          more={{ href: "/veelgestelde-vragen", label: shared("cta.allQuestions") }}
-        />
-        <ClosingCta
-          title={t("closing.title")}
-          text={t("closing.text")}
-          action={{
-            href: "/registreren/hulp-zoeken?via=website_help",
-            label: shared("cta.findHelp"),
-          }}
-          call={{ href: call.href, label: shared("cta.orCall", { number: call.number }) }}
-        />
-      </Band>
+        <ButtonLink href="/contact#klachten" className="justify-self-start">
+          {t("trouble.complaints")}
+        </ButtonLink>
+      </PanelSection>
+      <QuestionsSection
+        id="faq-title"
+        title={shared.rich("questions", emphasis)}
+        questions={questions}
+        more={{ href: "/veelgestelde-vragen", label: shared("allQuestions") }}
+      />
+      <ClosingPanel
+        id="closing-title"
+        title={t.rich("closing.title", emphasis)}
+        text={t("closing.text")}
+      >
+        <ButtonLink href="/registreren/hulp-zoeken?via=website_help">
+          {shared("findHelp")}
+        </ButtonLink>
+        <ButtonLink href={call.href} variant="outline">
+          {shared("orCall", { number: call.number })}
+        </ButtonLink>
+      </ClosingPanel>
     </main>
   );
 }

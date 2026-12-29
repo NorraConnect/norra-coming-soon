@@ -2,14 +2,12 @@
   "metaTitle": "Over ons",
   "metaDescription": "Norra verbindt mensen die wat hulp kunnen gebruiken met mensen in de buurt die graag helpen.",
   "hero": {
-    "eyebrow": "Over ons",
-    "title": "Hulp dichtbij, van mensen uit de buurt",
+    "title": "Hulp dichtbij, van <em>mensen uit de buurt</em>",
     "intro": "Norra verbindt mensen die wat hulp kunnen gebruiken met mensen in de buurt die graag helpen. Zonder zorg, zonder gedoe, met een mens aan de lijn.",
     "photoAlt": "Een jonge man draagt een tas met boodschappen en loopt gearmd met een oudere vrouw met wandelstok door een winkelstraat."
   },
-  "missionTitle": "Missie en visie",
   "why": {
-    "title": "Waarom Norra er is",
+    "title": "Waarom <em>Norra er is</em>",
     "p1": "Steeds meer mensen wonen langer zelfstandig thuis. Dat is fijn, maar soms lukt een klein ding net niet meer alleen: een lamp vervangen, een brief begrijpen, even naar buiten. Familie woont verder weg of heeft het druk. En voor zulke kleine dingen is er geen zorgverlener.",
     "p2": "Tegelijk wonen er in dezelfde straat mensen die graag iets voor een ander doen. Een student, een buurvrouw, iemand die net met pensioen is. Ze weten alleen niet bij wie ze kunnen aanbellen.",
     "p3Strong": "Norra brengt die twee bij elkaar.",
@@ -36,7 +34,7 @@
     }
   },
   "values": {
-    "title": "Waar Norra voor staat",
+    "title": "Waar Norra <em>voor staat</em>",
     "safe": "Veilig voor iedereen",
     "safeText": "Iedereen wordt gecontroleerd. Adressen en geld zijn beschermd.",
     "fair": "Eerlijk betaald",
@@ -51,7 +49,7 @@
     "nearText": "Mensen uit de eigen regio. Wie weet wordt het een vast gezicht."
   },
   "region": {
-    "title": "Waar Norra werkt",
+    "title": "Waar <em>Norra werkt</em>",
     "intro": "Norra begint als pilot in regio Oss. Zo kunnen we goed kijken wat werkt, voordat we groter worden.",
     "placesLabel": "Plaatsen in het werkgebied",
     "mapAttribution": "Kaartgegevens van",
@@ -123,17 +121,15 @@
     }
   },
   "team": {
-    "title": "Wie zit er achter Norra?",
+    "title": "Wie zit er <em>achter Norra?</em>",
     "intro": "Als u belt, krijgt u Luuk aan de lijn.",
     "name": "Luuk van Bodegom",
-    "role": "Initiatiefnemer",
+    "role": "initiatiefnemer",
     "photoAlt": "Foto van Luuk van Bodegom"
   },
   "partners": {
-    "title": "Samen met de regio",
+    "title": "Samen <em>met de regio</em>",
     "intro": "Norra werkt samen met organisaties die mensen in de regio al kennen. Zij weten wie hulp kan gebruiken, en wij verwijzen door als iets geen lichte hulp is.",
-    "logo": "[logo partner]",
-    "logosLabel": "Partners",
     "askStrong": "Werkt u bij de gemeente, een welzijnsorganisatie of een zorgorganisatie?",
     "ask": "We denken graag met u mee.",
     "action": "Neem contact op"
@@ -148,9 +144,14 @@
   },
   "company": {
     "title": "Bedrijfsgegevens",
-    "name": "Naam",
-    "kvk": "KvK-nummer",
-    "address": "Adres",
-    "vat": "Btw-nummer"
+    "kvk": "KvK-nummer {number}",
+    "vat": "Btw-nummer {number}"
+  },
+  "mission": {
+    "title": "Missie <em>en visie</em>",
+    "mission": "Onze missie",
+    "missionText": "Norra brengt mensen die hulp kunnen gebruiken samen met mensen uit de buurt die willen helpen. Zo maken we alledaagse ondersteuning toegankelijk, betrouwbaar en persoonlijk, zodat mensen langer zelfstandig kunnen blijven en mantelzorgers er niet alleen voor staan.",
+    "vision": "Onze visie",
+    "visionText": "Een samenleving waarin ouderen zich gezien en ondersteund voelen, mantelzorgers niet overbelast raken en informele hulp veilig en betrouwbaar wordt georganiseerd, niet alleen door directe kringen, maar door de hele maatschappij. Waar iedereen samen de verantwoordelijkheid voor informele zorg draagt, en waar technologie de mens niet vervangt, maar mensen met elkaar verbindt.\n\nZo dragen we bij aan een toekomstbestendig zorgsysteem waarin ouderen langer en comfortabel thuis kunnen blijven wonen: voor, door en met hulpbehoevenden."
   }
 }

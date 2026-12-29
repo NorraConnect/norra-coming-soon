@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
-import { ChatIcon, MailIcon, PhoneIcon } from "@/components/icons";
-import { Band, BandHeading, Eyebrow, NumberedCard } from "@/components/site/blocks";
-import { SoftGround } from "@/components/site/soft-ground";
+import {
+  CallPanel,
+  PanelSection,
+  Section,
+  SectionHead,
+  Steps,
+  TextLink,
+  emphasis,
+} from "@/components/site/blocks";
 import { companyDetails } from "@/lib/company";
 
 import { callNorra } from "../../_chrome/call-norra";
 import { websiteRobots } from "../../_chrome/website-index";
-import { ComingSoonNotice } from "../_site/coming-soon-page";
 
 /** Page title (`Site.contact.metaTitle`). */
 export async function generateMetadata(): Promise<Metadata> {
@@ -23,106 +27,91 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 export default async function ContactPage() {
   const t = await getTranslations("Site.contact");
+  const soon = await getTranslations("Site.comingSoon");
   const company = companyDetails();
-  const call = await callNorra("#bellen");
-
   return (
-    <main id="main-content" className="flex flex-1 flex-col">
-      <div className="soft-ground">
-        <SoftGround />
-        <div className="mx-auto flex w-full max-w-page flex-col gap-6 page-gutter pt-10 pb-28 lg:px-10 lg:pt-16 lg:pb-36">
-          <Eyebrow>{t("eyebrow")}</Eyebrow>
-          <h1 className="text-h1">{t("title")}</h1>
-          <p className="max-w-text text-intro text-ink-soft">{t("intro")}</p>
-        </div>
+    <main id="main-content" className="flex-1">
+      <div className="pt-4">
+        <CallPanel
+          id="bellen"
+          labelledBy="contact-title"
+          photoAlt={t("photoAlt")}
+          call={callNorra("#bellen")}
+          heading={
+            <h1 id="contact-title" className="h1-small">
+              {t.rich("title", emphasis)}
+            </h1>
+          }
+          after={t("ways.hours")}
+        >
+          <p>{t("intro")}</p>
+        </CallPanel>
       </div>
 
-      <Band tone="page" labelledBy="ways-title">
-        <h2 id="ways-title" className="sr-only">
-          {t("ways.label")}
-        </h2>
-        <ul className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-          <li
-            id="bellen"
-            className="flex flex-col gap-3 bg-band p-6 text-ink rounded-card"
-          >
-            <PhoneIcon size={26} />
-            <h3 className="text-h3">{t("ways.call")}</h3>
-            <p className="text-figure text-[1.556rem]">{call.number}</p>
-            <p>{t("ways.hours")}</p>
-          </li>
-          <li className="flex flex-col gap-3 bg-card p-6 rounded-card">
-            <MailIcon size={26} />
-            <h3 className="text-h3">{t("ways.email")}</h3>
-            <a
-              href={`mailto:${company.email}`}
-              className="inline-flex min-h-12 items-center font-semibold underline underline-offset-4"
-            >
-              {company.email}
-            </a>
+      <Section labelledBy="ways-title">
+        <SectionHead id="ways-title" title={t.rich("ways.title", emphasis)} />
+        <div className="grid-list cols-3 keep-3">
+          <div className="gap-2">
+            <h3>{t("ways.email")}</h3>
+            <TextLink href={`mailto:${company.email}`}>{company.email}</TextLink>
             <p>{t("ways.emailText")}</p>
-          </li>
-          <li className="flex flex-col gap-3 bg-card p-6 rounded-card">
-            <ChatIcon size={26} />
-            <h3 className="text-h3">{t("ways.appointment")}</h3>
+          </div>
+          <div className="gap-2">
+            <h3>{t("ways.appointment")}</h3>
             <p>{t("ways.appointmentText")}</p>
-            <Link
-              href="/inloggen"
-              className="inline-flex min-h-12 items-center font-semibold underline underline-offset-4"
-            >
-              {t("ways.signIn")}
-            </Link>
-          </li>
-        </ul>
-      </Band>
-
-      <Band tone="white" labelledBy="form-title">
-        <BandHeading id="form-title" title={t("form.title")} intro={t("form.intro")} />
-        <p>{t("form.intro2")}</p>
-        <ComingSoonNotice part="contactForm" />
-      </Band>
-
-      <Band tone="page" labelledBy="klachten-title">
-        <div id="klachten" className="flex flex-col gap-8">
-          <BandHeading
-            id="klachten-title"
-            title={t("complaints.title")}
-            intro={t("complaints.intro")}
-          />
-          <ol className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-            <NumberedCard
-              number={1}
-              title={t("complaints.step1")}
-              text={t("complaints.step1Text")}
-            />
-            <NumberedCard
-              number={2}
-              title={t("complaints.step2")}
-              text={t("complaints.step2Text")}
-            />
-          </ol>
-          <p className="max-w-text">{t("complaints.money")}</p>
+            <TextLink href="/inloggen">{t("ways.signIn")}</TextLink>
+          </div>
+          <div className="gap-2">
+            <h3>{t("form.title")}</h3>
+            <p>{t("form.text")}</p>
+            <p>{soon("contactForm")}</p>
+          </div>
         </div>
-      </Band>
+      </Section>
 
-      <Band tone="white" labelledBy="address-title">
-        <div className="grid grid-cols-1 gap-8 tablet:grid-cols-2">
-          <div className="flex flex-col gap-1">
-            <h2 id="address-title" className="text-h3">
+      <PanelSection id="klachten" labelledBy="complaints-title">
+        <SectionHead
+          id="complaints-title"
+          title={t.rich("complaints.title", emphasis)}
+          intro={t("complaints.intro")}
+        />
+        <Steps
+          columns={2}
+          steps={[
+            { title: t("complaints.step1"), text: t("complaints.step1Text") },
+            { title: t("complaints.step2"), text: t("complaints.step2Text") },
+          ]}
+        />
+        <p>{t("complaints.money")}</p>
+      </PanelSection>
+
+      <div className="section">
+        <div className="wrap grid-list cols-2">
+          <section aria-labelledby="address-title" className="flow gap-2">
+            <h2 id="address-title" className="h2-small">
               {t("address.postTitle")}
             </h2>
-            <p>{company.postalAddress.name}</p>
-            <p>{company.postalAddress.street}</p>
-            <p>{company.postalAddress.postcodeCity}</p>
-            <p className="text-sm text-muted-foreground">{t("address.postNote")}</p>
-          </div>
-          <div className="flex flex-col gap-1">
-            <h2 className="text-h3">{t("address.detailsTitle")}</h2>
-            <p>{t("address.kvk", { number: company.kvk })}</p>
-            <p>{t("address.vat", { number: company.vat })}</p>
-          </div>
+            <p>
+              {company.postalAddress.name}
+              <br />
+              {company.postalAddress.street}
+              <br />
+              {company.postalAddress.postcodeCity}
+            </p>
+            <p>{t("address.postNote")}</p>
+          </section>
+          <section aria-labelledby="details-title" className="flow gap-2">
+            <h2 id="details-title" className="h2-small">
+              {t("address.detailsTitle")}
+            </h2>
+            <p>
+              {t("address.kvk", { number: company.kvk })}
+              <br />
+              {t("address.vat", { number: company.vat })}
+            </p>
+          </section>
         </div>
-      </Band>
+      </div>
     </main>
   );
 }

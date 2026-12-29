@@ -1,34 +1,33 @@
 {
   "banner": {
     "label": "Mededeling",
-    "text": "Norra komt eraan, Q2 2027 live.",
-    "question": "Bij vragen, mail"
+    "lead": "Norra komt eraan.",
+    "text": "We starten in het tweede kwartaal van 2027."
   },
-  "eyebrow": "Binnenkort",
   "intro": "Norra is er nog niet. We bouwen het platform nu en starten binnenkort in regio Oss.",
   "pages": {
     "signIn": {
       "metaTitle": "Inloggen kan binnenkort",
-      "title": "Inloggen kan binnenkort",
+      "title": "Inloggen <em>kan binnenkort</em>",
       "text": "Zodra Norra start, kunt u hier inloggen. Er zijn nu nog geen accounts."
     },
     "findHelp": {
       "metaTitle": "Hulp vragen kan binnenkort",
-      "title": "Hulp vragen kan binnenkort",
+      "title": "Hulp vragen <em>kan binnenkort</em>",
       "text": "Zodra Norra start, maakt u hier een account en plaatst u uw eerste hulpvraag. Dat kan ook voor iemand anders, zoals uw vader of moeder."
     },
     "offerHelp": {
       "metaTitle": "Aanmelden om te helpen kan binnenkort",
-      "title": "Aanmelden om te helpen kan binnenkort",
+      "title": "Aanmelden om te helpen <em>kan binnenkort</em>",
       "text": "Zodra Norra start, meldt u zich hier aan als hulpaanbieder. Helpen kan vanaf 16 jaar."
     },
     "nearby": {
       "metaTitle": "Hulpvragen in de buurt ziet u binnenkort",
-      "title": "Hulpvragen in de buurt ziet u binnenkort",
+      "title": "Hulpvragen in de buurt <em>ziet u binnenkort</em>",
       "text": "Zodra Norra start, ziet u hier de hulpvragen uit regio Oss. U ziet dan nooit een naam, adres of telefoonnummer."
     }
   },
-  "meanwhile": "Wat kunt u nu al doen?",
+  "meanwhile": "Wat kunt u <em>nu al doen?</em>",
   "meanwhileText": "Lees hoe Norra werkt, wat het kost en hoe we zorgen dat het veilig is.",
   "links": {
     "howItWorks": "Zo werkt het",
@@ -37,12 +36,6 @@
     "faq": "Veelgestelde vragen"
   },
   "backHome": "Naar de startpagina",
-  "contactForm": {
-    "title": "Het contactformulier komt binnenkort",
-    "text": "Zodra Norra start, kunt u ons hier een bericht sturen."
-  },
-  "regionForm": {
-    "title": "Aanmelden voor uw regio kan binnenkort",
-    "text": "Zodra Norra start, kunt u hier laten weten dat u Norra ook in uw regio wilt."
-  }
+  "contactForm": "Het contactformulier komt binnenkort. Zodra Norra start, kunt u ons hier een bericht sturen.",
+  "regionForm": "Aanmelden voor uw regio kan binnenkort. Zodra Norra start, kunt u hier laten weten dat u Norra ook in uw regio wilt."
 }

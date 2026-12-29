@@ -1,289 +1,174 @@
-import type { SVGProps } from "react";
-
 import { cn } from "@/lib/utils";
 
 /**
- * The Norra icon set, drawn as in the design boards (norra-design/screens/0-*):
- * a 24 px grid, 2 px stroke, square caps and mitred joins, in the text colour.
- * Icons are decorative (`aria-hidden`); a visible word always carries the
- * meaning (norra-design/docs/01: never colour or an icon alone).
+ * The icons of the website. All decoration: the word next to an icon always
+ * says the same, so they are hidden from screen readers.
  */
-type IconProps = Omit<SVGProps<SVGSVGElement>, "children"> & { readonly size?: number };
+interface IconProps {
+  readonly className?: string;
+}
 
-function Icon({
-  size = 22,
-  className,
-  children,
-  ...props
-}: IconProps & { children: React.ReactNode }) {
+const PHONE_PATH =
+  "M21 16.5v3a2 2 0 0 1-2.2 2A18 18 0 0 1 2.5 5.2A2 2 0 0 1 4.5 3h3a1.5 1.5 0 0 1 1.5 1.3c.1 1 .4 2 .7 2.9a1.5 1.5 0 0 1-.3 1.6L8.1 10.1a14 14 0 0 0 5.8 5.8l1.3-1.3a1.5 1.5 0 0 1 1.6-.3c.9.3 1.9.6 2.9.7a1.5 1.5 0 0 1 1.3 1.5z";
+
+/** A telephone receiver. */
+export function PhoneIcon({ className }: IconProps) {
   return (
     <svg
+      width="23"
+      height="23"
       viewBox="0 0 24 24"
-      width={size}
-      height={size}
       fill="none"
       stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="square"
-      strokeLinejoin="miter"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
       aria-hidden="true"
-      focusable="false"
       className={cn("shrink-0", className)}
-      {...props}
     >
-      {children}
+      <path d={PHONE_PATH} />
     </svg>
   );
 }
 
-/** Phone ("Bel Norra"). */
-export function PhoneIcon(props: IconProps) {
+/** Three lines: open the menu. */
+export function MenuIcon({ className }: IconProps) {
   return (
-    <Icon {...props}>
-      <path d="M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z" />
-    </Icon>
+    <svg
+      width="22"
+      height="18"
+      viewBox="0 0 22 18"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.6"
+      strokeLinecap="round"
+      aria-hidden="true"
+      className={cn("shrink-0", className)}
+    >
+      <path d="M2 2H20M2 9H20M2 16H20" />
+    </svg>
   );
 }
 
-/** Check mark: done, settled, success. */
-export function CheckIcon(props: IconProps) {
+/** A cross: close the menu. */
+export function CloseIcon({ className }: IconProps) {
   return (
-    <Icon {...props}>
-      <path d="M4 12.5l5 5L20 6.5" />
-    </Icon>
+    <svg
+      width="22"
+      height="18"
+      viewBox="0 0 22 18"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.6"
+      strokeLinecap="round"
+      aria-hidden="true"
+      className={cn("shrink-0", className)}
+    >
+      <path d="M4 2L18 16M18 2L4 16" />
+    </svg>
   );
 }
 
-/** Arrow to the right: next step, "your turn", a link onward. */
-export function ArrowRightIcon(props: IconProps) {
+/** A small arrow to the right: this row is a link. */
+export function ChevronRightIcon({ className }: IconProps) {
   return (
-    <Icon {...props}>
-      <path d="M4 12h15" />
-      <path d="M13 6l6 6-6 6" />
-    </Icon>
+    <svg
+      width="12"
+      height="20"
+      viewBox="0 0 12 20"
+      fill="none"
+      strokeWidth="2.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={cn("shrink-0 stroke-primary", className)}
+    >
+      <path d="M2 2L10 10L2 18" />
+    </svg>
   );
 }
 
-/** Arrow to the left: back. */
-export function ArrowLeftIcon(props: IconProps) {
+/** A check mark on a green disc, in front of a list item. */
+export function CheckDisc({ className }: IconProps) {
   return (
-    <Icon {...props}>
-      <path d="M20 12H5" />
-      <path d="M11 6l-6 6 6 6" />
-    </Icon>
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" className={className}>
+      <circle cx="15" cy="15" r="15" className="fill-accent" />
+      <path
+        d="M8.5 15.5l4.5 4.5 8.5-9"
+        fill="none"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="stroke-accent-foreground"
+      />
+    </svg>
   );
 }
 
-/** Calendar: when, appointments. */
-export function CalendarIcon(props: IconProps) {
+/** A cross on a white disc, in front of something Norra does not do. */
+export function CrossDisc({ className }: IconProps) {
   return (
-    <Icon {...props}>
-      <rect x="3" y="5" width="18" height="16" />
-      <path d="M3 10h18M8 3v4M16 3v4" />
-    </Icon>
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" className={className}>
+      <circle cx="15" cy="15" r="14" strokeWidth="2" className="fill-card stroke-[#b9b2aa]" />
+      <path
+        d="M10.5 10.5L19.5 19.5M19.5 10.5L10.5 19.5"
+        fill="none"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+        className="stroke-accent-foreground"
+      />
+    </svg>
   );
 }
 
-/** Chevron down: an open/close toggle. */
-export function ChevronDownIcon(props: IconProps) {
+/** The plus of a question; turned into a cross while the answer is open. */
+export function PlusDisc() {
   return (
-    <Icon {...props}>
-      <path d="M6 9l6 6 6-6" />
-    </Icon>
+    <svg width="38" height="38" viewBox="0 0 36 36" aria-hidden="true" className="plus-icon">
+      <circle cx="18" cy="18" r="18" className="fill-accent" />
+      <path
+        d="M18 10V26M10 18H26"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+        className="stroke-accent-foreground"
+      />
+    </svg>
   );
 }
 
-/** Clock: duration, waiting. */
-export function ClockIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 7v5l3 3" />
-    </Icon>
-  );
-}
+const TRUST_SHAPES = {
+  shield: (
+    <>
+      <path d="M27 14L38 18V27C38 34 33 38.5 27 41C21 38.5 16 34 16 27V18Z" />
+      <path d="M22 27L25.5 30.5L32.5 23" />
+    </>
+  ),
+  lock: (
+    <>
+      <rect x="16.5" y="25" width="21" height="15" rx="3" />
+      <path d="M21 25V20.5C21 12.5 33 12.5 33 20.5V25" />
+      <path d="M27 31V34" />
+    </>
+  ),
+  phone: <path transform="translate(15 14.5)" d={PHONE_PATH} />,
+} as const;
 
-/** Person: the account, a care recipient. */
-export function PersonIcon(props: IconProps) {
+/** A line icon on a light green disc, for the three promises under the top of the home page. */
+export function TrustIcon({ shape }: { shape: keyof typeof TRUST_SHAPES }) {
   return (
-    <Icon {...props}>
-      <circle cx="12" cy="8" r="4" />
-      <path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1" />
-    </Icon>
-  );
-}
-
-/** Grid: the overview (Mijn overzicht). */
-export function GridIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <rect x="3" y="3" width="7" height="7" />
-      <rect x="14" y="3" width="7" height="7" />
-      <rect x="3" y="14" width="7" height="7" />
-      <rect x="14" y="14" width="7" height="7" />
-    </Icon>
-  );
-}
-
-/** Three lines: the menu ("Meer"). */
-export function MenuIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M3 6h18M3 12h18M3 18h18" />
-    </Icon>
-  );
-}
-
-/** Speech bubble: chat, help and contact. */
-export function ChatIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M3 4h18v13H9l-6 4z" />
-    </Icon>
-  );
-}
-
-/** Euro sign: price, money. */
-export function EuroIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M17 6.5A7 7 0 1 0 17 17.5" />
-      <path d="M4 10h9M4 14h9" />
-    </Icon>
-  );
-}
-
-/** Info square: a neutral notice. */
-export function InfoIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <rect x="3" y="3" width="18" height="18" />
-      <path d="M12 11v6M12 7v.5" />
-    </Icon>
-  );
-}
-
-/** Crossed square: an error that blocks. */
-export function ErrorIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <rect x="3" y="3" width="18" height="18" />
-      <path d="M8.5 8.5l7 7M15.5 8.5l-7 7" />
-    </Icon>
-  );
-}
-
-/** Warning triangle: a problem, or something to check. */
-export function WarningIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M12 3L2 21h20z" />
-      <path d="M12 10v5M12 18v.5" />
-    </Icon>
-  );
-}
-
-/** Padlock: protected data, payment held safely. */
-export function LockIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <rect x="4" y="10" width="16" height="11" />
-      <path d="M8 10V7a4 4 0 0 1 8 0v3" />
-    </Icon>
-  );
-}
-
-/** Magnifier: search. */
-export function SearchIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <circle cx="10.5" cy="10.5" r="6.5" />
-      <path d="M15.5 15.5L21 21" />
-    </Icon>
-  );
-}
-
-/** Shield: screening, safety. */
-export function ShieldIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M12 2l8 3v7c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V5z" />
-    </Icon>
-  );
-}
-
-/** Map pin: place. */
-export function PinIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M12 22s-7-7-7-12a7 7 0 0 1 14 0c0 5-7 12-7 12z" />
-      <rect x="10" y="8" width="4" height="4" />
-    </Icon>
-  );
-}
-
-/** Ruler: how long. */
-export function RulerIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M3 17l14-14 4 4L7 21z" />
-      <path d="M7 13l2 2M10 10l2 2M13 7l2 2" />
-    </Icon>
-  );
-}
-
-/** Dash: expired, stopped. */
-export function DashIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M5 12h14" />
-    </Icon>
-  );
-}
-
-/** Play: in progress. */
-export function PlayIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M7 4v16l13-8z" />
-    </Icon>
-  );
-}
-
-/** Star: reviews. */
-export function StarIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M12 2.5l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17.4l-5.9 3.3 1.3-6.6L2.5 9.5l6.6-.8z" />
-    </Icon>
-  );
-}
-
-/** House: home, the website. */
-export function HomeIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M3 11l9-8 9 8" />
-      <path d="M5 9.5V21h14V9.5" />
-    </Icon>
-  );
-}
-
-/** Envelope: e-mail. */
-export function MailIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <rect x="3" y="5" width="18" height="14" />
-      <path d="M3 6l9 7 9-7" />
-    </Icon>
-  );
-}
-
-/** Cross: close a full-screen menu. */
-export function CloseIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M6 6l12 12M18 6L6 18" />
-    </Icon>
+    <svg
+      width="54"
+      height="54"
+      viewBox="0 0 54 54"
+      fill="none"
+      strokeWidth="2.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className="shrink-0 stroke-primary"
+    >
+      <circle cx="27" cy="27" r="27" stroke="none" className="fill-accent-light" />
+      {TRUST_SHAPES[shape]}
+    </svg>
   );
 }

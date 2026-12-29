@@ -12,15 +12,14 @@ Next.js (App Router) met `output: "export"`: de build maakt gewone HTML-bestande
 
 ## Ontwerp
 
-Een rustig, licht ontwerp (prototype van Luuk, 3 december) met hier en daar kleur.
+Een rustig, warm ontwerp in donkerblauw, zand en zachtgroen (aangeleverd op 29 december).
 
-- **Zachte achtergrond** (`.soft-ground` en `SoftGround` in `src/components/site/soft-ground.tsx`): een verloop van lila naar perzik met twee zwevende lichtvlekken en een bewegende golf onderaan. Bovenaan elke pagina en bij "Zo werkt het" op de homepagina. De golf neemt vanzelf de kleur van de volgende sectie aan.
-- **Kleuren** (tokens in `src/app/globals.css`): violet `#4902F9` (schakelaars, cijfers, links, logo), donker indigo `#261D4F` (koppen en hoofdknoppen op zachte vlakken), `#4D4670` (lopende tekst op zachte vlakken), lichtlila `#EEEAF9` (vlakken en blokken), licht lavendel `#CBB9FF` (mededeling, golf, accenten), groen `#0F7D5F` (knop "Ik zoek hulp" op witte vlakken).
-- **Soorten hulp** hebben elk een eigen volle kleur met witte tekst: jadegroen `#0F7D5F`, lavendel `#7650EE`, blauw `#2F64E0`, paars `#4902F9`, grasgroen `#2E7D32` en nachtblauw `#1F3A7A`.
-- **Regels**: op een volle kleur witte tekst, op een zacht vlak donkere tekst. Blokken op een zacht vlak hebben een donkere indigo knop (`variant="ink"`). Geen volle paarse banden meer; die zijn lichtlila.
-- **Homepagina**: een hero met de keuze "Ik zoek hulp / Ik wil helpen" en een fotokaart die elke 6 seconden wisselt (met pauzeknop), een doorlopende kaartenrij voor de soorten hulp, en stappen die na elkaar oplichten. Alles staat stil bij "minder beweging".
-- **Lettertype**: Figtree voor alle tekst; Lexend Exa alleen voor het woordmerk "norra". Beide zelf gehost via `next/font`.
-- **Foto's**: de soorten hulp en de fotokaart gebruiken de foto's `public/images/hulp-*.jpg`; de voorbeeldverhalen houden de foto's die bij hun tekst passen.
+- **Kleuren** (tokens in `src/app/globals.css`): donkerblauw voor koppen, knoppen en de donkere vlakken, zand voor rustige vlakken, zachtgroen voor accenten en de belvlakken. Op blauw staat witte tekst, op zand en groen altijd donkere tekst.
+- **Lettertypes**: Figtree voor alle tekst en Newsreader cursief voor de nadruk in koppen (`<em>` in de teksten). Beide zelf gehost via `next/font`.
+- **Opmaak**: de klassen van de bouwstenen staan in `src/app/site.css`, de bijbehorende componenten in `src/components/site/blocks.tsx`. Koppen met `<em>` toont een pagina met `t.rich(sleutel, emphasis)`.
+- **Schermmaten**: telefoon, tablet vanaf 680 pixels (`tablet:`) en laptop vanaf 1080 pixels (`laptop:`). Tot 1080 pixels staat de navigatie achter de knop "Menu".
+- **Foto's**: `src/components/site/photo.tsx` noemt alle foto's in `public/images/`. Per pagina staat welk deel in beeld blijft (`object-[x_y]`).
+- **Bellen**: het nummer bovenaan gaat naar de contactpagina; de nummers in de tekst en onderaan bellen direct.
 
 ## Publiceren
 

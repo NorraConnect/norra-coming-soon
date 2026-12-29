@@ -2,220 +2,93 @@
   "metaTitle": "Hulp dichtbij, eerlijk en veilig geregeld",
   "metaDescription": "Norra brengt mensen die wat hulp kunnen gebruiken in contact met gecontroleerde hulpaanbieders uit de buurt.",
   "hero": {
-    "label": "Welkom bij Norra",
-    "switchLabel": "Waarvoor komt u naar Norra?",
-    "hint": "Kies hier wat bij u past",
-    "seek": {
-      "tab": "Ik zoek hulp",
-      "title": "Hulp uit de buurt, wanneer u wilt en veilig geregeld",
-      "intro": "Een boodschap, gezelschap of hulp met de tablet. Norra brengt u in contact met gecontroleerde mensen uit de buurt.",
-      "cta1": "Hulp vragen voor mezelf",
-      "cta2": "Hulp regelen voor iemand anders",
-      "callLead": "Graag een persoon aan de lijn?",
-      "callLink": "Bel Norra"
-    },
-    "offer": {
-      "tab": "Ik wil helpen",
-      "title": "Help iemand in uw buurt en verdien er wat bij",
-      "intro": "Kies een hulpvraag bij u in de buurt en help wanneer het u uitkomt. Naast school, werk of pensioen, vanaf 16 jaar.",
-      "cta1": "Meld u aan",
-      "cta2": "Zo werkt helpen"
-    },
-    "card": {
-      "label": "Voorbeeld bij de foto",
-      "screened": "{name} · gescreende hulpaanbieder",
-      "requestIn": "Hulpvraag in {place} · {name} heeft geholpen",
-      "earned": "{name} verdiende {amount} voor deze hulp",
-      "rating": "{score} van 5 sterren",
-      "photos": "Kies een foto",
-      "photo": "Foto {n}: {kind}",
-      "pause": "Pauze",
-      "play": "Afspelen",
-      "prev": "Vorig voorbeeld",
-      "next": "Volgend voorbeeld"
-    },
-    "slides": [
-      {
-        "photo": "outside_support",
-        "kind": "outside_support",
-        "title": "Samen boodschappen doen",
-        "helper": "Sjors",
-        "score": "4,6",
-        "requester": "Truus",
-        "result": "Truus kan weer zelf naar de markt",
-        "price": 20,
-        "place": "Heesch",
-        "alt": "Een jonge man draagt een tas met boodschappen en loopt gearmd met een oudere vrouw met wandelstok door een winkelstraat."
-      },
-      {
-        "photo": "home_help",
-        "kind": "home_help",
-        "title": "Een kastje in elkaar zetten",
-        "helper": "Sjors",
-        "score": "4,6",
-        "requester": "Meneer Peters",
-        "result": "Meneer Peters heeft zijn nieuwe kast in de kamer",
-        "price": 20,
-        "place": "Oss",
-        "alt": "Een jonge man zet een kastje in elkaar terwijl een oudere man de bouwtekening vasthoudt."
-      },
-      {
-        "photo": "companionship",
-        "kind": "companionship",
-        "title": "Een potje kaarten",
-        "helper": "Emma",
-        "score": "4,8",
-        "requester": "Mevrouw Van Dijk",
-        "result": "Mevrouw Van Dijk heeft elke donderdag een kaartmaatje",
-        "price": 18,
-        "place": "Oss",
-        "alt": "Een jonge vrouw en een oudere vrouw spelen samen een potje kaart aan de eettafel."
-      },
-      {
-        "photo": "other_help",
-        "kind": "home_help",
-        "title": "De stoep sneeuwvrij maken",
-        "helper": "Tim",
-        "score": "4,9",
-        "requester": "Meneer De Groot",
-        "result": "Meneer De Groot kan weer veilig de deur uit",
-        "price": 16,
-        "place": "Ravenstein",
-        "alt": "Een jongen schept sneeuw van de oprit terwijl een oudere man vanuit de voordeur toekijkt."
-      },
-      {
-        "photo": "digital_help",
-        "kind": "digital_help",
-        "title": "Wegwijs op de tablet",
-        "helper": "Emma",
-        "score": "4,8",
-        "requester": "Meneer Peters",
-        "result": "Meneer Peters videobelt nu zelf met Canada",
-        "price": 16,
-        "place": "Berghem",
-        "alt": "Een jonge vrouw wijst een oudere man de weg op zijn tablet."
-      },
-      {
-        "photo": "garden",
-        "kind": "home_help",
-        "title": "Het terras bladvrij maken",
-        "helper": "Milan",
-        "score": "4,7",
-        "requester": "Mevrouw Van Dijk",
-        "result": "Mevrouw Van Dijk heeft haar terras weer netjes",
-        "price": 20,
-        "place": "Nistelrode",
-        "alt": "Een jonge man en een oudere vrouw vegen samen bladeren van het terras in de tuin."
-      },
-      {
-        "photo": "admin_help",
-        "kind": "admin_help",
-        "title": "De post doornemen",
-        "helper": "Emma",
-        "score": "4,8",
-        "requester": "Meneer Peters",
-        "result": "Meneer Peters heeft zijn post weer op orde",
-        "price": 22,
-        "place": "Geffen",
-        "alt": "Een jonge vrouw en een oudere man nemen samen papieren en een ordner door aan de eettafel."
-      }
-    ]
+    "title": "Een beetje hulp, van iemand <em>uit de buurt</em>",
+    "intro": "Een boodschap, gezelschap of hulp met de tablet. Norra brengt u in contact met gecontroleerde mensen uit de buurt.",
+    "forMe": "Hulp vragen voor mezelf",
+    "forOther": "Hulp voor iemand anders",
+    "photoAlt": "Een jongen legt een oudere man rustig iets uit op de tablet, met een kop koffie erbij."
   },
   "trust": {
     "label": "Waarom u Norra kunt vertrouwen",
-    "checked": "Gecontroleerde hulpaanbieders",
+    "checked": "Gecontroleerde mensen",
     "checkedText": "ID-controle en een beoordeling door Norra",
     "money": "Uw geld is veilig",
-    "moneyText": "Onze betaalpartner bewaart het tot de hulp klaar is",
-    "person": "Bel ons voor persoonlijke hulp",
-    "personText": "Bel Norra: {number}"
-  },
-  "why": {
-    "title": "Waarom Norra?",
-    "intro": "Soms is er net iets te weinig hulp. Niet voor zorg, maar voor de gewone dingen die het leven fijner maken.",
-    "family": "Familie woont verder weg of heeft het al druk.",
-    "neighbours": "U wilt de buren niet steeds vragen ook al zouden ze het best doen.",
-    "care": "Zorg is er voor iets anders maar een wandeling of hulp met de tablet valt daar niet onder.",
-    "close": "Norra brengt u in contact met mensen uit de buurt die graag helpen. Tegen een eerlijke prijs, die u zelf kiest.",
-    "photoAlt": "Een jonge vrouw en een oudere man spelen samen mens-erger-je-niet aan tafel."
-  },
-  "about": {
-    "title": "Over ons",
-    "intro": "Wie zit er achter Norra, en waarom doen we dit?",
-    "mission": "Onze missie",
-    "missionText": "Norra brengt mensen die hulp kunnen gebruiken samen met mensen uit de buurt die willen helpen. Zo maken we alledaagse ondersteuning toegankelijk, betrouwbaar en persoonlijk, zodat mensen langer zelfstandig kunnen blijven en mantelzorgers er niet alleen voor staan.",
-    "vision": "Onze visie",
-    "visionText": "Een samenleving waarin ouderen zich gezien en ondersteund voelen, mantelzorgers niet overbelast raken en informele hulp veilig en betrouwbaar wordt georganiseerd, niet alleen door directe kringen, maar door de hele maatschappij. Waar iedereen samen de verantwoordelijkheid voor informele zorg draagt, en waar technologie de mens niet vervangt, maar mensen met elkaar verbindt.\n\nZo dragen we bij aan een toekomstbestendig zorgsysteem waarin ouderen langer en comfortabel thuis kunnen blijven wonen: voor, door en met hulpbehoevenden.",
-    "more": "Meer over Norra"
+    "moneyText": "Bewaard tot de hulp klaar is",
+    "person": "Een mens aan de lijn",
+    "personText": "Maandag t/m vrijdag, 9 tot 5 uur"
   },
   "kinds": {
-    "title": "Waar kunt u hulp bij krijgen?",
-    "intro": "Lichte, niet-medische hulp. Kies een soort hulp en zie wat u kunt vragen.",
-    "all": "Alle soorten hulp",
-    "deckLabel": "Soorten hulp",
-    "dotsLabel": "Kies een soort hulp",
-    "prev": "Vorige soort hulp",
-    "next": "Volgende soort hulp",
-    "position": "{n} van {total}"
-  },
-  "how": {
-    "title": "Zo werkt het",
-    "switchLabel": "Kies uw kant",
-    "seek": "Ik zoek hulp",
-    "offer": "Ik wil helpen",
-    "more": "Lees precies hoe het werkt",
-    "seekSteps": [
-      "Maak een account",
-      "Plaats uw hulpvraag",
-      "Hulpaanbieders reageren",
-      "Kies uw hulpaanbieder",
-      "Kennismaken aan de telefoon",
-      "Bevestigen en betalen",
-      "De hulp",
-      "Afronden en terugblikken"
-    ],
-    "offerSteps": [
-      "Meld u aan",
-      "Screening",
-      "Reageer op een hulpvraag",
-      "Bel om kennis te maken",
-      "Help",
-      "Ontvang uw geld"
-    ],
-    "seekLabel": "Stappen voor hulpvragers",
-    "offerLabel": "Stappen voor hulpaanbieders"
-  },
-  "stories": {
-    "title": "Zo kan het gaan",
-    "intro": "Drie voorbeelden van hoe het kan gaan.",
+    "title": "Waar kunt u <em>hulp bij krijgen?</em>",
+    "intro": "Lichte, niet-medische hulp. Gewoon bij u in de buurt.",
+    "all": "Bekijk alle soorten hulp",
     "items": {
-      "s1": {
-        "title": "Een vast wandelmaatje",
-        "who": "Mevrouw Van Dijk, 82, Heesch",
-        "intro": "Haar dochter woont in Utrecht en belt elke dag, maar kan niet elke week langskomen.",
-        "outcome": "Via Norra vindt de dochter Emma (19). Nu wandelen mevrouw Van Dijk en Emma elke week langs de Maas."
+      "companionship": {
+        "title": "Gezelschap",
+        "text": "Koffie drinken, een rondje wandelen of een spelletje doen."
       },
-      "s2": {
-        "title": "Eindelijk videobellen",
-        "who": "Meneer Peters, 76, Oss",
-        "intro": "Hij kreeg een tablet van zijn kinderen, maar kreeg de wifi niet aan de praat.",
-        "outcome": "Daan (17) komt een uur langs. Daarna belt meneer Peters zijn kleindochter in Canada."
+      "home_help": {
+        "title": "In en om het huis",
+        "text": "Een boodschap, de planten of een kast in elkaar zetten."
       },
-      "s3": {
-        "title": "Niet alleen naar het ziekenhuis",
-        "who": "Mevrouw Bos, 79, Berghem",
-        "intro": "Ze moet voor controle naar het ziekenhuis in Den Bosch en ziet er tegenop om alleen te gaan.",
-        "outcome": "Sanne gaat met haar mee in de bus en wacht in de wachtkamer. Daarna drinken ze samen koffie."
+      "outside_support": {
+        "title": "Samen op pad",
+        "text": "Iemand gaat mee naar de huisarts, het ziekenhuis of de winkel."
+      },
+      "digital_help": {
+        "title": "Telefoon en tablet",
+        "text": "Rustig uitleg over wifi, videobellen of uw computer."
+      },
+      "admin_help": {
+        "title": "Post en papieren",
+        "text": "Samen op orde brengen. U houdt zelf de regie."
+      },
+      "other": {
+        "title": "Iets anders?",
+        "text": "Vertel wat u nodig heeft. Wij kijken of het past en nemen contact op."
       }
     }
   },
+  "why": {
+    "title": "Soms is er net iets <em>te weinig hulp</em>",
+    "intro": "Niet voor zorg, maar voor de gewone dingen die het leven fijner maken.",
+    "family": "Familie woont verder weg of heeft het al druk.",
+    "neighbours": "De buren wilt u niet steeds vragen.",
+    "care": "Een wandeling of hulp met de tablet valt niet onder zorg.",
+    "close": "Norra brengt u in contact met mensen die graag helpen. Tegen een eerlijke prijs, die u zelf kiest.",
+    "photoAlt": "Een jonge vrouw en een oudere man spelen samen mens-erger-je-niet aan de eettafel.",
+    "photoAlt2": "Een oudere vrouw met rollator loopt over de markt, naast een jongen met een boodschappentas."
+  },
+  "how": {
+    "title": "Zo <em>werkt het</em>",
+    "more": "Lees precies hoe het werkt",
+    "ask": {
+      "title": "U vraagt hulp",
+      "step1": "Maak een account",
+      "step2": "Plaats uw hulpvraag",
+      "note": "Komt u er niet uit? Bel ons, dan helpen we u."
+    },
+    "choose": {
+      "title": "U kiest iemand",
+      "step3": "Mensen uit de buurt reageren",
+      "step4": "Kies wie u aanspreekt",
+      "step5": "Maak kennis aan de telefoon",
+      "note": "U belt eerst, voordat er iets is afgesproken."
+    },
+    "visit": {
+      "title": "De hulp komt langs",
+      "step6": "Bevestig en betaal",
+      "step7": "De hulp komt bij u",
+      "step8": "Rond af en kijk terug",
+      "note": "Uw geld blijft bewaard tot de hulp klaar is."
+    }
+  },
   "safety": {
-    "title": "Veilig en eerlijk geregeld",
+    "title": "Veilig en <em>eerlijk geregeld</em>",
     "intro": "U weet wie er aan de deur komt, en u weet vooraf wat het kost.",
-    "checked": "Iedere hulpaanbieder is gecontroleerd",
+    "checked": "Iedereen is gecontroleerd",
     "checkedText": "ID-controle via een erkende partij, een profielfoto en een beoordeling door Norra.",
-    "intro2": "Eerst kennismaken",
-    "intro2Text": "De hulpaanbieder belt u voordat er iets is afgesproken.",
+    "meet": "Eerst kennismaken",
+    "meetText": "De hulp belt u op, voordat er iets is afgesproken.",
     "code": "De startcode",
     "codeText": "De hulp begint pas als u de code noemt. Zo weet u wie er aan de deur staat.",
     "money": "Geld veilig bewaard",
@@ -223,20 +96,91 @@
     "more": "Meer over veiligheid"
   },
   "costs": {
-    "title": "Wat kost het?",
-    "intro": "U kiest zelf wat u wilt betalen. Gebruikelijk is € {min} tot € {max} per uur. Norra rekent {fee}% servicekosten.",
-    "more": "Alles over kosten en betalen",
-    "exampleTitle": "Voorbeeld: 1,5 uur gezelschap",
+    "title": "Wat <em>kost het?</em>",
+    "intro": "U kiest zelf wat u wilt betalen. Meestal is dat € {min} tot € {max} per uur.",
+    "exampleTitle": "Voorbeeld: anderhalf uur gezelschap",
     "price": "De prijs die u kiest",
-    "fee": "{fee}% servicekosten (incl. btw)",
-    "total": "U betaalt"
+    "fee": "{fee}% servicekosten, met btw",
+    "total": "U betaalt",
+    "more": "Alles over kosten en betalen"
   },
-  "faq": {
-    "title": "Veelgestelde vragen"
+  "family": {
+    "title": "Hulp regelen voor <em>uw vader of moeder</em>",
+    "text": "Dat kan. U maakt zelf een account en regelt de hulp. U krijgt de berichten, zij krijgen de hulp.",
+    "action": "Hulp regelen",
+    "photoAlt": "Een jongen loopt gearmd met een oudere vrouw met wandelstok en draagt haar boodschappen."
+  },
+  "stories": {
+    "title": "Zo kan <em>het gaan</em>",
+    "intro": "Drie voorbeelden, zoals het straks kan gaan.",
+    "photoAlt": "Een jonge vrouw en een oudere vrouw kaarten samen aan tafel.",
+    "items": {
+      "s1": {
+        "title": "Een vast wandelmaatje",
+        "who": "Mevrouw Van Dijk, 82, Heesch",
+        "text": "Haar dochter woont in Utrecht en kan niet elke week langskomen. Via Norra vindt ze Emma (19). Nu wandelen mevrouw Van Dijk en Emma elke week langs de Maas."
+      },
+      "s2": {
+        "title": "Eindelijk videobellen",
+        "who": "Meneer Peters, 76, Oss",
+        "text": "Hij kreeg een tablet, maar de wifi deed het niet. Daan (17) komt een uur langs. Daarna belt meneer Peters zijn kleindochter in Canada."
+      },
+      "s3": {
+        "title": "Niet alleen naar het ziekenhuis",
+        "who": "Mevrouw Bos, 79, Berghem",
+        "text": "Ze ziet op tegen de controle in Den Bosch. Sanne gaat mee in de bus en wacht in de wachtkamer. Daarna drinken ze samen koffie."
+      }
+    }
   },
   "call": {
-    "title": "Liever even bellen?",
-    "text": "U krijgt een medewerker van Norra aan de lijn. Maandag t/m vrijdag, 9:00–17:00."
+    "title": "Liever <em>even bellen?</em>",
+    "text": "U krijgt een medewerker van Norra aan de lijn.",
+    "hours": "Maandag tot en met vrijdag, van 9 tot 5 uur.",
+    "photoAlt": "Luuk van Bodegom, initiatiefnemer van Norra"
   },
-  "signedOut": "U bent uitgelogd."
+  "faq": {
+    "more": "Alle vragen bekijken",
+    "items": {
+      "isCare": {
+        "q": "Is Norra zorg?",
+        "a": "Nee. Norra is voor lichte, niet-medische hulp: gezelschap, klusjes, meegaan naar een afspraak of hulp met de tablet. Voor zorg kunt u terecht bij uw huisarts of de wijkverpleging."
+      },
+      "whoComes": {
+        "q": "Wie komt er bij mij thuis?",
+        "a": "Iemand van 16 jaar of ouder uit de buurt. Norra heeft de identiteit gecontroleerd en de aanmelding beoordeeld. U ziet vooraf een foto en een korte tekst, en u belt eerst even."
+      },
+      "noShow": {
+        "q": "Wat als de hulp niet komt?",
+        "a": "Bel Norra of meld het via Probleem melden. Een medewerker neemt contact met u op. U krijgt uw geld terug en u kunt iemand anders kiezen."
+      },
+      "forParent": {
+        "q": "Kan ik hulp regelen voor mijn vader of moeder?",
+        "a": "Ja. U maakt zelf een account en regelt de hulp voor uw vader of moeder. U krijgt de berichten, zij krijgen de hulp."
+      },
+      "payUpfront": {
+        "q": "Waarom betaal ik vooraf?",
+        "a": "Zo weet de ander dat de afspraak doorgaat, en weet u dat het geld veilig staat. Onze betaalpartner bewaart het tot de hulp klaar is."
+      }
+    }
+  },
+  "offer": {
+    "title": "Zelf <em>iemand helpen?</em>",
+    "text": "Help wanneer het u uitkomt. Naast school, werk of pensioen, vanaf {age} jaar. Meestal verdient u € {min} tot € {max} per uur. Norra houdt {fee}% servicekosten in.",
+    "step1": "Meld u aan",
+    "step2": "Screening",
+    "step3": "Reageer op een vraag",
+    "step4": "Bel om kennis te maken",
+    "step5": "Help",
+    "step6": "Ontvang uw geld",
+    "photoAlt": "Een man en een oudere vrouw vegen samen bladeren op het terras.",
+    "note": "Zodra Norra start, ziet u op de site de hulpvragen uit regio Oss. Nooit met naam, adres of telefoonnummer."
+  },
+  "about": {
+    "title": "Over <em>Norra</em>",
+    "what": "Wat we doen",
+    "whatText": "Wij brengen mensen die hulp kunnen gebruiken samen met mensen uit de buurt die willen helpen. Zo blijven mensen langer zelfstandig en staan mantelzorgers er niet alleen voor.",
+    "belief": "Waar we in geloven",
+    "beliefText": "Een samenleving waarin ouderen zich gezien voelen. Waar we samen voor elkaar zorgen, en waar techniek de mens niet vervangt maar mensen met elkaar verbindt.",
+    "more": "Meer over Norra"
+  }
 }

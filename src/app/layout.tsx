@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Figtree, Lexend_Exa } from "next/font/google";
+import { Figtree, Newsreader } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
@@ -13,15 +13,17 @@ import "./globals.css";
 // Google.
 const figtree = Figtree({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600"],
   variable: "--font-figtree",
   display: "swap",
 });
-/** Only for the "norra" wordmark. */
-const lexendExa = Lexend_Exa({
+/** Only for a few emphasised words in headings (`<em>`). */
+const newsreader = Newsreader({
   subsets: ["latin"],
-  weight: ["700"],
-  variable: "--font-lexend-exa",
+  style: ["italic"],
+  // The optical size gives large headings their finer, narrower letters.
+  axes: ["opsz"],
+  variable: "--font-newsreader",
   display: "swap",
 });
 
@@ -41,7 +43,6 @@ export async function generateMetadata(): Promise<Metadata> {
       template: `%s – ${t("title")}`,
     },
     description: t("subtitle"),
-    
   };
 }
 
@@ -59,11 +60,11 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const t = await getTranslations("Common");
 
   return (
-    <html lang={locale} className={`h-full antialiased ${figtree.variable} ${lexendExa.variable}`}>
+    <html lang={locale} className={`h-full antialiased ${figtree.variable} ${newsreader.variable}`}>
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-control focus:bg-primary focus:px-5 focus:py-3 focus:font-semibold focus:text-primary-foreground focus:outline-3 focus:outline-offset-3 focus:outline-ring"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-xl focus:bg-card focus:px-5 focus:py-3.5 focus:font-semibold"
         >
           {t("skipToContent")}
         </a>

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import type { ReactNode } from "react";
 
-import { PageShell } from "@/components/layout/page-shell";
+import { CheckList, PageHead } from "@/components/site/blocks";
 import { companyDetails } from "@/lib/company";
-import { Section } from "@/components/layout/section";
 
 import { websiteRobots } from "../../_chrome/website-index";
 
@@ -28,6 +28,16 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("title"), robots: websiteRobots() };
 }
 
+/** One chapter of the statement. */
+function Chapter({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="chapter">
+      <h2>{title}</h2>
+      {children}
+    </section>
+  );
+}
+
 /**
  * Accessibility statement (INT-01), modelled on the Dutch government template.
  * COMPLIANCE: draft until the independent audit before launch.
@@ -45,44 +55,50 @@ export default async function AccessibilityPage() {
   const { phone } = companyDetails();
 
   return (
-    <PageShell title={t("title")} intro={t("intro")}>
-      <p className="rounded-lg border border-input p-4 text-lg">{tCommon("draftNotice")}</p>
-      <Section variant="plain" title={t("status.title")}>
-        <p className="text-lg">{t("status.text")}</p>
-      </Section>
-      <Section variant="plain" title={t("standard.title")}>
-        <p className="text-lg">{t("standard.text")}</p>
-        <ul className="flex list-disc flex-col gap-2 pl-6 text-lg">
-          {STANDARD_ITEMS.map((item) => (
-            <li key={item}>{t(`standard.items.${item}`)}</li>
-          ))}
-        </ul>
-      </Section>
-      <Section variant="plain" title={t("testing.title")}>
-        <p className="text-lg">{t("testing.automatic")}</p>
-        <p className="text-lg">{t("testing.manual", { date })}</p>
-      </Section>
-      <Section variant="plain" title={t("time.title")}>
-        <p className="text-lg">{t("time.session")}</p>
-        <p className="text-lg">{t("time.code")}</p>
-        <p className="text-lg">{t("time.deadlines")}</p>
-      </Section>
-      <Section variant="plain" title={t("limitations.title")}>
-        <p className="text-lg">{t("limitations.intro")}</p>
-        <ul className="flex list-disc flex-col gap-2 pl-6 text-lg">
-          {LIMITATION_ITEMS.map((item) => (
-            <li key={item}>{t(`limitations.items.${item}`)}</li>
-          ))}
-        </ul>
-      </Section>
-      <Section variant="plain" title={t("contact.title")}>
-        <p className="text-lg">{t("contact.text")}</p>
-        <p className="text-lg">{t("contact.signedIn")}</p>
-        {phone.href ? (
-          <p className="text-lg">{t("contact.phone", { phone: phone.number })}</p>
-        ) : null}
-      </Section>
-      <p className="text-lg text-muted-foreground">{t("date", { date })}</p>
-    </PageShell>
+    <main id="main-content" className="flex-1">
+      <PageHead title={<em>{t("title")}</em>} intro={t("intro")}>
+        <p className="meta">{tCommon("draftNotice")}</p>
+      </PageHead>
+      <div className="section pt-12">
+        <div className="wrap">
+          <div className="max-w-[860px]">
+            <Chapter title={t("status.title")}>
+              <p>{t("status.text")}</p>
+            </Chapter>
+            <Chapter title={t("standard.title")}>
+              <p>{t("standard.text")}</p>
+              <CheckList
+                items={STANDARD_ITEMS.map((key) => ({ key, text: t(`standard.items.${key}`) }))}
+              />
+            </Chapter>
+            <Chapter title={t("testing.title")}>
+              <p>{t("testing.automatic")}</p>
+              <p>{t("testing.manual", { date })}</p>
+            </Chapter>
+            <Chapter title={t("time.title")}>
+              <p>{t("time.session")}</p>
+              <p>{t("time.code")}</p>
+              <p>{t("time.deadlines")}</p>
+            </Chapter>
+            <Chapter title={t("limitations.title")}>
+              <p>{t("limitations.intro")}</p>
+              <ul className="grid list-disc gap-2.5 pl-6">
+                {LIMITATION_ITEMS.map((item) => (
+                  <li key={item}>{t(`limitations.items.${item}`)}</li>
+                ))}
+              </ul>
+            </Chapter>
+            <Chapter title={t("contact.title")}>
+              <p>{t("contact.text")}</p>
+              <p>
+                {t("contact.signedIn")}
+                {phone.href ? ` ${t("contact.phone", { phone: phone.number })}` : null}
+              </p>
+              <p className="meta">{t("date", { date })}</p>
+            </Chapter>
+          </div>
+        </div>
+      </div>
+    </main>
   );
 }

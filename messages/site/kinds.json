@@ -2,12 +2,11 @@
   "overview": {
     "metaTitle": "Soorten hulp",
     "metaDescription": "Lichte hulp bij de gewone dingen, van mensen uit de buurt. Kies een soort hulp en zie wat er kan.",
-    "eyebrow": "Soorten hulp",
-    "title": "Waar kunt u hulp bij krijgen?",
+    "title": "Waar kunt u <em>hulp bij krijgen?</em>",
     "intro": "Lichte hulp bij de gewone dingen, van mensen uit de buurt. Kies een soort hulp en zie wat er kan.",
     "browse": "Of bekijk hulpvragen om te helpen",
     "photoAlt": "Een jonge man zet een kastje in elkaar terwijl een oudere man de bouwtekening vasthoudt.",
-    "notTitle": "Wat Norra niet doet",
+    "notTitle": "Wat Norra <em>niet doet</em>",
     "notIntro": "Voor deze hulp kunt u beter bij uw huisarts, de gemeente of een vakman terecht.",
     "not": {
       "care": {
@@ -36,31 +35,27 @@
     "whyLink": "Lees over veiligheid",
     "doubtTitle": "Twijfelt u of uw vraag past?",
     "doubtText": "Bel ons. We denken met u mee, ook als het uiteindelijk niet via Norra kan.",
-    "closingTitle": "Weet u wat u nodig heeft?",
+    "closingTitle": "Weet u wat u <em>nodig heeft?</em>",
     "closingText": "Een hulpvraag plaatsen is gratis."
   },
   "detail": {
     "root": "Soorten hulp",
-    "eyebrow": "Soort hulp",
-    "ideasTitle": "Waar kunt u aan denken?",
+    "ideasTitle": "Waar kunt u <em>aan denken?</em>",
     "ideasIntro": "Een paar voorbeelden. U beschrijft zelf wat u fijn vindt.",
-    "whoTitle": "Wie komt er?",
+    "whoTitle": "Wie <em>komt er?</em>",
     "whoText": "Een gecontroleerde hulpaanbieder van {age} jaar of ouder uit regio Oss. U ziet vooraf de foto, een korte tekst en beoordelingen, en u belt eerst kort voordat u kiest.",
     "whoTextReview": "Een gecontroleerde hulpaanbieder van {age} jaar of ouder uit regio Oss, nadat Norra uw hulpvraag heeft goedgekeurd. U ziet vooraf de foto, een korte tekst en beoordelingen, en u belt eerst kort voordat u kiest.",
     "whoLink": "Hoe Norra hulpaanbieders controleert",
-    "examplesTitle": "Zo zien hulpvragen eruit",
+    "examplesTitle": "Zo zien <em>hulpvragen eruit</em>",
     "examplesIntro": "Voorbeelden van hoe iemand een vraag kan beschrijven.",
-    "examplePlace": "Plaats",
-    "exampleWhen": "Wanneer en hoe lang",
     "examplePrice": "Prijs",
     "costsLink": "Meer over kosten",
-    "tipsTitle": "Tips voor uw hulpvraag",
+    "tipsTitle": "Tips <em>voor uw hulpvraag</em>",
     "offerText": "Vanaf {age} jaar, naast school of werk, op momenten die u uitkomen.",
     "offerAction": "Meer over helpen",
-    "questionsTitle": "Vragen",
     "closingText": "Een hulpvraag plaatsen is gratis.",
     "review": {
-      "title": "Norra keurt eerst goed",
+      "title": "Norra keurt <em>eerst goed</em>",
       "intro": "Norra beoordeelt deze hulpvraag eerst en neemt daarna contact met u op.",
       "step1": "U beschrijft uw vraag",
       "step1Text": "Staat uw vraag er niet bij? Beschrijf hem zelf.",
@@ -72,6 +67,7 @@
       "allowed": "Lichte, niet-medische ondersteuning bij de gewone dingen."
     },
     "home_help": {
+      "title": "Hulp in en <em>om het huis</em>",
       "intro": "Kleine klussen en alledaagse taken waar u net wat hulp bij kunt gebruiken.",
       "cta": "Hulp vragen in en om het huis",
       "photoAlt": "Een jonge man zet een kastje in elkaar terwijl een oudere man de bouwtekening vasthoudt.",
@@ -144,9 +140,10 @@
         }
       },
       "offerTitle": "Wilt u zelf helpen in en om het huis?",
-      "closingTitle": "Weet u wat u nodig heeft?"
+      "closingTitle": "Weet u wat u <em>nodig heeft?</em>"
     },
     "companionship": {
+      "title": "<em>Gezelschap</em>",
       "intro": "Iemand uit de buurt die langskomt voor een kop koffie, een wandeling of een spelletje. U bepaalt zelf hoe vaak en hoe lang.",
       "cta": "Hulp vragen bij gezelschap",
       "photoAlt": "Een jonge vrouw en een oudere vrouw spelen samen een potje kaart aan de eettafel.",
@@ -219,7 +216,7 @@
         }
       },
       "offerTitle": "Wilt u zelf gezelschap bieden?",
-      "closingTitle": "Zin in gezelschap?",
+      "closingTitle": "Zin in <em>gezelschap?</em>",
       "questions": {
         "sameAgain": {
           "q": "Kan ik steeds dezelfde persoon vragen?",
@@ -228,6 +225,7 @@
       }
     },
     "outside_support": {
+      "title": "Ondersteuning <em>buitenshuis</em>",
       "intro": "Iemand die met u meegaat naar de huisarts, de winkel of de gemeente.",
       "cta": "Hulp vragen bij ondersteuning buitenshuis",
       "photoAlt": "Een jonge man draagt een tas met boodschappen en loopt gearmd met een oudere vrouw met wandelstok door een winkelstraat.",
@@ -300,12 +298,13 @@
         }
       },
       "offerTitle": "Wilt u zelf mensen buitenshuis helpen?",
-      "closingTitle": "Weet u wat u nodig heeft?"
+      "closingTitle": "Weet u wat u <em>nodig heeft?</em>"
     },
     "digital_help": {
+      "title": "Digitale <em>hulp</em>",
       "intro": "Hulp met uw telefoon, tablet of computer, in uw eigen tempo.",
       "cta": "Hulp vragen bij digitale hulp",
-      "photoAlt": "Een jonge vrouw wijst een oudere man de weg op zijn tablet.",
+      "photoAlt": "Een jongen legt een oudere man rustig iets uit op de tablet, met een kop koffie erbij.",
       "ideas": {
         "a": {
           "title": "Uw telefoon",
@@ -375,9 +374,10 @@
         }
       },
       "offerTitle": "Wilt u zelf digitale hulp bieden?",
-      "closingTitle": "Weet u wat u nodig heeft?"
+      "closingTitle": "Weet u wat u <em>nodig heeft?</em>"
     },
     "admin_help": {
+      "title": "Administratieve <em>hulp</em>",
       "intro": "Samen de post ordenen, een brief begrijpen of een formulier invullen.",
       "cta": "Hulp vragen bij administratieve hulp",
       "photoAlt": "Een jonge vrouw en een oudere man nemen samen papieren en een ordner door aan de eettafel.",
@@ -450,9 +450,10 @@
         }
       },
       "offerTitle": "Wilt u zelf administratieve hulp bieden?",
-      "closingTitle": "Weet u wat u nodig heeft?"
+      "closingTitle": "Weet u wat u <em>nodig heeft?</em>"
     },
     "other": {
+      "title": "Andere <em>hulpvraag?</em>",
       "intro": "Staat uw vraag er niet bij? Beschrijf hem. Norra kijkt of het kan.",
       "cta": "Ik zoek hulp",
       "boundaryTitle": "Dit keurt Norra niet goed",
@@ -478,7 +479,7 @@
         }
       },
       "offerTitle": "Wilt u zelf helpen?",
-      "closingTitle": "Weet u wat u nodig heeft?",
+      "closingTitle": "Weet u wat u <em>nodig heeft?</em>",
       "photoAlt": "Een jongen schept sneeuw van de oprit terwijl een oudere man vanuit de voordeur toekijkt."
     }
   }

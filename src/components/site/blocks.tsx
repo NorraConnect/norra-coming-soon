@@ -1,701 +1,485 @@
+import type { Route } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-import { ChevronDownIcon, ErrorIcon, PhoneIcon } from "@/components/icons";
-import { buttonVariants } from "@/components/ui/button";
+import { CheckDisc, CrossDisc, PlusDisc } from "@/components/icons";
 import { cn } from "@/lib/utils";
 
 import { Photo, type PhotoName } from "./photo";
-import { SoftGround } from "./soft-ground";
-
-/*
- * Building blocks of the public website (V2): coloured bands with a slanted
- * edge, a hero with a photo, rounded cards, steps, receipts, a closing call to
- * action and the questions block. Texts come in as props from
- * messages/site/*.json; nothing here talks to the backend.
- */
-
-/** White text and a white focus ring on the vivid bands. */
-const ON_DARK = "on-dark text-white [&_a:not(.btn)]:text-white";
 
 /**
- * The band colours. Each sets `--band-bg`, which the slanted edge reuses.
- * `ice`, `page` and `navy` are the soft pastels (`navy` keeps its name so pages
- * written for the first design still work); `green` and `deep` are vivid.
+ * For `t.rich`: the words between `<em>` in a heading are set in the serif
+ * italic. Only for headings.
  */
-export const BAND_TONE = {
-  white: "[--band-bg:var(--card)]",
-  ice: "[--band-bg:var(--band)]",
-  page: "[--band-bg:var(--band-blue)]",
-  // Was the vivid violet; since the soft look (3 December) a lilac band with dark text.
-  navy: "[--band-bg:var(--band)]",
-  deep: `[--band-bg:var(--violet-deep)] ${ON_DARK}`,
-  green: `[--band-bg:var(--green)] ${ON_DARK}`,
-  sky: "[--band-bg:var(--sky)]",
-} as const;
+export const emphasis = { em: (chunks: ReactNode) => <em>{chunks}</em> };
 
-export type BandTone = keyof typeof BAND_TONE;
-
-/** The shapes of a band's top edge; all share the same height and style. */
-const EDGE_PATH = {
-  /** A long slope with a step halfway: the signature edge, under the hero. */
-  kink: "M0 80V58L820 10v40L1440 0v80Z",
-  /** One calm slope: most bands. */
-  slant: "M0 80V52L1440 12v68Z",
-  /** A soft wave: once, for a playful moment. */
-  wave: "M0 80V44C260 4 520 70 860 36 1080 14 1280 18 1440 28v52Z",
-  /** A gentle arc: into the footer. */
-  arc: "M0 80V44Q720 0 1440 44v36Z",
-} as const;
-
-export type EdgeShape = keyof typeof EDGE_PATH;
-
-/**
- * The edge on top of a band, in the band's own colour, so the band rises into
- * the one above it. Decoration only (`aria-hidden`); `mirror` flips it for
- * variety down the page.
- */
-export function BandEdge({
-  shape = "slant",
-  mirror = false,
+/** A link inside the site; `tel:`, `mailto:` and other addresses become a plain `<a>`. */
+function SiteLink({
+  href,
+  className,
+  children,
 }: {
-  shape?: EdgeShape;
-  mirror?: boolean;
+  href: string;
+  className?: string;
+  children: ReactNode;
 }) {
+  if (!href.startsWith("/")) {
+    return (
+      <a href={href} className={className}>
+        {children}
+      </a>
+    );
+  }
   return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 1440 80"
-      preserveAspectRatio="none"
-      className={cn(
-        "band-edge pointer-events-none absolute bottom-[calc(100%-1px)] left-0 h-[clamp(1.5rem,5vw,4.5rem)] w-full fill-[var(--band-bg)]",
-        mirror && "-scale-x-100",
-      )}
-    >
-      <path d={EDGE_PATH[shape]} />
-    </svg>
+    // typedRoutes checks literals only; these addresses come in as a plain string.
+    <Link href={href as Route} prefetch={false} className={className}>
+      {children}
+    </Link>
   );
 }
 
-/**
- * A full-width band with the page gutters: 64 px apart on phones, 104 px on
- * desktop. `edge` draws the top edge (a calm slope by default, or another
- * shape; `false` for none). It is invisible when the band above has the same
- * colour, and the space between two bands of one colour is not doubled
- * (see globals.css).
- */
-export function Band({
-  tone = "page",
-  labelledBy,
+/** A link that looks like a button. `accent` is the green button on a dark panel. */
+export function ButtonLink({
+  href,
+  variant = "default",
   className,
-  edge = true,
-  mirror = false,
   children,
 }: {
-  tone?: BandTone;
-  /** Id of the band's h2, so the section is a named region. */
-  labelledBy?: string;
+  href: string;
+  variant?: "default" | "outline" | "accent";
   className?: string;
-  edge?: boolean | EdgeShape;
-  mirror?: boolean;
   children: ReactNode;
 }) {
   return (
-    <section
-      aria-labelledby={labelledBy}
-      data-tone={tone}
-      className={cn("relative bg-[var(--band-bg)]", BAND_TONE[tone], className)}
+    <SiteLink
+      href={href}
+      className={cn(
+        "button",
+        variant === "outline" && "button-outline",
+        variant === "accent" && "button-accent",
+        className,
+      )}
     >
-      {edge ? <BandEdge shape={edge === true ? "slant" : edge} mirror={mirror} /> : null}
-      <div className="band-inner relative mx-auto flex w-full max-w-page flex-col gap-8 page-gutter py-16 lg:px-10 xl:py-[5.778rem]">
+      {children}
+    </SiteLink>
+  );
+}
+
+/** An underlined link on its own line. */
+export function TextLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <SiteLink href={href} className="text-link">
+      {children}
+    </SiteLink>
+  );
+}
+
+/** The top of a page: a dark blue panel with the title, and a photo beside it (below it on a phone). */
+export function SiteHero({
+  title,
+  intro,
+  actions,
+  photo,
+  photoAlt,
+  photoClassName,
+  large = false,
+}: {
+  title: ReactNode;
+  intro: string;
+  actions?: ReactNode;
+  photo: PhotoName;
+  photoAlt: string;
+  /** Which part of the photo stays in view (`object-[x_y]`). */
+  photoClassName?: string;
+  /** The larger title of the home page. */
+  large?: boolean;
+}) {
+  return (
+    <div className="wide w-full">
+      <div className="hero">
+        <div className="panel on-navy">
+          <h1 className={large ? undefined : "h1-small"}>{title}</h1>
+          <p className="intro">{intro}</p>
+          {actions ? <div className="actions">{actions}</div> : null}
+        </div>
+        <Photo name={photo} alt={photoAlt} priority {...(photoClassName ? { className: photoClassName } : {})} />
+      </div>
+    </div>
+  );
+}
+
+/** The top of a page without a photo (questions, documents, "binnenkort"). */
+export function PageHead({
+  title,
+  intro,
+  children,
+}: {
+  title: ReactNode;
+  intro: string;
+  children?: ReactNode;
+}) {
+  return (
+    <div className="wrap page-head w-full">
+      <div className="flow">
+        <h1 className="h1-small">{title}</h1>
+        <p>{intro}</p>
         {children}
+      </div>
+    </div>
+  );
+}
+
+/** A section on the white page, with its content in the 1240 px column. */
+export function Section({
+  id,
+  labelledBy,
+  className,
+  children,
+}: {
+  id?: string;
+  labelledBy?: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <section id={id} aria-labelledby={labelledBy} className={cn("section", className)}>
+      <div className="wrap stack">{children}</div>
+    </section>
+  );
+}
+
+const PANEL_TONE = { sand: "on-sand", navy: "on-navy", green: "on-green" } as const;
+
+/** A section as a large rounded coloured panel. */
+export function PanelSection({
+  id,
+  labelledBy,
+  tone = "sand",
+  narrow = false,
+  className,
+  children,
+}: {
+  id?: string;
+  labelledBy?: string;
+  tone?: keyof typeof PANEL_TONE;
+  /** The slightly narrower content of the two photo panels on the home page. */
+  narrow?: boolean;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <section id={id} aria-labelledby={labelledBy} className={cn("wide w-full", className)}>
+      <div className={cn("panel", PANEL_TONE[tone])}>
+        <div className={narrow ? "inner inner-narrow" : "inner"}>{children}</div>
       </div>
     </section>
   );
 }
 
-/** The h2 of a band with an optional intro line. */
-export function BandHeading({
+/** The heading of a section with an optional line below it. */
+export function SectionHead({
   id,
   title,
   intro,
-  aside,
 }: {
-  id: string;
-  title: string;
-  intro?: string | undefined;
-  /** E.g. a "voorbeeld" or "tekstvoorstel" tag next to the intro. */
-  aside?: ReactNode;
+  id?: string;
+  title: ReactNode;
+  intro?: ReactNode;
 }) {
   return (
-    <div className="flex max-w-text flex-col gap-3">
-      <h2 id={id} className="text-h2">
-        {title}
-      </h2>
-      {intro ? (
-        <p className="text-intro">
-          {intro} {aside}
-        </p>
-      ) : null}
+    <div className="flow section-head gap-3">
+      <h2 id={id}>{title}</h2>
+      {intro ? <p>{intro}</p> : null}
     </div>
   );
 }
 
-/** The "VOORBEELD" / "TEKSTVOORSTEL" tag of the design: text that is not final yet. */
-export function DraftTag({ children }: { children: ReactNode }) {
-  return (
-    <span className="inline-block rounded-tag border border-dashed border-current px-1.5 align-middle text-xs font-semibold tracking-[0.04em] uppercase">
-      {children}
-    </span>
-  );
-}
-
-/** A rounded photo with an offset colour block behind it. */
-export function PhotoFrame({
-  photo,
-  alt,
-  sizes,
-  priority,
-  dienst,
-  className,
-}: {
-  photo: PhotoName;
-  alt: string;
-  sizes: string;
-  priority?: boolean;
-  /** service_categories.code for the block colour; night blue without it. */
-  dienst?: string;
-  className?: string;
-}) {
-  return (
-    <div data-dienst={dienst} className={cn("relative mt-4 ml-4 aspect-[4/3]", className)}>
-      <span
-        aria-hidden="true"
-        className={cn(
-          "absolute -top-4 -left-4 h-2/3 w-2/3 rounded-card",
-          dienst ? "bg-dienst-solid" : "bg-lilac",
-        )}
-      />
-      <div className="relative h-full overflow-hidden rounded-card">
-        <Photo name={photo} alt={alt} sizes={sizes} priority={priority ?? false} />
-      </div>
-    </div>
-  );
-}
-
-/**
- * The top of a website page on the soft ground (gradient, light spots, wave):
- * eyebrow, h1, intro, actions and a photo on the right (on phones the photo
- * goes below the text).
- */
-export function SiteHero({
-  eyebrow,
-  title,
-  intro,
-  actions,
-  note,
-  photo,
-  photoAlt,
-  dienst,
-  breadcrumb,
-}: {
-  eyebrow?: ReactNode;
-  title: string;
-  intro: string;
-  actions?: ReactNode;
-  /** A line under the buttons. */
-  note?: ReactNode;
-  photo?: PhotoName | undefined;
-  photoAlt?: string;
-  dienst?: string;
-  breadcrumb?: ReactNode;
-}) {
-  return (
-    <div className="soft-ground">
-      <SoftGround />
-      <div
-        className={cn(
-          "mx-auto grid w-full max-w-page grid-cols-[minmax(0,1fr)] items-center gap-10 page-gutter pt-10 pb-28 lg:px-10 lg:pt-16 lg:pb-36",
-          photo ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" : "",
-        )}
-      >
-        <div className="flex flex-col gap-6">
-          {breadcrumb}
-          {eyebrow ? <div>{eyebrow}</div> : null}
-          <h1 className="text-h1">{title}</h1>
-          <p className="max-w-text text-intro text-ink-soft">{intro}</p>
-          {actions ? (
-            <div className="flex flex-col gap-3 tablet:flex-row tablet:flex-wrap">{actions}</div>
-          ) : null}
-          {note ? <p className="text-ink-soft">{note}</p> : null}
-        </div>
-        {photo ? (
-          <PhotoFrame
-            photo={photo}
-            alt={photoAlt ?? ""}
-            sizes="(min-width: 1024px) 560px, 100vw"
-            priority
-            {...(dienst ? { dienst } : {})}
-          />
-        ) : null}
-      </div>
-    </div>
-  );
-}
-
-/** A small caption above a heading ("KOSTEN EN BETALEN", "Soort hulp"). */
-export function Eyebrow({ children, dienst }: { children: ReactNode; dienst?: string }) {
-  return dienst ? (
-    <span
-      data-dienst={dienst}
-      className="inline-block rounded-tag bg-dienst-solid px-2.5 py-0.5 text-sm font-semibold text-dienst-on"
-    >
-      {children}
-    </span>
-  ) : (
-    <span className="text-caption">{children}</span>
-  );
-}
-
-/** "Soorten hulp › Gezelschap". */
-export function Breadcrumb({
+/** A list with a green check (or a white cross for what Norra does not do) in front of every item. */
+export function CheckList({
   items,
-  label,
+  mark = "check",
 }: {
-  items: readonly { href?: string; label: string }[];
-  label: string;
+  items: readonly { readonly key: string; readonly text: ReactNode }[];
+  mark?: "check" | "cross";
 }) {
   return (
-    <nav aria-label={label}>
-      <ol className="flex flex-wrap items-center gap-2 text-sm">
-        {items.map((item, index) => (
-          <li key={item.label} className="flex items-center gap-2">
-            {index > 0 ? <span aria-hidden="true">›</span> : null}
-            {item.href ? (
-              <Link href={item.href} className="inline-flex min-h-12 items-center underline">
-                {item.label}
-              </Link>
-            ) : (
-              <span aria-current="page">{item.label}</span>
-            )}
-          </li>
-        ))}
-      </ol>
-    </nav>
-  );
-}
-
-/** A white card with a small icon tile, a title and a line of text. */
-export function IconCard({
-  icon,
-  title,
-  text,
-  dienst,
-  children,
-}: {
-  icon?: ReactNode;
-  title: string;
-  text?: string;
-  dienst?: string;
-  children?: ReactNode;
-}) {
-  return (
-    <div data-dienst={dienst} className="flex flex-col gap-3 rounded-card bg-card p-6 text-foreground">
-      {icon ? (
-        <span
-          aria-hidden="true"
-          className={cn(
-            "flex size-12 items-center justify-center rounded-full",
-            dienst ? "bg-dienst-bg" : "bg-band",
-          )}
-        >
-          {icon}
-        </span>
-      ) : null}
-      <h3 className="text-h3">{title}</h3>
-      {text ? <p>{text}</p> : null}
-      {children}
-    </div>
-  );
-}
-
-/** A responsive grid of cards: one column on phones, two on tablets, three on desktop. */
-export function CardGrid({ columns = 3, children }: { columns?: 2 | 3 | 4; children: ReactNode }) {
-  return (
-    <div
-      className={cn(
-        "grid grid-cols-1 gap-4 tablet:grid-cols-2",
-        columns === 3 && "lg:grid-cols-3",
-        columns === 4 && "lg:grid-cols-4",
-      )}
-    >
-      {children}
-    </div>
-  );
-}
-
-/**
- * A rounded card with a violet number circle ("1 Vertel wat u nodig heeft");
- * `band` gives it the soft lilac fill for use on a white band.
- */
-export function NumberedCard({
-  number,
-  title,
-  text,
-  surface = "card",
-}: {
-  number: number;
-  title: string;
-  text?: string;
-  surface?: "card" | "band";
-}) {
-  return (
-    <li
-      className={cn(
-        "flex flex-col gap-3 rounded-card p-6 text-foreground",
-        surface === "band" ? "bg-band" : "bg-card",
-      )}
-    >
-      <span
-        aria-hidden="true"
-        className="on-dark flex size-11 items-center justify-center rounded-full bg-secondary text-figure text-secondary-foreground"
-      >
-        {number}
-      </span>
-      <h3 className="text-h3">{title}</h3>
-      {text ? <p>{text}</p> : null}
-    </li>
-  );
-}
-
-/** The list "Dit valt niet onder …" with crossed boxes, on the soft tint of the kind. */
-export function BoundaryList({
-  title,
-  items,
-  note,
-  dienst,
-}: {
-  title: string;
-  items: readonly string[];
-  note?: string;
-  dienst?: string;
-}) {
-  return (
-    <div
-      data-dienst={dienst}
-      className={cn(
-        "flex flex-col gap-3 rounded-card p-6 text-foreground",
-        dienst ? "bg-dienst-bg" : "bg-card",
-      )}
-    >
-      <h3 className="font-semibold">{title}</h3>
-      <ul className="flex flex-col gap-2 border-t border-border pt-3">
-        {items.map((item) => (
-          <li key={item} className="flex gap-3">
-            <ErrorIcon size={18} className="mt-1" />
-            {item}
-          </li>
-        ))}
-      </ul>
-      {note ? <p className="text-sm whitespace-pre-line text-muted-foreground">{note}</p> : null}
-    </div>
-  );
-}
-
-/** One line of a receipt: label and amount; `strong` for the total. */
-export interface ReceiptLine {
-  readonly label: string;
-  readonly amount: string;
-  readonly strong?: boolean;
-}
-
-/** A receipt ("U betaalt € 28,03"): a bordered block with lines and a bold total. */
-export function Receipt({ title, lines }: { title: string; lines: readonly ReceiptLine[] }) {
-  return (
-    <div className="flex flex-col gap-2 rounded-card bg-card p-6 text-foreground">
-      <p className="text-caption">{title}</p>
-      <dl className="flex flex-col">
-        {lines.map((line) => (
-          <div
-            key={line.label}
-            className={cn(
-              "flex items-baseline justify-between gap-4 py-2",
-              line.strong ? "mt-1 border-t-2 border-foreground pt-3" : "border-b border-border",
-            )}
-          >
-            <dt className={line.strong ? "font-semibold" : ""}>{line.label}</dt>
-            <dd className={cn("whitespace-nowrap", line.strong && "text-figure text-[1.333rem]")}>
-              {line.amount}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-  );
-}
-
-/** A quiet rounded note on a soft blue fill. */
-export function InfoStrip({ children }: { children: ReactNode }) {
-  return <div className="rounded-card bg-band-blue px-5 py-4 text-foreground">{children}</div>;
-}
-
-/** A timeline of steps in a row (on phones a list); one step can be highlighted. */
-export function StepTimeline({
-  steps,
-}: {
-  steps: readonly { title: string; text?: string; highlight?: boolean }[];
-}) {
-  return (
-    <ol className="grid grid-cols-1 gap-4 tablet:grid-cols-3 lg:grid-flow-col lg:grid-cols-none">
-      {steps.map((step) => (
-        <li
-          key={step.title}
-          className={cn(
-            "flex flex-col gap-1 border-t-4 pt-3",
-            step.highlight ? "border-violet" : "border-lilac",
-          )}
-        >
-          <span className="font-semibold">{step.title}</span>
-          {step.text ? (
-            <span
-              className={cn("text-sm", step.highlight ? "font-semibold" : "text-muted-foreground")}
-            >
-              {step.text}
-            </span>
-          ) : null}
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-/** A simple table with a caption for screen readers; scrolls inside its own box on phones. */
-export function SiteTable({
-  caption,
-  head,
-  rows,
-}: {
-  caption: string;
-  head: readonly string[];
-  rows: readonly (readonly string[])[];
-}) {
-  return (
-    <div className="relative overflow-x-auto bg-card">
-      <table className="w-full border-collapse text-left">
-        <caption className="sr-only">{caption}</caption>
-        <thead>
-          <tr className="border-b-2 border-lilac">
-            {head.map((cell) => (
-              <th key={cell} scope="col" className="px-4 py-3 text-caption">
-                {cell}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => (
-            <tr key={row.join("|")} className="border-b border-border">
-              {row.map((cell, index) =>
-                index === 0 ? (
-                  <th key={cell} scope="row" className="px-4 py-3 font-semibold">
-                    {cell}
-                  </th>
-                ) : (
-                  <td key={`${String(index)}-${cell}`} className="px-4 py-3">
-                    {cell}
-                  </td>
-                ),
-              )}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-/** Small open labels ("Boodschappen", "Heesch"). */
-export function Chips({ items }: { items: readonly string[] }) {
-  return (
-    <ul className="flex flex-wrap gap-1.5">
+    <ul className="checks">
       {items.map((item) => (
-        <li key={item} className="rounded-full border border-current px-3 text-sm">
-          {item}
+        <li key={item.key}>
+          {mark === "check" ? <CheckDisc /> : <CrossDisc />}
+          <span>{item.text}</span>
         </li>
       ))}
     </ul>
   );
 }
 
-/** A light strip with one action (e.g. "Wilt u zelf gezelschap bieden?"). */
-export function CtaStrip({
-  title,
-  text,
-  action,
-  dienst,
+/** A title with a short text. */
+export interface TextItem {
+  readonly title: string;
+  readonly text: ReactNode;
+}
+
+const COLUMNS = { 1: "", 2: "cols-2", 3: "cols-3", 4: "cols-4" } as const;
+
+/** Numbered steps, in one to three columns on a laptop. */
+export function Steps({
+  steps,
+  columns = 1,
 }: {
-  title: string;
-  text: string;
-  action: ReactNode;
-  dienst?: string;
+  steps: readonly TextItem[];
+  columns?: 1 | 2 | 3;
 }) {
   return (
-    <div
-      data-dienst={dienst}
-      className={cn(
-        "flex flex-col gap-4 rounded-card p-6 text-foreground lg:flex-row lg:items-center lg:justify-between lg:p-8",
-        dienst ? "bg-dienst-bg" : "bg-band",
-      )}
+    // Three long steps next to each other get too narrow on a tablet; six short ones do not.
+    <ol className={cn("steps", COLUMNS[columns], columns === 3 && steps.length === 3 && "keep-3")}>
+      {steps.map((step, index) => (
+        <li key={step.title}>
+          <span className="step-number" aria-hidden="true">
+            {index + 1}
+          </span>
+          <div>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** Short texts with a title, in one to four columns. */
+export function TextGrid({
+  items,
+  columns = 1,
+}: {
+  items: readonly TextItem[];
+  columns?: 1 | 2 | 3 | 4;
+}) {
+  return (
+    <ul
+      className={cn("grid-list", COLUMNS[columns], columns === 3 && items.length === 3 && "keep-3")}
     >
-      <div className="flex flex-col gap-1">
-        <p className="text-h3">{title}</p>
-        <p>{text}</p>
-      </div>
-      <div className="shrink-0">{action}</div>
-    </div>
+      {items.map((item) => (
+        <li key={item.title}>
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+        </li>
+      ))}
+    </ul>
   );
 }
 
-/** The closing block on lilac: a question, one dark action and "Of bel …" in violet. */
-export function ClosingCta({
-  title,
-  text,
-  action,
-  call,
+/** One line of a cost example. */
+export interface ReceiptLine {
+  readonly label: string;
+  readonly amount: string;
+}
+
+/** The lines of a cost example with the total below a rule. */
+export function Receipt({
+  lines,
+  total,
+  dense = false,
 }: {
-  title: string;
-  text: string;
-  action: { href: string; label: string };
-  call: { href: string; label: string };
+  lines: readonly ReceiptLine[];
+  total: ReceiptLine;
+  /** Lines closer together, for the full examples on /kosten. */
+  dense?: boolean;
 }) {
   return (
-    <div className="flex flex-col gap-5 rounded-card bg-band p-8 text-ink lg:flex-row lg:items-center lg:justify-between lg:p-12">
-      <div className="flex flex-col gap-2">
-        <p className="text-h2">{title}</p>
-        <p className="text-ink-soft">{text}</p>
-      </div>
-      <div className="flex flex-col gap-3">
-        <Link
-          href={action.href}
-          data-button=""
-          className={cn(buttonVariants({ variant: "ink" }), "min-h-14")}
-        >
-          {action.label}
-        </Link>
-        <a
-          href={call.href}
-          className="inline-flex min-h-12 items-center justify-center gap-2 font-semibold text-violet underline underline-offset-4"
-        >
-          <PhoneIcon size={20} />
-          {call.label}
-        </a>
-      </div>
+    <div className={cn("receipt flow", dense && "gap-2")}>
+      {lines.map((line) => (
+        <p key={line.label}>
+          <span>{line.label}</span>
+          <span>{line.amount}</span>
+        </p>
+      ))}
+      <p className="receipt-total">
+        <span>{total.label}</span>
+        <span>{total.amount}</span>
+      </p>
     </div>
   );
 }
 
-/** One question and its answer. */
+/** A plain table. `stacked`: on a phone every row becomes a small block, for longer texts. */
+export function SiteTable({
+  caption,
+  head,
+  rows,
+  stacked = false,
+}: {
+  /** For screen readers; the heading above the table says the same. */
+  caption: string;
+  head: readonly string[];
+  rows: readonly (readonly string[])[];
+  stacked?: boolean;
+}) {
+  return (
+    <table className={cn("data-table", stacked && "table-stacked")}>
+      <caption className="sr-only">{caption}</caption>
+      <thead>
+        <tr>
+          {head.map((cell) => (
+            <th key={cell} scope="col">
+              {cell}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(([first, ...rest]) => (
+          <tr key={first}>
+            <th scope="row">{first}</th>
+            {rest.map((cell, index) => (
+              <td key={head[index + 1]}>{cell}</td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+/** One question with its answer. */
 export interface Question {
   readonly question: string;
   readonly answer: string;
 }
 
-/**
- * The questions block (W1, W6, W8): the h2 on the left, the questions as
- * `<details>` on the right (the first one open), and a link to all questions.
- */
-export function QuestionsBlock({
-  id,
-  title,
-  questions,
-  more,
-}: {
-  id: string;
-  title: string;
-  questions: readonly Question[];
-  more?: { href: string; label: string };
-}) {
-  return (
-    <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-      <h2 id={id} className="text-h2">
-        {title}
-      </h2>
-      <div className="flex flex-col">
-        <QuestionList questions={questions} />
-        {more ? (
-          <p className="pt-4">
-            <Link
-              href={more.href}
-              prefetch={false}
-              className="inline-flex min-h-12 items-center font-semibold underline underline-offset-4"
-            >
-              {more.label}
-            </Link>
-          </p>
-        ) : null}
-      </div>
-    </div>
-  );
-}
-
-/** Questions as disclosures; the first one is open (norra-design: "het eerste blok staat open"). */
+/** Questions that fold open; more than one may be open at the same time. */
 export function QuestionList({
   questions,
-  openFirst = true,
+  openFirst = false,
 }: {
   questions: readonly Question[];
   openFirst?: boolean;
 }) {
   return (
-    <div className="flex flex-col gap-3">
+    <div className="question-list">
       {questions.map((item, index) => (
-        <details
-          key={item.question}
-          open={openFirst && index === 0}
-          className="group rounded-card bg-band px-5 text-foreground open:bg-band-blue"
-        >
-          <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-3 font-semibold [&::-webkit-details-marker]:hidden">
-            {item.question}
-            <ChevronDownIcon size={20} className="transition-transform group-open:rotate-180" />
+        <details key={item.question} open={openFirst && index === 0}>
+          <summary>
+            <span>{item.question}</span>
+            <PlusDisc />
           </summary>
-          <p className="pb-5 whitespace-pre-line">{item.answer}</p>
+          <p>{item.answer}</p>
         </details>
       ))}
     </div>
   );
 }
 
-/**
- * A link styled as a button (the website's calls to action).
- */
-export function ButtonLink({
-  href,
-  children,
-  variant = "default",
-  size = "default",
+/** "Veelgestelde vragen": the title and a link to all questions beside the list. */
+export function QuestionsSection({
+  id,
+  title,
+  questions,
+  more,
   className,
 }: {
-  href: string;
-  children: ReactNode;
-  variant?: "default" | "secondary" | "outline" | "ink";
-  /** `large`: the two entry buttons of the home page hero ("Ik zoek hulp", "Ik wil helpen"). */
-  size?: "default" | "large";
+  id: string;
+  title: ReactNode;
+  questions: readonly Question[];
+  more: { readonly href: string; readonly label: string };
   className?: string;
 }) {
   return (
-    <Link
-      href={href}
-      prefetch={false}
-      data-button=""
-      data-variant={variant}
-      className={cn(
-        buttonVariants({ variant }),
-        "no-underline",
-        size === "large" ? "min-h-16 px-8 py-3 text-[1.167rem]" : "",
-        className,
-      )}
-    >
-      {children}
-    </Link>
+    <section aria-labelledby={id} className={cn("section", className)}>
+      <div className="wrap stack questions-layout">
+        <div className="flow">
+          <h2 id={id}>{title}</h2>
+          <TextLink href={more.href}>{more.label}</TextLink>
+        </div>
+        <QuestionList questions={questions} openFirst />
+      </div>
+    </section>
+  );
+}
+
+/** The green panel that ends a page: one question and at most two buttons. */
+export function ClosingPanel({
+  id,
+  title,
+  text,
+  children,
+}: {
+  id: string;
+  title: ReactNode;
+  text: ReactNode;
+  /** The buttons. */
+  children: ReactNode;
+}) {
+  return (
+    <section aria-labelledby={id} className="wide w-full pb-6" data-print="hide">
+      <div className="panel on-green">
+        <div className="closing inner-narrow">
+          <div className="flow gap-2.5">
+            <h2 id={id}>{title}</h2>
+            <p>{text}</p>
+          </div>
+          <div className="actions">{children}</div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** The green panel with the photo of Luuk and the phone number in very large figures. */
+export function CallPanel({
+  id,
+  labelledBy,
+  photoAlt,
+  call,
+  heading,
+  children,
+  after,
+}: {
+  id?: string;
+  labelledBy: string;
+  photoAlt: string;
+  call: { readonly href: string; readonly number: string };
+  heading: ReactNode;
+  /** Between the heading and the number. */
+  children: ReactNode;
+  /** Below the number: the opening hours. */
+  after?: string;
+}) {
+  return (
+    <section id={id} aria-labelledby={labelledBy} className="wide w-full">
+      <div className="panel on-green">
+        <div className="call-block inner-narrow">
+          <Photo name="team_luuk" alt={photoAlt} className="portrait photo-rounded" />
+          <div className="flow gap-2.5">
+            {heading}
+            {children}
+            <a href={call.href} className="phone-large self-start">
+              {call.number}
+            </a>
+            {after ? <p>{after}</p> : null}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** "Soorten hulp › Gezelschap", above the title of a page below another page. */
+export function Breadcrumb({
+  label,
+  parent,
+  current,
+}: {
+  label: string;
+  parent: { readonly href: string; readonly label: string };
+  current: string;
+}) {
+  return (
+    <nav aria-label={label} className="wrap breadcrumb w-full">
+      <SiteLink href={parent.href}>{parent.label}</SiteLink>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">{current}</span>
+    </nav>
   );
 }

@@ -1,6 +1,10 @@
 {
+  "titles": {
+    "terms": "Gebruiks­<em>voorwaarden</em>",
+    "privacy": "Privacy­<em>verklaring</em>",
+    "conduct": "Gedrags- en veiligheidsregels <em>voor hulpaanbieders</em>"
+  },
   "toc": "Inhoud",
-  "summary": "Kort gezegd",
   "print": "Afdrukken",
   "version": "Versie {version}",
   "pending": "[Tekst volgt.]",

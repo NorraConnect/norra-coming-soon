@@ -3,9 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useId, useState } from "react";
 
-import { SearchIcon } from "@/components/icons";
 import { QuestionList, type Question } from "@/components/site/blocks";
-import { Input } from "@/components/ui/input";
 
 /** One topic of the FAQ with its questions, ready to show. */
 export interface FaqTopic {
@@ -43,77 +41,59 @@ export function FaqSearch({ topics }: { topics: readonly FaqTopic[] }) {
   const found = shown.reduce((sum, topic) => sum + topic.questions.length, 0);
 
   return (
-    <div className="flex flex-col gap-8">
-      <form
-        role="search"
-        className="flex flex-col gap-2"
-        onSubmit={(event) => {
-          event.preventDefault();
-        }}
-      >
-        <label htmlFor={inputId} className="font-semibold">
-          {t("searchLabel")}
-        </label>
-        <p id={hintId} className="sr-only">
-          {t("searchHint")}
-        </p>
-        <div className="flex max-w-form items-center gap-3">
-          <SearchIcon size={22} />
-          <Input
+    <>
+      <div className="wrap stack w-full pt-7 pb-16">
+        <form
+          role="search"
+          className="search-box"
+          onSubmit={(event) => {
+            event.preventDefault();
+          }}
+        >
+          <label htmlFor={inputId}>{t("searchLabel")}</label>
+          <span id={hintId}>{t("searchHint")}</span>
+          <input
             id={inputId}
             type="search"
             value={query}
             maxLength={100}
             placeholder={t("searchPlaceholder")}
             aria-describedby={hintId}
-            className="flex-1"
             onChange={(event) => {
               setQuery(event.target.value);
             }}
           />
-        </div>
-        <div role="status" className="min-h-6">
+        </form>
+        {shown.length > 0 ? (
+          <nav aria-label={t("topicsLabel")} className="jump">
+            {shown.map((topic) => (
+              <a key={topic.key} href={`#${topic.anchor}`}>
+                {topic.title}
+              </a>
+            ))}
+          </nav>
+        ) : null}
+        <div role="status" className={words.length > 0 ? undefined : "sr-only"}>
           {words.length > 0 ? (
-            <p className="font-semibold">
+            <p className={found > 0 ? "font-semibold" : "note"}>
               {found > 0 ? t("results", { count: found, query: query.trim() }) : t("noResults")}
             </p>
           ) : null}
         </div>
-      </form>
-
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] lg:gap-x-10">
-        {shown.length > 0 ? (
-          <nav aria-label={t("topicsLabel")} className="lg:col-start-1">
-            <ul className="-mx-[16px] flex gap-2 overflow-x-auto px-[16px] pb-2 lg:sticky lg:top-4 lg:mx-0 lg:flex-col lg:gap-0 lg:overflow-visible lg:bg-card lg:p-2">
-              {shown.map((topic) => (
-                <li key={topic.key} className="shrink-0">
-                  <a
-                    href={`#${topic.anchor}`}
-                    className="inline-flex min-h-12 items-center rounded-full bg-card px-4 font-semibold whitespace-nowrap lg:rounded-none lg:bg-transparent lg:px-2 lg:font-normal lg:whitespace-normal lg:underline lg:underline-offset-4 rounded-card"
-                  >
-                    {topic.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        ) : null}
-        <div className="flex flex-col gap-12 lg:col-start-2">
-          {shown.map((topic, index) => (
-            <section
-              key={topic.key}
-              id={topic.anchor}
-              aria-labelledby={`${topic.anchor}-title`}
-              className="flex scroll-mt-28 flex-col gap-4"
-            >
-              <h2 id={`${topic.anchor}-title`} className="text-h2">
-                {topic.title}
-              </h2>
-              <QuestionList questions={topic.questions} openFirst={index === 0 && words.length === 0} />
-            </section>
-          ))}
-        </div>
       </div>
-    </div>
+      <div className="wrap w-full">
+        {shown.map((topic) => (
+          <section
+            key={topic.key}
+            id={topic.anchor}
+            aria-labelledby={`${topic.anchor}-title`}
+            className="topic"
+          >
+            <h2 id={`${topic.anchor}-title`}>{topic.title}</h2>
+            <QuestionList questions={topic.questions} />
+          </section>
+        ))}
+      </div>
+    </>
   );
 }

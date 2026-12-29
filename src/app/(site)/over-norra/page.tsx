@@ -1,35 +1,24 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
 import {
-  ArrowRightIcon,
-  EuroIcon,
-  HomeIcon,
-  PersonIcon,
-  PhoneIcon,
-  PinIcon,
-  ShieldIcon,
-} from "@/components/icons";
-import {
-  Band,
-  BandHeading,
   ButtonLink,
-  CardGrid,
-  Chips,
-  Eyebrow,
-  IconCard,
+  CallPanel,
+  PanelSection,
+  Section,
+  SectionHead,
   SiteHero,
+  TextGrid,
+  TextLink,
+  emphasis,
 } from "@/components/site/blocks";
 import type { allMessages } from "@/i18n/messages";
 import { companyDetails } from "@/lib/company";
 import { RegionMap } from "@/modules/region-map/region-map";
-import { isPlaceholder, kindsOfHelp } from "@/modules/site";
+import { kindsOfHelp } from "@/modules/site";
 
-import { ComingSoonNotice } from "../_site/coming-soon-page";
+import { callNorra } from "../../_chrome/call-norra";
 import { websiteRobots } from "../../_chrome/website-index";
-import { MissionVision } from "../_site/mission-vision";
-import { TeamCards } from "../_site/team-cards";
 
 /** Page title and description (`Site.about`). */
 export async function generateMetadata(): Promise<Metadata> {
@@ -55,199 +44,175 @@ const PLACE_KEYS: readonly PlaceKey[] = [
   "megen",
 ];
 
-/** `/over-norra` (W9, INT-01): why Norra exists, its values, region, team and company details; public. */
-export default async function AboutPage() {
-  const t = await getTranslations("Site.about");
+/** "Waarom Norra er is", with a quote and three figures. */
+async function WhyNorra() {
+  const t = await getTranslations("Site.about.why");
+  return (
+    <Section labelledBy="why-title">
+      <div className="stack pair">
+        <div className="flow gap-[22px]">
+          <h2 id="why-title">{t.rich("title", emphasis)}</h2>
+          <p>{t("p1")}</p>
+          <p>{t("p2")}</p>
+          <p>
+            {t("p3Strong")} {t("p3")}
+          </p>
+        </div>
+        <figure className="flow">
+          <blockquote className="quote">{t("quote")}</blockquote>
+          <figcaption className="meta">{t("quoteCaption")}</figcaption>
+        </figure>
+      </div>
+      <ul aria-label={t("factsLabel")} className="grid-list cols-3 keep-3 ruled">
+        {(["a", "b", "c"] as const).map((fact) => (
+          <li key={fact}>
+            <p className="big-figure">{t(`facts.${fact}.figure`)}</p>
+            <p>{t(`facts.${fact}.text`)}</p>
+            <p className="meta">{t(`facts.${fact}.source`)}</p>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
+/** "Waar Norra werkt": the places as a list and on the map. */
+async function Region() {
+  const t = await getTranslations("Site.about.region");
   const common = await getTranslations("Common");
+  const soon = await getTranslations("Site.comingSoon");
+  return (
+    <Section labelledBy="region-title">
+      <SectionHead id="region-title" title={t.rich("title", emphasis)} intro={t("intro")} />
+      <div className="stack pair items-start">
+        <div className="flow">
+          <h3>{t("placesLabel")}</h3>
+          <ul className="places">
+            {PLACE_KEYS.map((key) => (
+              <li key={key}>{t(`places.${key}`)}</li>
+            ))}
+          </ul>
+        </div>
+        <RegionMap
+          attribution={{
+            text: t("mapAttribution"),
+            link: t("mapAttributionLink"),
+            newTab: common("opensInNewTab"),
+          }}
+        />
+      </div>
+      <div className="flow narrow gap-2">
+        <h3>{t("outsideTitle")}</h3>
+        <p>{t("outsideText")}</p>
+        {/* Register #23: one e-mail when Norra starts there, then the data go. */}
+        <p>{soon("regionForm")}</p>
+      </div>
+    </Section>
+  );
+}
+
+/** The two ways in and the company details. */
+async function NextSteps() {
+  const t = await getTranslations("Site.about");
+  const company = companyDetails();
   const kinds = await kindsOfHelp();
   const youngestAge = Math.min(...kinds.map((kind) => kind.minProviderAge));
-  const places = PLACE_KEYS.map((key) => ({
-    key,
-    name: t(`region.places.${key}`),
-  }));
-  const company = companyDetails();
-  const companyFacts = [
-    ["name", company.name],
-    ["kvk", company.kvk],
-    ["address", `${company.postalAddress.street}, ${company.postalAddress.postcodeCity}`],
-    ["vat", company.vat],
-  ] as const;
-
   return (
-    <main id="main-content" className="flex flex-1 flex-col">
+    <div className="section">
+      <div className="wrap grid-list cols-3 keep-3">
+        <section aria-labelledby="next-help" className="flow gap-3.5">
+          <h2 id="next-help" className="h2-small">
+            {t("next.help")}
+          </h2>
+          <p>{t("next.helpText")}</p>
+          <ButtonLink href="/hulp-vragen">{t("next.helpAction")}</ButtonLink>
+        </section>
+        <section aria-labelledby="next-offer" className="flow gap-3.5">
+          <h2 id="next-offer" className="h2-small">
+            {t("next.offer")}
+          </h2>
+          <p>{t("next.offerText", { age: youngestAge })}</p>
+          <ButtonLink href="/helpen" variant="outline">
+            {t("next.offerAction")}
+          </ButtonLink>
+        </section>
+        <section aria-labelledby="company-title" className="flow gap-2">
+          <h2 id="company-title" className="h2-small">
+            {t("company.title")}
+          </h2>
+          <p>
+            {company.name}
+            <br />
+            {company.postalAddress.street}, {company.postalAddress.postcodeCity}
+            <br />
+            {t("company.kvk", { number: company.kvk })}
+            <br />
+            {t("company.vat", { number: company.vat })}
+          </p>
+        </section>
+      </div>
+    </div>
+  );
+}
+
+/** `/over-norra` (W9, INT-01): why Norra exists, its values, who is behind it, the region and company details; public. */
+export default async function AboutPage() {
+  const t = await getTranslations("Site.about");
+  return (
+    <main id="main-content" className="flex-1">
       <SiteHero
-        eyebrow={<Eyebrow>{t("hero.eyebrow")}</Eyebrow>}
-        title={t("hero.title")}
+        title={t.rich("hero.title", emphasis)}
         intro={t("hero.intro")}
         photo="outside_support"
         photoAlt={t("hero.photoAlt")}
+        photoClassName="object-[48%_15%]"
       />
-
-      {/* Feedback 28 November: "Over ons" is its own page in the menu, mission and vision first. */}
-      <Band tone="page" labelledBy="mission-title">
-        <BandHeading id="mission-title" title={t("missionTitle")} />
-        <MissionVision surface="card" />
-      </Band>
-
-      <Band tone="ice" labelledBy="why-title">
-        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-          <div className="flex max-w-text flex-col gap-4">
-            <h2 id="why-title" className="text-h2">
-              {t("why.title")}
-            </h2>
-            <p>{t("why.p1")}</p>
-            <p>{t("why.p2")}</p>
-            <p>
-              <strong>{t("why.p3Strong")}</strong> {t("why.p3")}
-            </p>
-          </div>
-          <figure className="flex flex-col gap-3 bg-card  p-8 text-ink rounded-card">
-            <blockquote className="text-h3">{t("why.quote")}</blockquote>
-            <figcaption className="text-sm">{t("why.quoteCaption")}</figcaption>
-          </figure>
-        </div>
-        <ul aria-label={t("why.factsLabel")} className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-          {(["a", "b", "c"] as const).map((fact) => (
-            <li key={fact} className="flex flex-col gap-2 rounded-card bg-card p-6">
-              <p className="text-h3">{t(`why.facts.${fact}.figure`)}</p>
-              <p>{t(`why.facts.${fact}.text`)}</p>
-              <p className="mt-auto text-sm text-muted-foreground">
-                {t(`why.facts.${fact}.source`)}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </Band>
-
-      <Band tone="page" labelledBy="values-title">
-        <BandHeading id="values-title" title={t("values.title")} />
-        <CardGrid>
-          <IconCard icon={<ShieldIcon />} title={t("values.safe")} text={t("values.safeText")} />
-          <IconCard icon={<EuroIcon />} title={t("values.fair")} text={t("values.fairText")} />
-          <IconCard
-            icon={<PersonIcon />}
-            title={t("values.control")}
-            text={t("values.controlText")}
-          />
-          <IconCard icon={<PhoneIcon />} title={t("values.person")} text={t("values.personText")} />
-          <IconCard icon={<HomeIcon />} title={t("values.light")} text={t("values.lightText")} />
-          <IconCard icon={<PinIcon />} title={t("values.near")} text={t("values.nearText")} />
-        </CardGrid>
-      </Band>
-
-      <Band tone="white" labelledBy="region-title">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
-          <div className="flex flex-col gap-5">
-            <BandHeading id="region-title" title={t("region.title")} intro={t("region.intro")} />
-            <div className="flex flex-col gap-2">
-              <h3 className="sr-only">{t("region.placesLabel")}</h3>
-              <Chips items={places.map((place) => place.name)} />
-            </div>
-          </div>
-          <RegionMap
-            attribution={{
-              text: t("region.mapAttribution"),
-              link: t("region.mapAttributionLink"),
-              newTab: common("opensInNewTab"),
-            }}
-          />
-        </div>
-        <div className="flex flex-col gap-3 bg-band p-6 rounded-card">
-          <h3 className="text-h3">{t("region.outsideTitle")}</h3>
-          <p>{t("region.outsideText")}</p>
-          {/* Register #23: one e-mail when Norra starts there, then the data go. */}
-          <ComingSoonNotice part="regionForm" />
-        </div>
-      </Band>
-
-      <Band tone="page" labelledBy="team-title">
-        <BandHeading id="team-title" title={t("team.title")} intro={t("team.intro")} />
-        <TeamCards />
-      </Band>
-
-      <Band tone="ice" labelledBy="partners-title">
-        <BandHeading id="partners-title" title={t("partners.title")} intro={t("partners.intro")} />
-        {/* The logo row appears once the client supplies the partners' logos (register #22). */}
-        {isPlaceholder(t("partners.logo")) ? null : (
-          <ul
-            aria-label={t("partners.logosLabel")}
-            className="grid grid-cols-2 gap-4 lg:grid-cols-4"
-          >
-            {(["a", "b", "c", "d"] as const).map((logo) => (
-              <li
-                key={logo}
-                className="flex min-h-20 items-center justify-center border border-input bg-card text-sm"
-              >
-                {t("partners.logo")}
-              </li>
-            ))}
-          </ul>
-        )}
-        <div className="flex flex-col gap-4 bg-card p-6 lg:flex-row lg:items-center lg:justify-between rounded-card">
-          <p>
-            <strong>{t("partners.askStrong")}</strong> {t("partners.ask")}
-          </p>
-          <ButtonLink href="/contact" variant="secondary" className="shrink-0">
-            {t("partners.action")}
-          </ButtonLink>
-        </div>
-      </Band>
-
-      <Band tone="page">
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-          {[
-            {
-              id: "next-help",
-              title: t("next.help"),
-              text: t("next.helpText"),
-              href: "/hulp-vragen",
-              action: t("next.helpAction"),
-            },
-            {
-              id: "next-offer",
-              title: t("next.offer"),
-              text: t("next.offerText", { age: youngestAge }),
-              href: "/helpen",
-              action: t("next.offerAction"),
-            },
-          ].map((card) => (
-            <section
-              key={card.id}
-              aria-labelledby={card.id}
-              className="flex flex-col gap-3 bg-band p-8 text-ink rounded-card"
-            >
-              <h2 id={card.id} className="text-h2">
-                {card.title}
-              </h2>
-              <p>{card.text}</p>
-              <p>
-                <Link
-                  href={card.href}
-                  prefetch={false}
-                  className="inline-flex min-h-12 items-center gap-2 font-semibold underline underline-offset-4"
-                >
-                  {card.action}
-                  <ArrowRightIcon size={18} />
-                </Link>
-              </p>
-            </section>
-          ))}
-        </div>
-
-        <section aria-labelledby="company-title" className="border-t border-border pt-6">
-          <h2 id="company-title" className="sr-only">
-            {t("company.title")}
-          </h2>
-          <dl className="grid grid-cols-1 gap-4 tablet:grid-cols-2 lg:grid-cols-4">
-            {companyFacts.map(([item, value]) => (
-              <div key={item} className="flex flex-col gap-1">
-                <dt className="text-caption">{t(`company.${item}`)}</dt>
-                <dd className="font-semibold">{value}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      </Band>
+      <WhyNorra />
+      {/* The texts are placeholders until the client supplies them (register #163). */}
+      <PanelSection labelledBy="mission-title">
+        <SectionHead id="mission-title" title={t.rich("mission.title", emphasis)} />
+        <TextGrid
+          columns={2}
+          items={[
+            { title: t("mission.mission"), text: t("mission.missionText") },
+            { title: t("mission.vision"), text: t("mission.visionText") },
+          ]}
+        />
+      </PanelSection>
+      <Section labelledBy="values-title">
+        <SectionHead id="values-title" title={t.rich("values.title", emphasis)} />
+        <TextGrid
+          columns={3}
+          items={(["safe", "fair", "control", "person", "light", "near"] as const).map((key) => ({
+            title: t(`values.${key}`),
+            text: t(`values.${key}Text`),
+          }))}
+        />
+      </Section>
+      <CallPanel
+        labelledBy="team-title"
+        photoAlt={t("team.photoAlt")}
+        call={callNorra("/contact")}
+        heading={<h2 id="team-title">{t.rich("team.title", emphasis)}</h2>}
+      >
+        <p>{t("team.intro")}</p>
+        <p>
+          <strong>{t("team.name")}</strong>, {t("team.role")}
+        </p>
+      </CallPanel>
+      <Region />
+      <PanelSection labelledBy="partners-title">
+        <SectionHead
+          id="partners-title"
+          title={t.rich("partners.title", emphasis)}
+          intro={t("partners.intro")}
+        />
+        <p className="narrow">
+          {t("partners.askStrong")} {t("partners.ask")}
+        </p>
+        <TextLink href="/contact">{t("partners.action")}</TextLink>
+      </PanelSection>
+      <NextSteps />
     </main>
   );
 }
