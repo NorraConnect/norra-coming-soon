@@ -103,8 +103,8 @@ async function Why() {
     <section aria-labelledby="why-title" className="section">
       <div className="wrap stack pair">
         <div className="photo-pair">
-          <Photo name="companionship_game" alt={t("photoAlt")} />
-          <Photo name="market" alt={t("photoAlt2")} />
+          <Photo name="home_help" alt={t("photoAlt")} />
+          <Photo name="outside_support" alt={t("photoAlt2")} />
         </div>
         <div className="flow gap-[22px]">
           <h2 id="why-title">{t.rich("title", emphasis)}</h2>

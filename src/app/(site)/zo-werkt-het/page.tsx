@@ -49,9 +49,9 @@ export default async function HowItWorksPage() {
             </ButtonLink>
           </>
         }
-        photo="companionship_game"
+        photo="companionship"
         photoAlt={t("hero.photoAlt")}
-        photoClassName="object-[62%_40%]"
+        photoClassName="object-[60%_40%]"
       />
 
       <Section id="hulp-zoeken" labelledBy="seek-title">
