@@ -19,6 +19,7 @@ Een rustig, warm ontwerp in donkerblauw, zand en zachtgroen (aangeleverd op 29 d
 - **Opmaak**: de klassen van de bouwstenen staan in `src/app/site.css`, de bijbehorende componenten in `src/components/site/blocks.tsx`. Koppen met `<em>` toont een pagina met `t.rich(sleutel, emphasis)`.
 - **Schermmaten**: telefoon, tablet vanaf 680 pixels (`tablet:`) en laptop vanaf 1080 pixels (`laptop:`). Tot 1080 pixels staat de navigatie achter de knop "Menu".
 - **Foto's**: `src/components/site/photo.tsx` noemt alle foto's in `public/images/`. Per pagina staat welk deel in beeld blijft (`object-[x_y]`).
+- **Icoon** in het browsertabblad: de "n" uit het woordmerk, wit op donkerblauw (`src/app/icon.svg`, `favicon.ico` en `apple-icon.png` voor het beginscherm van een telefoon).
 - **Bellen**: het nummer bovenaan gaat naar de contactpagina; de nummers in de tekst en onderaan bellen direct.
 
 ## Publiceren
